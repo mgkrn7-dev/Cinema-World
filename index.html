@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سينما وورلد | مكتبة الأفلام والمسلسلات (1975 - 2026)</title>
+  <title>سينما وورلد | مكتبة الأفلام والمسلسلات العالمية والعربية (1975 - 2026)</title>
+  <meta name="description" content="استكشف وقيّم آلاف الأفلام والمسلسلات العالمية والعربية من عام 1975 حتى 2026 مع جدول تقييمات الحلقات والمواسم والإعلانات الرسمية." />
+  <meta name="keywords" content="أفلام, مسلسلات, أفلام عربية, مسلسلات عربية, تقييم مسلسلات, سينما وورلد, 1975, 2026" />
+  <meta name="robots" content="index, follow" />
+  <!-- ضع كود التحقق من Google Search Console هنا مكان النص الإنجليزي -->
+  <meta name="google-site-verification" content="PASTE_GOOGLE_VERIFICATION_CODE_HERE" />
+
   <style>
     :root {
       --bg: #0b0d13;
@@ -49,7 +55,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .logo {
@@ -83,9 +89,9 @@
       background: transparent;
       border: none;
       color: var(--muted);
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 9px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s;
@@ -106,14 +112,43 @@
 
     .controls-section {
       max-width: 1380px;
-      margin: 22px auto 10px;
+      margin: 20px auto 10px;
       padding: 0 20px;
+    }
+
+    .arabic-sub-tabs {
+      display: none;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .arabic-sub-btn {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .arabic-sub-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
     }
 
     .search-bar {
       display: flex;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .search-input {
@@ -596,7 +631,6 @@
       border-color: var(--primary);
     }
 
-    /* Personal Rating Box directly below video */
     .personal-rating-box {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -636,7 +670,6 @@
       border-color: var(--accent);
     }
 
-    /* Series Graph Matrix — Fits 100% width with NO horizontal scroll */
     .graph-section {
       background: #080a0f;
       border: 1px solid var(--border);
@@ -807,7 +840,6 @@
       margin-bottom: 16px;
     }
 
-    /* Seasons & Episodes Selector */
     .series-section {
       border-top: 1px solid var(--border);
       padding-top: 16px;
@@ -831,7 +863,6 @@
       margin-bottom: 12px;
     }
 
-    /* تخطيط عمودين: 5 مواسم على اليمين والباقي على اليسار */
     .seasons-two-cols {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1054,7 +1085,6 @@
       border-color: var(--green);
     }
 
-    /* Toast notification */
     .toast-msg {
       position: fixed;
       bottom: 24px;
@@ -1119,18 +1149,25 @@
       <div class="type-tabs">
         <button class="tab-btn active" id="tab-movie" onclick="switchType('movie')">🎬 الأفلام</button>
         <button class="tab-btn" id="tab-tv" onclick="switchType('tv')">📺 المسلسلات</button>
+        <button class="tab-btn" id="tab-arabic" onclick="switchType('arabic')">🇸🇦 الأعمال العربية</button>
         <button class="tab-btn" id="tab-saved" onclick="switchType('saved')">❤️ قائمتي <span class="saved-count-badge" id="savedCountBadge">0</span></button>
       </div>
     </div>
   </header>
 
   <section class="controls-section" id="controlsSection">
+    <!-- تبديل سريع للأفلام أو المسلسلات العربية -->
+    <div class="arabic-sub-tabs" id="arabicSubTabs">
+      <button class="arabic-sub-btn active" id="arSub-movie" onclick="switchArabicMediaType('movie')">🎬 أفلام عربية (1975 - 2026)</button>
+      <button class="arabic-sub-btn" id="arSub-tv" onclick="switchArabicMediaType('tv')">📺 مسلسلات عربية (1975 - 2026)</button>
+    </div>
+
     <div class="search-bar">
       <input
         type="text"
         id="searchInput"
         class="search-input"
-        placeholder="ابحث عن فيلم أو مسلسل..."
+        placeholder="ابحث عن فيلم أو مسلسل عربي أو عالمي..."
         onkeydown="if(event.key==='Enter') handleSearch()"
       />
       <button class="search-btn" onclick="handleSearch()">بحث</button>
@@ -1183,7 +1220,6 @@
           <button class="modal-save-btn" id="modalSaveBtn" onclick="toggleSaveCurrent()">+ حفظ في قائمتي</button>
         </div>
 
-        <!-- Personal Rating Box directly below video -->
         <div class="personal-rating-box">
           <div>
             <strong>⭐ تقييمك الشخصي:</strong>
@@ -1192,7 +1228,6 @@
           <div class="rating-stars" id="userRatingStars"></div>
         </div>
 
-        <!-- Series Graph Matrix (Global vs Personal + Share/Publish) -->
         <div class="graph-section" id="graphSection" style="display:none;">
           <div class="graph-header">
             <strong style="font-size:0.95rem;">📊 جدول تقييمات المواسم والحلقات:</strong>
@@ -1224,7 +1259,6 @@
 
         <p class="modal-overview" id="modalOverview"></p>
 
-        <!-- Seasons & Episodes Selector -->
         <div class="series-section" id="seriesSection" style="display:none;">
           <div class="season-picker-box">
             <div class="season-picker-header">
@@ -1262,7 +1296,8 @@
     const STORAGE_RATINGS_KEY = "cinema_world_user_ratings_v1";
     const STORAGE_EP_RATINGS_KEY = "cinema_world_ep_ratings_v1";
 
-    let currentType = "movie";
+    let currentTab = "movie"; // 'movie' | 'tv' | 'arabic' | 'saved'
+    let arabicMediaType = "movie"; // 'movie' | 'tv'
     let currentPage = 1;
     let totalPages = 1;
     let totalResults = 0;
@@ -1347,6 +1382,11 @@
       { id: 37, name: "ويسترن (Western)" }
     ];
 
+    function getActiveMediaType() {
+      if (currentTab === "arabic") return arabicMediaType;
+      return currentTab === "tv" ? "tv" : "movie";
+    }
+
     function showToast(msg) {
       const el = document.getElementById("toastMsg");
       el.textContent = msg;
@@ -1378,7 +1418,7 @@
     }
 
     function toggleSaveItem(item) {
-      const mediaType = item.mediaType || (currentType === "tv" ? "tv" : "movie");
+      const mediaType = item.mediaType || getActiveMediaType();
       let list = getSavedList();
       const idx = list.findIndex(x => x.id === item.id && x.mediaType === mediaType);
       if (idx >= 0) {
@@ -1396,7 +1436,7 @@
         });
       }
       setSavedList(list);
-      if (currentType === "saved") {
+      if (currentTab === "saved") {
         renderSavedList();
       }
     }
@@ -1458,7 +1498,8 @@
 
     function populateGenres() {
       const genreSelect = document.getElementById("genreSelect");
-      const list = currentType === "tv" ? TV_GENRES : MOVIE_GENRES;
+      const mediaType = getActiveMediaType();
+      const list = mediaType === "tv" ? TV_GENRES : MOVIE_GENRES;
       genreSelect.innerHTML = '<option value="">جميع التصنيفات</option>';
       list.forEach(g => {
         const opt = document.createElement("option");
@@ -1468,16 +1509,18 @@
       });
     }
 
-    function switchType(type) {
-      currentType = type;
-      document.getElementById("tab-movie").classList.toggle("active", type === "movie");
-      document.getElementById("tab-tv").classList.toggle("active", type === "tv");
-      document.getElementById("tab-saved").classList.toggle("active", type === "saved");
+    function switchType(tab) {
+      currentTab = tab;
+      document.getElementById("tab-movie").classList.toggle("active", tab === "movie");
+      document.getElementById("tab-tv").classList.toggle("active", tab === "tv");
+      document.getElementById("tab-arabic").classList.toggle("active", tab === "arabic");
+      document.getElementById("tab-saved").classList.toggle("active", tab === "saved");
 
       const controls = document.getElementById("controlsSection");
+      const arabicSubTabs = document.getElementById("arabicSubTabs");
       const loadMoreBtn = document.getElementById("loadMoreBtn");
 
-      if (type === "saved") {
+      if (tab === "saved") {
         controls.style.display = "none";
         loadMoreBtn.style.display = "none";
         renderSavedList();
@@ -1485,6 +1528,7 @@
       }
 
       controls.style.display = "block";
+      arabicSubTabs.style.display = tab === "arabic" ? "flex" : "none";
       populateGenres();
 
       if (currentMode === "search" && currentQuery) {
@@ -1493,6 +1537,15 @@
         currentMode = "discover";
         fetchMedia(true);
       }
+    }
+
+    function switchArabicMediaType(mType) {
+      arabicMediaType = mType;
+      document.getElementById("arSub-movie").classList.toggle("active", mType === "movie");
+      document.getElementById("arSub-tv").classList.toggle("active", mType === "tv");
+      populateGenres();
+      currentMode = "discover";
+      fetchMedia(true);
     }
 
     function renderSavedList() {
@@ -1548,7 +1601,7 @@
     }
 
     function resetAll() {
-      if (currentType === "saved") {
+      if (currentTab === "saved") {
         switchType("movie");
       }
       document.getElementById("searchInput").value = "";
@@ -1562,6 +1615,8 @@
       const grid = document.getElementById("mediaGrid");
       const loadMoreBtn = document.getElementById("loadMoreBtn");
       const info = document.getElementById("resultsInfo");
+      const mediaType = getActiveMediaType();
+      const isArabicOnly = currentTab === "arabic";
 
       if (reset) {
         currentPage = 1;
@@ -1578,21 +1633,24 @@
         const year = document.getElementById("yearSelect").value;
 
         if (currentMode === "search" && currentQuery) {
-          url = `${BASE_URL}/search/${currentType}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(currentQuery)}&page=${currentPage}&include_adult=false`;
+          url = `${BASE_URL}/search/${mediaType}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(currentQuery)}&page=${currentPage}&include_adult=false`;
           if (year) {
-            url += currentType === "movie" ? `&primary_release_year=${year}` : `&first_air_date_year=${year}`;
+            url += mediaType === "movie" ? `&primary_release_year=${year}` : `&first_air_date_year=${year}`;
           }
         } else {
-          url = `${BASE_URL}/discover/${currentType}?api_key=${TMDB_API_KEY}&sort_by=popularity.desc&page=${currentPage}&include_adult=false`;
+          url = `${BASE_URL}/discover/${mediaType}?api_key=${TMDB_API_KEY}&sort_by=popularity.desc&page=${currentPage}&include_adult=false`;
+          if (isArabicOnly) {
+            url += `&with_original_language=ar`;
+          }
           if (genre) {
             url += `&with_genres=${genre}`;
           }
           if (year) {
-            url += currentType === "movie"
+            url += mediaType === "movie"
               ? `&primary_release_year=${year}`
               : `&first_air_date_year=${year}`;
           } else {
-            url += currentType === "movie"
+            url += mediaType === "movie"
               ? `&primary_release_date.gte=1975-01-01&primary_release_date.lte=2026-12-31`
               : `&first_air_date.gte=1975-01-01&first_air_date.lte=2026-12-31`;
           }
@@ -1610,7 +1668,7 @@
           const arItem = arMap.get(enItem.id) || {};
           return {
             ...enItem,
-            mediaType: currentType,
+            mediaType,
             arTitle: arItem.title || arItem.name || "",
             enTitle: enItem.title || enItem.name || "",
             arOverview: arItem.overview || enItem.overview || "لا يوجد وصف متاح حالياً."
@@ -1632,7 +1690,9 @@
 
         renderCards(items);
 
-        const typeLabel = currentType === "movie" ? "فيلم" : "مسلسل";
+        const typeLabel = isArabicOnly
+          ? (mediaType === "movie" ? "فيلم عربي" : "مسلسل عربي")
+          : (mediaType === "movie" ? "فيلم" : "مسلسل");
         info.textContent = `تم العثور على ${totalResults.toLocaleString()} ${typeLabel} (صفحة ${currentPage} من ${totalPages})`;
 
         if (currentPage < totalPages) {
@@ -1654,8 +1714,8 @@
       const grid = document.getElementById("mediaGrid");
 
       items.forEach(item => {
-        const mediaType = item.mediaType || (currentType === "tv" ? "tv" : "movie");
-        const title = item.arTitle && item.arTitle !== item.enTitle ? item.arTitle : item.enTitle;
+        const mediaType = item.mediaType || getActiveMediaType();
+        const title = item.arTitle && item.arTitle !== item.enTitle ? item.arTitle : (item.arTitle || item.enTitle);
         const subTitle = item.arTitle && item.arTitle !== item.enTitle ? item.enTitle : "";
 
         const dateStr = item.release_date || item.first_air_date || "";
@@ -1666,7 +1726,7 @@
 
         const posterUrl = item.poster_path
           ? `${IMG_BASE}${item.poster_path}`
-          : `https://placehold.co/500x750/141824/ffffff?text=${encodeURIComponent(item.enTitle || "No Poster")}`;
+          : `https://placehold.co/500x750/141824/ffffff?text=${encodeURIComponent(title || "No Poster")}`;
 
         const card = document.createElement("div");
         card.className = "card";
@@ -1737,7 +1797,7 @@
 
       const displayTitle = item.arTitle && item.arTitle !== item.enTitle
         ? `${item.arTitle} (${item.enTitle})`
-        : item.enTitle;
+        : (item.arTitle || item.enTitle);
 
       const dateStr = item.release_date || item.first_air_date || "غير محدد";
       const rating = item.vote_average ? item.vote_average.toFixed(1) : "N/A";
@@ -1760,11 +1820,14 @@
       videoContainer.innerHTML = '<div class="video-fallback">⏳ جاري تجهيز الإعلان والتفاصيل...</div>';
       modal.classList.add("open");
 
-      const mainVideoKey = await fetchYoutubeKey(`${BASE_URL}/${item.mediaType}/${item.id}/videos?api_key=${TMDB_API_KEY}&language=en-US`);
+      let mainVideoKey = await fetchYoutubeKey(`${BASE_URL}/${item.mediaType}/${item.id}/videos?api_key=${TMDB_API_KEY}&language=en-US`);
+      if (!mainVideoKey) {
+        mainVideoKey = await fetchYoutubeKey(`${BASE_URL}/${item.mediaType}/${item.id}/videos?api_key=${TMDB_API_KEY}&language=ar-SA`);
+      }
       activeSeriesMainTrailerKey = mainVideoKey;
       playVideoKey(mainVideoKey, displayTitle, {
         label: item.mediaType === "tv" ? "إعلان المسلسل الرئيسي" : "إعلان الفيلم",
-        searchQuery: `${item.enTitle} official trailer`
+        searchQuery: `${item.arTitle || item.enTitle} إعلان رسمي`
       });
 
       if (item.mediaType === "tv") {
@@ -1792,7 +1855,6 @@
       }
     }
 
-    // ترتيب المواسم: إذا أكثر من 5 -> 5 على اليمين والباقي على اليسار
     function renderSeasonButtonsTwoCols(seasons) {
       const container = document.getElementById("seasonButtonsContainer");
       container.innerHTML = "";
@@ -1818,7 +1880,6 @@
         leftCol.className = "season-col";
         seasons.slice(5).forEach(s => leftCol.appendChild(createBtn(s)));
 
-        // في RTL: العمود الأول يظهر على اليمين، والعمود الثاني على اليسار
         wrapper.appendChild(rightCol);
         wrapper.appendChild(leftCol);
         container.appendChild(wrapper);
@@ -1958,13 +2019,12 @@
       wrap.innerHTML = html;
     }
 
-    // نشر ومشاركة التقييمات (الشخصية أو العالمية)
     async function publishCurrentRatings() {
       if (!activeModalItem) return;
       const tvId = activeModalItem.id;
       const title = activeModalItem.arTitle && activeModalItem.arTitle !== activeModalItem.enTitle
         ? `${activeModalItem.arTitle} (${activeModalItem.enTitle})`
-        : activeModalItem.enTitle;
+        : (activeModalItem.arTitle || activeModalItem.enTitle);
 
       let shareText = "";
 
@@ -2078,7 +2138,7 @@
           <div class="video-fallback">
             <p style="font-size:0.95rem; font-weight:700;">🎬 لا يتوفر فيديو مدمج خاص بـ (${escapeHtml(label)}) في قاعدة البيانات.</p>
             <div class="fallback-actions">
-              <a class="yt-search-link" href="${ytUrl}" target="_blank" rel="noopener">▶ بحث مباشر عن إعلان هذه الحلقة في يوتيوب</a>
+              <a class="yt-search-link" href="${ytUrl}" target="_blank" rel="noopener">▶ بحث مباشر عن إعلان هذا العمل في يوتيوب</a>
               ${showSeasonFallbackBtn ? `<button class="fallback-season-btn" onclick="playSeasonTrailer()">تشغيل إعلان الموسم ${selectedSeasonNumber}</button>` : ""}
             </div>
           </div>
@@ -2088,9 +2148,9 @@
 
     function playSeriesMainTrailer() {
       if (!activeModalItem) return;
-      playVideoKey(activeSeriesMainTrailerKey, activeModalItem.enTitle, {
+      playVideoKey(activeSeriesMainTrailerKey, activeModalItem.arTitle || activeModalItem.enTitle, {
         label: "إعلان المسلسل العام",
-        searchQuery: `${activeModalItem.enTitle} official series trailer`
+        searchQuery: `${activeModalItem.arTitle || activeModalItem.enTitle} إعلان رسمي`
       });
     }
 
@@ -2103,9 +2163,9 @@
       const seasonKey = await fetchYoutubeKey(
         `${BASE_URL}/tv/${activeModalItem.id}/season/${selectedSeasonNumber}/videos?api_key=${TMDB_API_KEY}&language=en-US`
       );
-      playVideoKey(seasonKey, `${activeModalItem.enTitle} Season ${selectedSeasonNumber}`, {
+      playVideoKey(seasonKey, `${activeModalItem.arTitle || activeModalItem.enTitle} الموسم ${selectedSeasonNumber}`, {
         label: `إعلان الموسم ${selectedSeasonNumber}`,
-        searchQuery: `${activeModalItem.enTitle} Season ${selectedSeasonNumber} official trailer`
+        searchQuery: `${activeModalItem.arTitle || activeModalItem.enTitle} الموسم ${selectedSeasonNumber} إعلان`
       });
     }
 
@@ -2119,9 +2179,9 @@
         `${BASE_URL}/tv/${activeModalItem.id}/season/${seasonNum}/episode/${epNum}/videos?api_key=${TMDB_API_KEY}&language=en-US`
       );
 
-      playVideoKey(epKey, `${activeModalItem.enTitle} S${seasonNum}E${epNum}`, {
+      playVideoKey(epKey, `${activeModalItem.arTitle || activeModalItem.enTitle} S${seasonNum}E${epNum}`, {
         label: `الموسم ${seasonNum} — الحلقة ${epNum}`,
-        searchQuery: `${activeModalItem.enTitle} Season ${seasonNum} Episode ${epNum} trailer promo`,
+        searchQuery: `${activeModalItem.arTitle || activeModalItem.enTitle} الموسم ${seasonNum} الحلقة ${epNum} إعلان`,
         showSeasonFallbackBtn: true
       });
     }
@@ -2297,7 +2357,7 @@
         btn.onclick = () => {
           setUserRating(activeModalItem.id, activeModalItem.mediaType, i);
           renderModalUserRating();
-          if (currentType === "saved") {
+          if (currentTab === "saved") {
             renderSavedList();
           }
         };
