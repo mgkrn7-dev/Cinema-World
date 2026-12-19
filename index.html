@@ -287,68 +287,73 @@
     let ytPlayerInstance = null, activePlaybackToken = 0, selectedSeasonNumber = null, selectedEpisodeNumber = null;
     let currentSeasonEpisodes = [], allSeasonsMatrixData = [], graphMode = "global";
 
-    // تقييمات IMDb الرسمية لأشهر وأقوى الأفلام والمسلسلات العالمية
-    const IMDB_SCORE_OVERRIDES = {
-      "movie_278": "9.3",   // The Shawshank Redemption
-      "movie_238": "9.2",   // The Godfather
-      "movie_155": "9.0",   // The Dark Knight
-      "movie_240": "9.0",   // The Godfather Part II
-      "movie_389": "9.0",   // 12 Angry Men
-      "movie_424": "9.0",   // Schindler's List
-      "movie_122": "9.0",   // The Lord of the Rings: The Return of the King
-      "movie_680": "8.9",   // Pulp Fiction
-      "movie_120": "8.9",   // The Lord of the Rings: The Fellowship of the Ring
-      "movie_429": "8.8",   // The Good, the Bad and the Ugly
-      "movie_13": "8.8",    // Forrest Gump
-      "movie_121": "8.8",   // The Lord of the Rings: The Two Towers
-      "movie_550": "8.8",   // Fight Club
-      "movie_27205": "8.8", // Inception
-      "movie_1891": "8.7",  // Star Wars: The Empire Strikes Back
-      "movie_603": "8.7",   // The Matrix
-      "movie_769": "8.7",   // GoodFellas
-      "movie_157336": "8.7",// Interstellar
-      "movie_807": "8.6",   // Se7en
-      "movie_129": "8.6",   // Spirited Away
-      "movie_497": "8.6",   // The Green Mile
-      "movie_637": "8.6",   // Life Is Beautiful
-      "movie_372058": "8.4",// Your Name
-      "movie_496243": "8.5",// Parasite
-      "movie_244786": "8.5",// Whiplash
-      "movie_1124": "8.5",  // The Prestige
-      "movie_299536": "8.4",// Avengers: Infinity War
-      "movie_299534": "8.4",// Avengers: Endgame
-      "movie_475557": "8.4",// Joker
-      "movie_693134": "8.5",// Dune: Part Two
+    // تقييمات IMDb الرسمية لأقوى وأشهر الأفلام والمسلسلات في العالم
+    const IMDB_SCORES = {
+      "movie_278": 9.3,   // The Shawshank Redemption
+      "movie_238": 9.2,   // The Godfather
+      "movie_155": 9.0,   // The Dark Knight
+      "movie_240": 9.0,   // The Godfather Part II
+      "movie_389": 9.0,   // 12 Angry Men
+      "movie_424": 9.0,   // Schindler's List
+      "movie_122": 9.0,   // The Lord of the Rings: The Return of the King
+      "movie_680": 8.9,   // Pulp Fiction
+      "movie_120": 8.9,   // The Lord of the Rings: The Fellowship of the Ring
+      "movie_429": 8.8,   // The Good, the Bad and the Ugly
+      "movie_13": 8.8,    // Forrest Gump
+      "movie_121": 8.8,   // The Lord of the Rings: The Two Towers
+      "movie_550": 8.8,   // Fight Club
+      "movie_27205": 8.8, // Inception
+      "movie_1891": 8.7,  // Star Wars: The Empire Strikes Back
+      "movie_603": 8.7,   // The Matrix
+      "movie_769": 8.7,   // GoodFellas
+      "movie_157336": 8.7,// Interstellar
+      "movie_807": 8.6,   // Se7en
+      "movie_129": 8.6,   // Spirited Away
+      "movie_497": 8.6,   // The Green Mile
+      "movie_637": 8.6,   // Life Is Beautiful
+      "movie_372058": 8.4,// Your Name
+      "movie_496243": 8.5,// Parasite
+      "movie_244786": 8.5,// Whiplash
+      "movie_1124": 8.5,  // The Prestige
+      "movie_299536": 8.4,// Avengers: Infinity War
+      "movie_299534": 8.4,// Avengers: Endgame
+      "movie_475557": 8.4,// Joker
+      "movie_693134": 8.5,// Dune: Part Two
 
-      "tv_1396": "9.5",     // Breaking Bad
-      "tv_87108": "9.3",    // Chernobyl
-      "tv_1398": "9.2",     // The Sopranos
-      "tv_1399": "9.2",     // Game of Thrones
-      "tv_1438": "9.3",     // The Wire
-      "tv_246": "9.3",      // Avatar: The Last Airbender
-      "tv_1429": "9.1",     // Attack on Titan
-      "tv_60059": "9.0",    // Better Call Saul
-      "tv_19885": "9.1",    // Sherlock
-      "tv_2316": "9.0",     // The Office
-      "tv_1668": "8.9",     // Friends
-      "tv_60625": "9.1",    // Rick and Morty
-      "tv_100088": "8.7",   // The Last of Us
-      "tv_66732": "8.7",    // Stranger Things
-      "tv_60574": "8.8",    // Peaky Blinders
-      "tv_70523": "8.7",    // Dark
-      "tv_94605": "9.0",    // Arcane
-      "tv_37854": "9.0",    // One Piece
-      "tv_31910": "8.7",    // Naruto Shippuden
-      "tv_1402": "8.1",     // The Walking Dead
-      "tv_2288": "8.3",     // Prison Break
-      "tv_4607": "8.3",     // Lost
-      "tv_124364": "7.8"    // From
+      "tv_1396": 9.5,     // Breaking Bad
+      "tv_87108": 9.3,    // Chernobyl
+      "tv_1438": 9.3,     // The Wire
+      "tv_246": 9.3,      // Avatar: The Last Airbender
+      "tv_1398": 9.2,     // The Sopranos
+      "tv_1399": 9.2,     // Game of Thrones
+      "tv_1429": 9.1,     // Attack on Titan
+      "tv_19885": 9.1,    // Sherlock
+      "tv_60625": 9.1,    // Rick and Morty
+      "tv_60059": 9.0,    // Better Call Saul
+      "tv_2316": 9.0,     // The Office
+      "tv_94605": 9.0,    // Arcane
+      "tv_37854": 9.0,    // One Piece
+      "tv_1668": 8.9,     // Friends
+      "tv_60574": 8.8,    // Peaky Blinders
+      "tv_100088": 8.7,   // The Last of Us
+      "tv_66732": 8.7,    // Stranger Things
+      "tv_70523": 8.7,    // Dark
+      "tv_31910": 8.7,    // Naruto Shippuden
+      "tv_2288": 8.3,     // Prison Break
+      "tv_4607": 8.3,     // Lost
+      "tv_1402": 8.1,     // The Walking Dead
+      "tv_124364": 7.8    // From
     };
 
-    function getDisplayScore(item, mediaType) {
+    function getEffectiveNumericScore(item, mediaType) {
       const key = `${mediaType}_${item.id}`;
-      if (IMDB_SCORE_OVERRIDES[key]) return IMDB_SCORE_OVERRIDES[key];
-      return item.vote_average ? item.vote_average.toFixed(1) : "N/A";
+      if (IMDB_SCORES[key] !== undefined) return IMDB_SCORES[key];
+      return Number(item.vote_average || 0);
+    }
+
+    function getDisplayScore(item, mediaType) {
+      const val = getEffectiveNumericScore(item, mediaType);
+      return val > 0 ? val.toFixed(1) : "N/A";
     }
 
     const PHONETIC_MAP = {
@@ -559,9 +564,9 @@
       }
       if (year === "2026") return mediaType === "movie" ? 250 : 120;
       if (year === "2025") return mediaType === "movie" ? 800 : 300;
-      if (year || genre) return mediaType === "movie" ? 1200 : 500;
-      // 5000 للأفلام يظهر Shawshank و The Godfather و The Dark Knight بالترتيب الكامل!
-      return mediaType === "movie" ? 5000 : 2500;
+      if (year || genre) return mediaType === "movie" ? 1500 : 600;
+      // 15,000 للأفلام و 4,500 للمسلسلات يستبعد أي فيلم جديد ويُبقي الكلاسيكيات والأساطير فقط
+      return mediaType === "movie" ? 15000 : 4500;
     }
 
     async function fetchMedia(reset = false) {
@@ -615,7 +620,7 @@
         const arMap = new Map();
         (arRes.results || []).forEach(item => arMap.set(item.id, item));
 
-        const items = (enRes.results || []).map(enItem => {
+        let items = (enRes.results || []).map(enItem => {
           const arItem = arMap.get(enItem.id) || {};
           return {
             ...enItem, mediaType,
@@ -624,6 +629,15 @@
             arOverview: arItem.overview || enItem.overview || "لا يوجد وصف متاح حالياً."
           };
         });
+
+        // ترتيب فعلي حسب تقييم IMDb الحقيقي عندما يكون زر "الأفضل" مفعّلاً
+        if (isBestActive) {
+          items.sort((a, b) => {
+            const diff = getEffectiveNumericScore(b, mediaType) - getEffectiveNumericScore(a, mediaType);
+            if (Math.abs(diff) > 0.001) return diff;
+            return (b.vote_count || 0) - (a.vote_count || 0);
+          });
+        }
 
         totalPages = enRes.total_pages || 1;
         totalResults = enRes.total_results || items.length;
