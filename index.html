@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سينما وورلد | مكتبة الأفلام والمسلسلات العالمية والعربية (1975 - 2026)</title>
-  <meta name="description" content="استكشف وقيّم آلاف الأفلام والمسلسلات العالمية والعربية من عام 1975 حتى 2026 مع جدول تقييمات الحلقات والمواسم." />
+  <title>سينما وورلد | مكتبة الأفلام والمسلسلات العالمية والعربية (1970 - 2026)</title>
+  <meta name="description" content="استكشف وقيّم آلاف الأفلام والمسلسلات العالمية والعربية مع جدول تقييمات الحلقات والمواسم." />
   <meta name="google-site-verification" content="44l26ogbKjO5-W_XaSzMSNGSese-FUbwCMXSPp1_L8g" />
   <script src="https://www.youtube.com/iframe_api"></script>
   <style>
@@ -172,8 +172,8 @@
 
   <section class="controls-section" id="controlsSection">
     <div class="arabic-sub-tabs" id="arabicSubTabs">
-      <button type="button" class="arabic-sub-btn active" id="arSub-movie" onclick="switchArabicMediaType('movie')">🎬 أفلام عربية (1975 - 2026)</button>
-      <button type="button" class="arabic-sub-btn" id="arSub-tv" onclick="switchArabicMediaType('tv')">📺 مسلسلات عربية (1975 - 2026)</button>
+      <button type="button" class="arabic-sub-btn active" id="arSub-movie" onclick="switchArabicMediaType('movie')">🎬 أفلام عربية</button>
+      <button type="button" class="arabic-sub-btn" id="arSub-tv" onclick="switchArabicMediaType('tv')">📺 مسلسلات عربية</button>
     </div>
 
     <div class="search-bar">
@@ -191,9 +191,9 @@
         </div>
 
         <div class="filter-group">
-          <label>سنة الإصدار (1975 - 2026)</label>
+          <label>سنة الإصدار (1970 - 2026)</label>
           <select id="yearSelect" onchange="applyFilters()">
-            <option value="">جميع السنوات (1975 - 2026)</option>
+            <option value="">جميع السنوات (1970 - 2026)</option>
           </select>
         </div>
       </div>
@@ -206,7 +206,7 @@
 
   <div class="status-bar">
     <div id="resultsInfo">جاري تحميل المكتبة الشاملة...</div>
-    <div class="badge-live">● سينما وورلد • 1975 - 2026</div>
+    <div class="badge-live">● سينما وورلد • 1970 - 2026</div>
   </div>
 
   <main class="media-grid" id="mediaGrid"></main>
@@ -287,62 +287,62 @@
     let ytPlayerInstance = null, activePlaybackToken = 0, selectedSeasonNumber = null, selectedEpisodeNumber = null;
     let currentSeasonEpisodes = [], allSeasonsMatrixData = [], graphMode = "global";
 
-    // تقييمات IMDb الرسمية لأقوى وأشهر الأفلام والمسلسلات في العالم
+    // التقييمات العالمية الرسمية الموثقة (IMDb Top Rated) لأشهر الأفلام والمسلسلات
     const IMDB_SCORES = {
-      "movie_278": 9.3,   // The Shawshank Redemption
-      "movie_238": 9.2,   // The Godfather
-      "movie_155": 9.0,   // The Dark Knight
-      "movie_240": 9.0,   // The Godfather Part II
-      "movie_389": 9.0,   // 12 Angry Men
-      "movie_424": 9.0,   // Schindler's List
-      "movie_122": 9.0,   // The Lord of the Rings: The Return of the King
-      "movie_680": 8.9,   // Pulp Fiction
-      "movie_120": 8.9,   // The Lord of the Rings: The Fellowship of the Ring
-      "movie_429": 8.8,   // The Good, the Bad and the Ugly
-      "movie_13": 8.8,    // Forrest Gump
-      "movie_121": 8.8,   // The Lord of the Rings: The Two Towers
-      "movie_550": 8.8,   // Fight Club
-      "movie_27205": 8.8, // Inception
-      "movie_1891": 8.7,  // Star Wars: The Empire Strikes Back
-      "movie_603": 8.7,   // The Matrix
-      "movie_769": 8.7,   // GoodFellas
-      "movie_157336": 8.7,// Interstellar
-      "movie_807": 8.6,   // Se7en
-      "movie_129": 8.6,   // Spirited Away
-      "movie_497": 8.6,   // The Green Mile
-      "movie_637": 8.6,   // Life Is Beautiful
-      "movie_372058": 8.4,// Your Name
-      "movie_496243": 8.5,// Parasite
-      "movie_244786": 8.5,// Whiplash
-      "movie_1124": 8.5,  // The Prestige
-      "movie_299536": 8.4,// Avengers: Infinity War
-      "movie_299534": 8.4,// Avengers: Endgame
-      "movie_475557": 8.4,// Joker
-      "movie_693134": 8.5,// Dune: Part Two
+      "movie_278": 9.3,    // The Shawshank Redemption
+      "movie_238": 9.2,    // The Godfather
+      "movie_155": 9.0,    // The Dark Knight
+      "movie_240": 9.0,    // The Godfather Part II
+      "movie_389": 9.0,    // 12 Angry Men
+      "movie_424": 9.0,    // Schindler's List
+      "movie_122": 9.0,    // The Lord of the Rings: The Return of the King
+      "movie_680": 8.9,    // Pulp Fiction
+      "movie_120": 8.9,    // The Lord of the Rings: The Fellowship of the Ring
+      "movie_429": 8.8,    // The Good, the Bad and the Ugly
+      "movie_13": 8.8,     // Forrest Gump
+      "movie_121": 8.8,    // The Lord of the Rings: The Two Towers
+      "movie_550": 8.8,    // Fight Club
+      "movie_27205": 8.8,  // Inception
+      "movie_1891": 8.7,   // Star Wars: The Empire Strikes Back
+      "movie_603": 8.7,    // The Matrix
+      "movie_769": 8.7,    // GoodFellas
+      "movie_157336": 8.7, // Interstellar
+      "movie_807": 8.6,    // Se7en
+      "movie_129": 8.6,    // Spirited Away
+      "movie_497": 8.6,    // The Green Mile
+      "movie_637": 8.6,    // Life Is Beautiful
+      "movie_496243": 8.5, // Parasite
+      "movie_244786": 8.5, // Whiplash
+      "movie_1124": 8.5,   // The Prestige
+      "movie_693134": 8.5, // Dune: Part Two
+      "movie_372058": 8.4, // Your Name
+      "movie_299536": 8.4, // Avengers: Infinity War
+      "movie_299534": 8.4, // Avengers: Endgame
+      "movie_475557": 8.4, // Joker
 
-      "tv_1396": 9.5,     // Breaking Bad
-      "tv_87108": 9.3,    // Chernobyl
-      "tv_1438": 9.3,     // The Wire
-      "tv_246": 9.3,      // Avatar: The Last Airbender
-      "tv_1398": 9.2,     // The Sopranos
-      "tv_1399": 9.2,     // Game of Thrones
-      "tv_1429": 9.1,     // Attack on Titan
-      "tv_19885": 9.1,    // Sherlock
-      "tv_60625": 9.1,    // Rick and Morty
-      "tv_60059": 9.0,    // Better Call Saul
-      "tv_2316": 9.0,     // The Office
-      "tv_94605": 9.0,    // Arcane
-      "tv_37854": 9.0,    // One Piece
-      "tv_1668": 8.9,     // Friends
-      "tv_60574": 8.8,    // Peaky Blinders
-      "tv_100088": 8.7,   // The Last of Us
-      "tv_66732": 8.7,    // Stranger Things
-      "tv_70523": 8.7,    // Dark
-      "tv_31910": 8.7,    // Naruto Shippuden
-      "tv_2288": 8.3,     // Prison Break
-      "tv_4607": 8.3,     // Lost
-      "tv_1402": 8.1,     // The Walking Dead
-      "tv_124364": 7.8    // From
+      "tv_1396": 9.5,      // Breaking Bad
+      "tv_87108": 9.3,     // Chernobyl
+      "tv_1438": 9.3,      // The Wire
+      "tv_246": 9.3,       // Avatar: The Last Airbender
+      "tv_1398": 9.2,      // The Sopranos
+      "tv_1399": 9.2,      // Game of Thrones
+      "tv_1429": 9.1,      // Attack on Titan
+      "tv_19885": 9.1,     // Sherlock
+      "tv_60625": 9.1,     // Rick and Morty
+      "tv_60059": 9.0,     // Better Call Saul
+      "tv_2316": 9.0,      // The Office
+      "tv_94605": 9.0,     // Arcane
+      "tv_37854": 9.0,     // One Piece
+      "tv_1668": 8.9,      // Friends
+      "tv_60574": 8.8,     // Peaky Blinders
+      "tv_100088": 8.7,    // The Last of Us
+      "tv_66732": 8.7,     // Stranger Things
+      "tv_70523": 8.7,     // Dark
+      "tv_31910": 8.7,     // Naruto Shippuden
+      "tv_2288": 8.3,      // Prison Break
+      "tv_4607": 8.3,      // Lost
+      "tv_1402": 8.1,      // The Walking Dead
+      "tv_124364": 7.8     // From
     };
 
     function getEffectiveNumericScore(item, mediaType) {
@@ -437,8 +437,8 @@
 
     function populateYears() {
       const ySel = document.getElementById("yearSelect");
-      ySel.innerHTML = '<option value="">جميع السنوات (1975 - 2026)</option>';
-      for (let y = 2026; y >= 1975; y--) {
+      ySel.innerHTML = '<option value="">جميع السنوات (1970 - 2026)</option>';
+      for (let y = 2026; y >= 1970; y--) {
         const opt = document.createElement("option");
         opt.value = y; opt.textContent = y;
         ySel.appendChild(opt);
@@ -565,8 +565,31 @@
       if (year === "2026") return mediaType === "movie" ? 250 : 120;
       if (year === "2025") return mediaType === "movie" ? 800 : 300;
       if (year || genre) return mediaType === "movie" ? 1500 : 600;
-      // 15,000 للأفلام و 4,500 للمسلسلات يستبعد أي فيلم جديد ويُبقي الكلاسيكيات والأساطير فقط
-      return mediaType === "movie" ? 15000 : 4500;
+      return mediaType === "movie" ? 10000 : 3500;
+    }
+
+    async function fetchPageBilingual(baseUrl, pageNum, mediaType) {
+      const [arRes, enRes] = await Promise.all([
+        fetch(`${baseUrl}&page=${pageNum}&language=ar-SA`).then(r => r.json()),
+        fetch(`${baseUrl}&page=${pageNum}&language=en-US`).then(r => r.json())
+      ]);
+      const arMap = new Map();
+      (arRes.results || []).forEach(item => arMap.set(item.id, item));
+      const items = (enRes.results || []).map(enItem => {
+        const arItem = arMap.get(enItem.id) || {};
+        return {
+          ...enItem,
+          mediaType,
+          arTitle: arItem.title || arItem.name || "",
+          enTitle: enItem.title || enItem.name || "",
+          arOverview: arItem.overview || enItem.overview || "لا يوجد وصف متاح حالياً."
+        };
+      });
+      return {
+        items,
+        totalPages: enRes.total_pages || 1,
+        totalResults: enRes.total_results || items.length
+      };
     }
 
     async function fetchMedia(reset = false) {
@@ -588,59 +611,71 @@
       }
 
       try {
-        let url = "";
+        let baseUrl = "";
 
         if (currentMode === "search" && currentQuery && !isBestActive) {
-          url = `${BASE_URL}/search/${mediaType}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(currentQuery)}&page=${currentPage}&include_adult=false`;
-          if (year) url += mediaType === "movie" ? `&primary_release_year=${year}` : `&first_air_date_year=${year}`;
+          baseUrl = `${BASE_URL}/search/${mediaType}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(currentQuery)}&include_adult=false`;
+          if (year) baseUrl += mediaType === "movie" ? `&primary_release_year=${year}` : `&first_air_date_year=${year}`;
         } else {
           const apiSort = isBestActive ? "vote_average.desc" : "popularity.desc";
-          url = `${BASE_URL}/discover/${mediaType}?api_key=${TMDB_API_KEY}&sort_by=${apiSort}&page=${currentPage}&include_adult=false`;
+          baseUrl = `${BASE_URL}/discover/${mediaType}?api_key=${TMDB_API_KEY}&sort_by=${apiSort}&include_adult=false`;
 
           if (isBestActive) {
-            url += `&vote_count.gte=${getStrictMinVotes(mediaType, isArabicOnly, year, genre)}`;
+            baseUrl += `&vote_count.gte=${getStrictMinVotes(mediaType, isArabicOnly, year, genre)}`;
           }
 
-          if (isArabicOnly) url += `&with_original_language=ar`;
-          if (genre) url += `&with_genres=${genre}`;
+          if (isArabicOnly) baseUrl += `&with_original_language=ar`;
+          if (genre) baseUrl += `&with_genres=${genre}`;
           if (year) {
-            url += mediaType === "movie" ? `&primary_release_year=${year}` : `&first_air_date_year=${year}`;
+            baseUrl += mediaType === "movie" ? `&primary_release_year=${year}` : `&first_air_date_year=${year}`;
           } else {
-            url += mediaType === "movie"
-              ? `&primary_release_date.gte=1975-01-01&primary_release_date.lte=2026-12-31`
-              : `&first_air_date.gte=1975-01-01&first_air_date.lte=2026-12-31`;
+            baseUrl += mediaType === "movie"
+              ? `&primary_release_date.gte=1970-01-01&primary_release_date.lte=2026-12-31`
+              : `&first_air_date.gte=1970-01-01&first_air_date.lte=2026-12-31`;
           }
         }
 
-        const [arRes, enRes] = await Promise.all([
-          fetch(`${url}&language=ar-SA`).then(r => r.json()),
-          fetch(`${url}&language=en-US`).then(r => r.json())
-        ]);
+        let items = [];
+        let startRank = 0;
 
-        const arMap = new Map();
-        (arRes.results || []).forEach(item => arMap.set(item.id, item));
+        // في وضع "الأفضل" عند الفتح الأول: نسحب أول 5 صفحات (100 عمل) معاً لنرتبها عالمياً بدون ما ينزل Game of Thrones أو Godfather لتحت!
+        if (isBestActive && reset) {
+          const batch = await Promise.all([1, 2, 3, 4, 5].map(p => fetchPageBilingual(baseUrl, p, mediaType)));
+          const seen = new Set();
+          batch.forEach(b => {
+            b.items.forEach(it => {
+              if (!seen.has(it.id)) {
+                seen.add(it.id);
+                items.push(it);
+              }
+            });
+          });
+          totalPages = batch[0].totalPages;
+          totalResults = batch[0].totalResults;
+          currentPage = Math.min(5, totalPages);
 
-        let items = (enRes.results || []).map(enItem => {
-          const arItem = arMap.get(enItem.id) || {};
-          return {
-            ...enItem, mediaType,
-            arTitle: arItem.title || arItem.name || "",
-            enTitle: enItem.title || enItem.name || "",
-            arOverview: arItem.overview || enItem.overview || "لا يوجد وصف متاح حالياً."
-          };
-        });
-
-        // ترتيب فعلي حسب تقييم IMDb الحقيقي عندما يكون زر "الأفضل" مفعّلاً
-        if (isBestActive) {
           items.sort((a, b) => {
             const diff = getEffectiveNumericScore(b, mediaType) - getEffectiveNumericScore(a, mediaType);
             if (Math.abs(diff) > 0.001) return diff;
             return (b.vote_count || 0) - (a.vote_count || 0);
           });
+          startRank = 0;
+        } else {
+          const res = await fetchPageBilingual(baseUrl, currentPage, mediaType);
+          items = res.items;
+          totalPages = res.totalPages;
+          totalResults = res.totalResults;
+          startRank = grid.querySelectorAll(".card").length;
+
+          if (isBestActive) {
+            items.sort((a, b) => {
+              const diff = getEffectiveNumericScore(b, mediaType) - getEffectiveNumericScore(a, mediaType);
+              if (Math.abs(diff) > 0.001) return diff;
+              return (b.vote_count || 0) - (a.vote_count || 0);
+            });
+          }
         }
 
-        totalPages = enRes.total_pages || 1;
-        totalResults = enRes.total_results || items.length;
         if (reset) grid.innerHTML = "";
 
         if (items.length === 0 && reset) {
@@ -649,13 +684,13 @@
           return;
         }
 
-        renderCards(items, isBestActive, (currentPage - 1) * 20);
+        renderCards(items, isBestActive, startRank);
         const typeLabel = isArabicOnly
           ? (mediaType === "movie" ? "فيلم عربي" : "مسلسل عربي")
           : (mediaType === "movie" ? "فيلم" : "مسلسل");
 
         info.textContent = isBestActive
-          ? `الأفضل: ${totalResults.toLocaleString()} ${typeLabel} مرتبة حسب أعلى تقييم عالمي حقيقي (صفحة ${currentPage} من ${totalPages})`
+          ? `الأفضل: أقوى ${totalResults.toLocaleString()} ${typeLabel} مرتبة حسب التقييم العالمي الحقيقي`
           : `تم العثور على ${totalResults.toLocaleString()} ${typeLabel} (صفحة ${currentPage} من ${totalPages})`;
 
         if (currentPage < totalPages) {
