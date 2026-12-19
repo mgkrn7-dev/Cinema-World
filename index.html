@@ -431,7 +431,7 @@
       z-index: 999;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 10px;
       backdrop-filter: blur(8px);
     }
 
@@ -455,7 +455,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 18px;
+      padding: 14px 16px;
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -465,7 +465,7 @@
     }
 
     .modal-header h2 {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       color: #fff;
     }
 
@@ -489,8 +489,8 @@
     .now-playing-banner {
       background: #10141f;
       border-bottom: 1px solid var(--border);
-      padding: 8px 18px;
-      font-size: 0.88rem;
+      padding: 8px 16px;
+      font-size: 0.86rem;
       color: var(--accent);
       font-weight: 700;
       display: flex;
@@ -557,7 +557,7 @@
     }
 
     .modal-details {
-      padding: 18px;
+      padding: 14px;
     }
 
     .modal-top-bar {
@@ -565,17 +565,17 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
 
     .modal-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.92rem;
+      gap: 8px;
+      font-size: 0.9rem;
       color: var(--accent);
       font-weight: 700;
     }
@@ -584,7 +584,7 @@
       background: var(--bg);
       border: 1px solid var(--border);
       color: #fff;
-      padding: 9px 18px;
+      padding: 8px 16px;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
@@ -601,8 +601,8 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -613,18 +613,18 @@
     .rating-stars {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 4px;
     }
 
     .star-score-btn {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
       transition: all 0.15s;
     }
@@ -636,13 +636,13 @@
       border-color: var(--accent);
     }
 
-    /* Series Graph Matrix (All Seasons & Episodes Ratings) */
+    /* Series Graph Matrix — Fits 100% width with NO horizontal scroll */
     .graph-section {
       background: #080a0f;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 18px;
+      padding: 12px 8px;
+      margin-bottom: 16px;
     }
 
     .graph-header {
@@ -650,8 +650,9 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 0 4px;
     }
 
     .graph-mode-tabs {
@@ -661,18 +662,21 @@
       border-radius: 10px;
       border: 1px solid var(--border);
       gap: 4px;
+      width: 100%;
     }
 
     .graph-mode-btn {
+      flex: 1;
       background: transparent;
       border: none;
       color: var(--muted);
-      padding: 6px 14px;
+      padding: 8px 8px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s;
+      text-align: center;
     }
 
     .graph-mode-btn.active {
@@ -680,73 +684,104 @@
       color: #fff;
     }
 
+    .graph-share-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .publish-rating-btn {
+      width: 100%;
+      background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.2s;
+    }
+
+    .publish-rating-btn:hover {
+      opacity: 0.92;
+    }
+
     .graph-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.76rem;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.72rem;
       color: #d1d5db;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      padding: 0 4px;
     }
 
     .legend-item {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .legend-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       display: inline-block;
     }
 
-    .graph-scroll-wrap {
-      overflow-x: auto;
-      padding-bottom: 6px;
+    .graph-fit-wrap {
+      width: 100%;
+      overflow: hidden;
     }
 
     .series-graph-table {
+      width: 100%;
+      table-layout: fixed;
       border-collapse: separate;
-      border-spacing: 5px;
+      border-spacing: 3px;
       direction: ltr;
-      margin: 0 auto;
     }
 
     .series-graph-table th {
       color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 1px;
       text-align: center;
     }
 
     .ep-row-label {
+      width: 26px;
       color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding-right: 6px;
-      text-align: right;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-align: center;
       white-space: nowrap;
     }
 
     .rate-cell {
-      min-width: 44px;
-      height: 30px;
-      border-radius: 7px;
-      font-size: 0.82rem;
+      height: 26px;
+      border-radius: 5px;
+      font-size: 0.74rem;
       font-weight: 800;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s;
-      padding: 0 6px;
+      transition: transform 0.15s;
+      padding: 0 1px;
       user-select: none;
     }
 
     .rate-cell:hover {
-      transform: scale(1.12);
-      box-shadow: 0 0 10px rgba(255,255,255,0.35);
+      transform: scale(1.08);
     }
 
     .rate-cell.empty {
@@ -756,22 +791,20 @@
 
     .rate-cell.empty:hover {
       transform: none;
-      box-shadow: none;
     }
 
-    /* Color Tiers matching Series Graph */
-    .tier-cinema { background: #1d9bf0; color: #05131f; }   /* 9.5 - 10 */
-    .tier-awesome { background: #10b981; color: #031c13; }  /* 8.8 - 9.4 */
-    .tier-great { background: #4ade80; color: #052e16; }    /* 8.0 - 8.7 */
-    .tier-good { background: #facc15; color: #271f02; }     /* 7.0 - 7.9 */
-    .tier-regular { background: #fb923c; color: #2b1102; }  /* 6.0 - 6.9 */
-    .tier-bad { background: #ef4444; color: #fff; }         /* < 6.0 */
+    .tier-cinema { background: #1d9bf0; color: #05131f; }
+    .tier-awesome { background: #10b981; color: #031c13; }
+    .tier-great { background: #4ade80; color: #052e16; }
+    .tier-good { background: #facc15; color: #271f02; }
+    .tier-regular { background: #fb923c; color: #2b1102; }
+    .tier-bad { background: #ef4444; color: #fff; }
 
     .modal-overview {
       color: #d1d5db;
-      font-size: 0.94rem;
-      line-height: 1.75;
-      margin-bottom: 18px;
+      font-size: 0.93rem;
+      line-height: 1.7;
+      margin-bottom: 16px;
     }
 
     /* Seasons & Episodes Selector */
@@ -785,7 +818,7 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px;
       margin-bottom: 16px;
     }
 
@@ -794,26 +827,42 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
-    .season-buttons-bar {
+    /* تخطيط عمودين: 5 مواسم على اليمين والباقي على اليسار */
+    .seasons-two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      direction: rtl;
+    }
+
+    .seasons-single-col {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .season-col {
+      display: flex;
+      flex-direction: column;
       gap: 8px;
     }
 
     .season-pill-btn {
+      width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 14px;
+      padding: 10px 10px;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s;
+      text-align: center;
     }
 
     .season-pill-btn:hover {
@@ -836,14 +885,16 @@
     }
 
     .season-trailer-btn {
+      flex: 1;
       background: var(--surface-hover);
       color: #fff;
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 9px 12px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       cursor: pointer;
+      text-align: center;
     }
 
     .season-trailer-btn:hover {
@@ -854,12 +905,12 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px;
     }
 
     .episodes-grid-pills {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
       gap: 8px;
       margin-top: 12px;
     }
@@ -868,9 +919,9 @@
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 8px;
+      padding: 9px 6px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
@@ -893,20 +944,20 @@
     }
 
     .ep-pill-sub {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       opacity: 0.88;
       font-weight: 600;
     }
 
     .active-episode-panel {
-      margin-top: 16px;
+      margin-top: 14px;
       background: var(--surface);
       border: 1px solid var(--primary);
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       animation: fadeIn 0.2s ease;
     }
 
@@ -920,12 +971,12 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .ep-title {
       font-weight: 800;
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       color: #fff;
     }
 
@@ -934,14 +985,14 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
 
     .ep-site-rate {
       background: rgba(245, 197, 24, 0.14);
       color: var(--accent);
       border: 1px solid rgba(245, 197, 24, 0.35);
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 8px;
       font-weight: 700;
     }
@@ -950,34 +1001,25 @@
       background: var(--primary);
       border: none;
       color: #fff;
-      padding: 7px 14px;
+      padding: 6px 12px;
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-    }
-
-    .ep-trailer-btn:hover {
-      background: var(--primary-hover);
     }
 
     .ep-close-toggle-btn {
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
     }
 
-    .ep-close-toggle-btn:hover {
-      color: #fff;
-      border-color: var(--primary);
-    }
-
     .ep-overview {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #d1d5db;
       line-height: 1.65;
     }
@@ -989,7 +1031,7 @@
       gap: 6px;
       padding-top: 10px;
       border-top: 1px dashed var(--border);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #f3f4f6;
     }
 
@@ -997,10 +1039,10 @@
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--muted);
-      width: 28px;
-      height: 28px;
+      width: 27px;
+      height: 27px;
       border-radius: 6px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -1010,6 +1052,23 @@
       background: var(--green);
       color: #fff;
       border-color: var(--green);
+    }
+
+    /* Toast notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      z-index: 2000;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      display: none;
     }
 
     .loader {
@@ -1031,6 +1090,20 @@
       }
       .episodes-grid-pills {
         grid-template-columns: repeat(3, 1fr);
+      }
+      .series-graph-table {
+        border-spacing: 2px;
+      }
+      .rate-cell {
+        height: 24px;
+        font-size: 0.68rem;
+      }
+      .series-graph-table th {
+        font-size: 0.68rem;
+      }
+      .ep-row-label {
+        width: 22px;
+        font-size: 0.65rem;
       }
     }
   </style>
@@ -1119,27 +1192,33 @@
           <div class="rating-stars" id="userRatingStars"></div>
         </div>
 
-        <!-- Series Graph Matrix (Global vs Personal Seasons & Episodes Ratings) -->
+        <!-- Series Graph Matrix (Global vs Personal + Share/Publish) -->
         <div class="graph-section" id="graphSection" style="display:none;">
           <div class="graph-header">
-            <strong style="font-size:0.98rem;">📊 جدول تقييمات المواسم والحلقات:</strong>
+            <strong style="font-size:0.95rem;">📊 جدول تقييمات المواسم والحلقات:</strong>
             <div class="graph-mode-tabs">
               <button class="graph-mode-btn active" id="btnGraphGlobal" onclick="setGraphMode('global')">🌍 التقييم العالمي (الكل)</button>
               <button class="graph-mode-btn" id="btnGraphPersonal" onclick="setGraphMode('personal')">⭐ تقييمي الشخصي (ما قيّمته فقط)</button>
             </div>
           </div>
 
+          <div class="graph-share-bar">
+            <button class="publish-rating-btn" onclick="publishCurrentRatings()">
+              📤 نشر ومشاركة التقييمات (الشخصية أو العالمية)
+            </button>
+          </div>
+
           <div class="graph-legend">
             <span class="legend-item"><span class="legend-dot" style="background:#1d9bf0;"></span> 9.5+ أسطوري</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> 8.8+ ممتاز جداً</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> 8.8+ ممتاز</span>
             <span class="legend-item"><span class="legend-dot" style="background:#4ade80;"></span> 8.0+ رائع</span>
             <span class="legend-item"><span class="legend-dot" style="background:#facc15;"></span> 7.0+ جيد</span>
             <span class="legend-item"><span class="legend-dot" style="background:#fb923c;"></span> 6.0+ متوسط</span>
             <span class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span> أقل من 6</span>
           </div>
 
-          <div class="graph-scroll-wrap" id="graphTableWrap">
-            <div style="color:var(--muted); font-size:0.88rem; text-align:center; padding:16px;">⏳ جاري بناء جدول تقييمات المواسم...</div>
+          <div class="graph-fit-wrap" id="graphTableWrap">
+            <div style="color:var(--muted); font-size:0.86rem; text-align:center; padding:14px;">⏳ جاري بناء جدول تقييمات المواسم...</div>
           </div>
         </div>
 
@@ -1150,9 +1229,9 @@
           <div class="season-picker-box">
             <div class="season-picker-header">
               <strong>📺 اختر الموسم (الجزء) لعرض حلقاته وتقييمها:</strong>
-              <span style="color:var(--muted); font-size:0.84rem;">اضغط على الموسم لعرض حلقاته فقط</span>
+              <span style="color:var(--muted); font-size:0.82rem;">5 على اليمين والباقي على اليسار</span>
             </div>
-            <div class="season-buttons-bar" id="seasonButtonsBar"></div>
+            <div id="seasonButtonsContainer"></div>
             <div class="season-trailer-actions">
               <button class="season-trailer-btn" onclick="playSeriesMainTrailer()">▶ إعلان المسلسل العام</button>
               <button class="season-trailer-btn" id="playSelectedSeasonBtn" style="display:none;" onclick="playSeasonTrailer()">▶ إعلان هذا الموسم</button>
@@ -1162,7 +1241,7 @@
           <div class="episodes-selector-box" id="episodesSelectorBox" style="display:none;">
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
               <strong id="episodesBoxTitle">🎞️ اختر الحلقة المطلوبة:</strong>
-              <span style="color:var(--muted); font-size:0.82rem;">اضغط على الحلقة للتقييم ومشاهدة الإعلان، واضغطها مرة ثانية لإغلاقها</span>
+              <span style="color:var(--muted); font-size:0.8rem;">اضغط الحلقة للتقييم والإعلان، واضغطها مرة ثانية لإغلاقها</span>
             </div>
             <div class="episodes-grid-pills" id="episodesGridPills"></div>
             <div id="activeEpisodePanel"></div>
@@ -1171,6 +1250,8 @@
       </div>
     </div>
   </div>
+
+  <div class="toast-msg" id="toastMsg">✅ تم نسخ التقييمات بنجاح!</div>
 
   <script>
     const TMDB_API_KEY = "5ff5460161c4d7251f493aad8fc34e68";
@@ -1193,8 +1274,8 @@
     let selectedSeasonNumber = null;
     let selectedEpisodeNumber = null;
     let currentSeasonEpisodes = [];
-    let allSeasonsMatrixData = []; // تخزين بيانات جميع المواسم لبناء الجدول
-    let graphMode = "global"; // 'global' | 'personal'
+    let allSeasonsMatrixData = [];
+    let graphMode = "global";
 
     const PHONETIC_MAP = {
       "دون": "Dune",
@@ -1265,6 +1346,15 @@
       { id: 10768, name: "حرب وسياسة" },
       { id: 37, name: "ويسترن (Western)" }
     ];
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      el.style.display = "block";
+      setTimeout(() => {
+        el.style.display = "none";
+      }, 2800);
+    }
 
     function getSavedList() {
       try {
@@ -1341,7 +1431,6 @@
       const ratings = getEpisodeRatings();
       ratings[`${tvId}_s${seasonNum}_e${epNum}`] = score;
       localStorage.setItem(STORAGE_EP_RATINGS_KEY, JSON.stringify(ratings));
-      // تحديث آخر تقييم للمسلسل تلقائياً ليعكس آخر تقييم للمستخدم
       setUserRating(tvId, "tv", score);
     }
 
@@ -1661,6 +1750,8 @@
       graphSection.style.display = "none";
       episodesSelectorBox.style.display = "none";
       playSelectedSeasonBtn.style.display = "none";
+      document.getElementById("btnGraphGlobal").classList.add("active");
+      document.getElementById("btnGraphPersonal").classList.remove("active");
 
       updateModalSaveButton();
       renderModalUserRating();
@@ -1690,20 +1781,9 @@
 
           const seasons = (tvDetails.seasons || []).filter(s => s.season_number > 0);
           if (seasons.length > 0) {
-            const seasonButtonsBar = document.getElementById("seasonButtonsBar");
-            seasonButtonsBar.innerHTML = "";
-            seasons.forEach(s => {
-              const btn = document.createElement("button");
-              btn.className = "season-pill-btn";
-              btn.dataset.season = s.season_number;
-              btn.textContent = `الموسم ${s.season_number} (${s.episode_count} حلقة)`;
-              btn.onclick = () => selectSeason(s.season_number);
-              seasonButtonsBar.appendChild(btn);
-            });
+            renderSeasonButtonsTwoCols(seasons);
             seriesSection.style.display = "block";
             graphSection.style.display = "block";
-
-            // جلب تقييمات جميع المواسم والحلقات بالتوازي لبناء جدول Series Graph
             await loadAllSeasonsMatrix(item.id, seasons);
           }
         } catch (e) {
@@ -1712,12 +1792,49 @@
       }
     }
 
+    // ترتيب المواسم: إذا أكثر من 5 -> 5 على اليمين والباقي على اليسار
+    function renderSeasonButtonsTwoCols(seasons) {
+      const container = document.getElementById("seasonButtonsContainer");
+      container.innerHTML = "";
+
+      const createBtn = (s) => {
+        const btn = document.createElement("button");
+        btn.className = "season-pill-btn";
+        btn.dataset.season = s.season_number;
+        btn.textContent = `الموسم ${s.season_number} (${s.episode_count} حلقة)`;
+        btn.onclick = () => selectSeason(s.season_number);
+        return btn;
+      };
+
+      if (seasons.length > 5) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "seasons-two-cols";
+
+        const rightCol = document.createElement("div");
+        rightCol.className = "season-col";
+        seasons.slice(0, 5).forEach(s => rightCol.appendChild(createBtn(s)));
+
+        const leftCol = document.createElement("div");
+        leftCol.className = "season-col";
+        seasons.slice(5).forEach(s => leftCol.appendChild(createBtn(s)));
+
+        // في RTL: العمود الأول يظهر على اليمين، والعمود الثاني على اليسار
+        wrapper.appendChild(rightCol);
+        wrapper.appendChild(leftCol);
+        container.appendChild(wrapper);
+      } else {
+        const wrapper = document.createElement("div");
+        wrapper.className = "seasons-single-col";
+        seasons.forEach(s => wrapper.appendChild(createBtn(s)));
+        container.appendChild(wrapper);
+      }
+    }
+
     async function loadAllSeasonsMatrix(tvId, seasons) {
       const wrap = document.getElementById("graphTableWrap");
-      wrap.innerHTML = '<div style="color:var(--muted); font-size:0.88rem; text-align:center; padding:16px;">⏳ جاري بناء جدول تقييمات جميع المواسم والحلقات...</div>';
+      wrap.innerHTML = '<div style="color:var(--muted); font-size:0.86rem; text-align:center; padding:14px;">⏳ جاري بناء جدول تقييمات جميع المواسم والحلقات...</div>';
 
       try {
-        // جلب أول 20 موسم بالتوازي كحد أقصى للأداء السريع
         const targetSeasons = seasons.slice(0, 20);
         const results = await Promise.all(
           targetSeasons.map(s =>
@@ -1764,7 +1881,6 @@
       const tvId = activeModalItem.id;
       let seasonsToShow = allSeasonsMatrixData;
 
-      // في وضع التقييم الشخصي: نعرض فقط المواسم التي قيّم المستخدم حلقة واحدة منها على الأقل
       if (graphMode === "personal") {
         seasonsToShow = allSeasonsMatrixData.filter(s =>
           s.episodes.some(ep => getEpisodeRating(tvId, s.season_number, ep.episode_number) > 0)
@@ -1772,7 +1888,7 @@
 
         if (seasonsToShow.length === 0) {
           wrap.innerHTML = `
-            <div style="color:var(--muted); font-size:0.88rem; text-align:center; padding:18px;">
+            <div style="color:var(--muted); font-size:0.86rem; text-align:center; padding:16px;">
               ⭐ لم تقم بتقييم أي حلقة من هذا المسلسل بعد.<br/>
               اختر أي موسم وحلقة من الأسفل وقيّمها، وستظهر هنا مواسمك المقيّمة فقط!
             </div>
@@ -1781,7 +1897,6 @@
         }
       }
 
-      // أقصى عدد حلقات في المواسم المعروضة
       let maxEpisodes = 0;
       seasonsToShow.forEach(s => {
         if (graphMode === "personal") {
@@ -1797,14 +1912,13 @@
 
       if (maxEpisodes === 0) maxEpisodes = 1;
 
-      let html = `<table class="series-graph-table"><thead><tr><th></th>`;
+      let html = `<table class="series-graph-table"><thead><tr><th class="ep-row-label"></th>`;
       seasonsToShow.forEach(s => {
         html += `<th>S${s.season_number}</th>`;
       });
       html += `</tr></thead><tbody>`;
 
       for (let epNum = 1; epNum <= maxEpisodes; epNum++) {
-        // في وضع التقييم الشخصي، نتخطى صفوف الحلقات التي لم يقيّمها في أي موسم معروض
         if (graphMode === "personal") {
           const hasAnyInRow = seasonsToShow.some(s => getEpisodeRating(tvId, s.season_number, epNum) > 0);
           if (!hasAnyInRow) continue;
@@ -1824,7 +1938,7 @@
               html += `<td class="rate-cell empty"></td>`;
             } else {
               const tier = getTierClass(myScore);
-              html += `<td class="rate-cell ${tier}" title="الموسم ${s.season_number} الحلقة ${epNum} — تقييمك: ${myScore}/10" onclick="jumpToSeasonEpisode(${s.season_number}, ${epNum})">${myScore}</td>`;
+              html += `<td class="rate-cell ${tier}" onclick="jumpToSeasonEpisode(${s.season_number}, ${epNum})">${myScore}</td>`;
             }
           } else {
             const gScore = epObj.vote_average;
@@ -1833,7 +1947,7 @@
             } else {
               const formatted = gScore.toFixed(1);
               const tier = getTierClass(gScore);
-              html += `<td class="rate-cell ${tier}" title="S${s.season_number} E${epNum} — التقييم العالمي: ${formatted}" onclick="jumpToSeasonEpisode(${s.season_number}, ${epNum})">${formatted}</td>`;
+              html += `<td class="rate-cell ${tier}" onclick="jumpToSeasonEpisode(${s.season_number}, ${epNum})">${formatted}</td>`;
             }
           }
         });
@@ -1842,6 +1956,73 @@
 
       html += `</tbody></table>`;
       wrap.innerHTML = html;
+    }
+
+    // نشر ومشاركة التقييمات (الشخصية أو العالمية)
+    async function publishCurrentRatings() {
+      if (!activeModalItem) return;
+      const tvId = activeModalItem.id;
+      const title = activeModalItem.arTitle && activeModalItem.arTitle !== activeModalItem.enTitle
+        ? `${activeModalItem.arTitle} (${activeModalItem.enTitle})`
+        : activeModalItem.enTitle;
+
+      let shareText = "";
+
+      if (graphMode === "personal") {
+        const myOverall = getUserRating(tvId, "tv");
+        shareText += `⭐ تقييماتي الشخصية لمسلسل: ${title}\n`;
+        if (myOverall) shareText += `التقييم العام: ${myOverall}/10\n`;
+        shareText += `━━━━━━━━━━━━━━\n`;
+
+        let hasEp = false;
+        allSeasonsMatrixData.forEach(s => {
+          const ratedEps = s.episodes.filter(ep => getEpisodeRating(tvId, s.season_number, ep.episode_number) > 0);
+          if (ratedEps.length > 0) {
+            hasEp = true;
+            shareText += `📺 الموسم ${s.season_number}:\n`;
+            ratedEps.forEach(ep => {
+              const sc = getEpisodeRating(tvId, s.season_number, ep.episode_number);
+              shareText += `  • الحلقة ${ep.episode_number}: ${sc}/10\n`;
+            });
+          }
+        });
+
+        if (!hasEp && !myOverall) {
+          showToast("⚠️ قيّم حلقة واحدة على الأقل أولاً قبل النشر!");
+          return;
+        }
+      } else {
+        const globalOverall = activeModalItem.vote_average ? activeModalItem.vote_average.toFixed(1) : "N/A";
+        shareText += `🌍 التقييمات العالمية لمسلسل: ${title}\n`;
+        shareText += `التقييم العام: ${globalOverall}/10\n`;
+        shareText += `━━━━━━━━━━━━━━\n`;
+
+        allSeasonsMatrixData.forEach(s => {
+          const epStrs = s.episodes.map(ep => `E${ep.episode_number}: ${ep.vote_average ? ep.vote_average.toFixed(1) : "-"}`);
+          shareText += `📺 S${s.season_number}: ${epStrs.join(" | ")}\n`;
+        });
+      }
+
+      shareText += `\nعبر موقع سينما وورلد 🎬`;
+
+      try {
+        if (navigator.share) {
+          await navigator.share({
+            title: `تقييمات ${title}`,
+            text: shareText
+          });
+        } else {
+          await navigator.clipboard.writeText(shareText);
+          showToast("✅ تم نسخ التقييمات! الصقها وانشرها في أي مكان");
+        }
+      } catch {
+        try {
+          await navigator.clipboard.writeText(shareText);
+          showToast("✅ تم نسخ التقييمات بنجاح!");
+        } catch {
+          showToast("تم تجهيز التقييمات للمشاركة");
+        }
+      }
     }
 
     async function jumpToSeasonEpisode(seasonNum, epNum) {
@@ -1895,7 +2076,7 @@
         const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(searchQuery)}`;
         videoContainer.innerHTML = `
           <div class="video-fallback">
-            <p style="font-size:1rem; font-weight:700;">🎬 لا يتوفر فيديو مدمج خاص بـ (${escapeHtml(label)}) في قاعدة البيانات.</p>
+            <p style="font-size:0.95rem; font-weight:700;">🎬 لا يتوفر فيديو مدمج خاص بـ (${escapeHtml(label)}) في قاعدة البيانات.</p>
             <div class="fallback-actions">
               <a class="yt-search-link" href="${ytUrl}" target="_blank" rel="noopener">▶ بحث مباشر عن إعلان هذه الحلقة في يوتيوب</a>
               ${showSeasonFallbackBtn ? `<button class="fallback-season-btn" onclick="playSeasonTrailer()">تشغيل إعلان الموسم ${selectedSeasonNumber}</button>` : ""}
@@ -1950,21 +2131,21 @@
 
       const episodesSelectorBox = document.getElementById("episodesSelectorBox");
       const playSelectedSeasonBtn = document.getElementById("playSelectedSeasonBtn");
-      const seasonButtonsBar = document.getElementById("seasonButtonsBar");
+      const seasonButtonsContainer = document.getElementById("seasonButtonsContainer");
 
       if (selectedSeasonNumber === seasonNum) {
         selectedSeasonNumber = null;
         selectedEpisodeNumber = null;
         episodesSelectorBox.style.display = "none";
         playSelectedSeasonBtn.style.display = "none";
-        seasonButtonsBar.querySelectorAll(".season-pill-btn").forEach(b => b.classList.remove("active"));
+        seasonButtonsContainer.querySelectorAll(".season-pill-btn").forEach(b => b.classList.remove("active"));
         return;
       }
 
       selectedSeasonNumber = seasonNum;
       selectedEpisodeNumber = null;
 
-      seasonButtonsBar.querySelectorAll(".season-pill-btn").forEach(b => {
+      seasonButtonsContainer.querySelectorAll(".season-pill-btn").forEach(b => {
         b.classList.toggle("active", Number(b.dataset.season) === seasonNum);
       });
 
