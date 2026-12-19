@@ -7,8 +7,7 @@
   <meta name="description" content="استكشف وقيّم آلاف الأفلام والمسلسلات العالمية والعربية من عام 1975 حتى 2026 مع جدول تقييمات الحلقات والمواسم والإعلانات الرسمية." />
   <meta name="keywords" content="أفلام, مسلسلات, أفلام عربية, مسلسلات عربية, تقييم مسلسلات, سينما وورلد, 1975, 2026" />
   <meta name="robots" content="index, follow" />
-  <!-- ضع كود التحقق من Google Search Console هنا مكان النص الإنجليزي -->
-  <meta name="google-site-verification" content="PASTE_GOOGLE_VERIFICATION_CODE_HERE" />
+  <meta name="google-site-verification" content="44l26ogbKjO5-W_XaSzMSNGSese-FUbwCMXSPp1_L8g" />
 
   <style>
     :root {
@@ -457,7 +456,6 @@
       background: var(--primary);
     }
 
-    /* Modal Player & Series Details */
     .modal {
       display: none;
       position: fixed;
@@ -1156,7 +1154,6 @@
   </header>
 
   <section class="controls-section" id="controlsSection">
-    <!-- تبديل سريع للأفلام أو المسلسلات العربية -->
     <div class="arabic-sub-tabs" id="arabicSubTabs">
       <button class="arabic-sub-btn active" id="arSub-movie" onclick="switchArabicMediaType('movie')">🎬 أفلام عربية (1975 - 2026)</button>
       <button class="arabic-sub-btn" id="arSub-tv" onclick="switchArabicMediaType('tv')">📺 مسلسلات عربية (1975 - 2026)</button>
@@ -1296,8 +1293,8 @@
     const STORAGE_RATINGS_KEY = "cinema_world_user_ratings_v1";
     const STORAGE_EP_RATINGS_KEY = "cinema_world_ep_ratings_v1";
 
-    let currentTab = "movie"; // 'movie' | 'tv' | 'arabic' | 'saved'
-    let arabicMediaType = "movie"; // 'movie' | 'tv'
+    let currentTab = "movie";
+    let arabicMediaType = "movie";
     let currentPage = 1;
     let totalPages = 1;
     let totalResults = 0;
