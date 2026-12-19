@@ -11,7 +11,7 @@
     :root {
       --bg: #0b0d13; --surface: #141824; --surface-hover: #1d2334;
       --primary: #e50914; --primary-hover: #ff1e29; --accent: #f5c518;
-      --green: #10b981; --text: #f3f4f6; --muted: #9ca3af; --border: #262d40;
+      --green: #10b981; --green-dark: #059669; --text: #f3f4f6; --muted: #9ca3af; --border: #262d40;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
@@ -31,11 +31,49 @@
     .search-input { flex: 1; background: var(--surface); border: 1px solid var(--border); color: #fff; padding: 13px 16px; border-radius: 12px; font-size: 0.98rem; outline: none; }
     .search-input:focus { border-color: var(--primary); }
     .search-btn { background: var(--primary); color: #fff; border: none; padding: 0 22px; border-radius: 12px; font-weight: 700; font-size: 0.98rem; cursor: pointer; }
-    .filters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; background: var(--surface); padding: 14px; border-radius: 14px; border: 1px solid var(--border); }
-    .filter-group { display: flex; flex-direction: column; gap: 5px; }
-    .filter-group label { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
-    select { background: var(--bg); color: #fff; border: 1px solid var(--border); padding: 10px 12px; border-radius: 10px; font-size: 0.94rem; outline: none; cursor: pointer; }
-    select#sortSelect { border-color: rgba(245, 197, 24, 0.5); font-weight: 700; }
+    .filters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; background: var(--surface); padding: 14px; border-radius: 14px; border: 1px solid var(--border); }
+    .filter-group { display: flex; flex-direction: column; gap: 6px; }
+    .filter-group label { font-size: 0.85rem; color: var(--muted); font-weight: 700; }
+    select { background: var(--bg); color: #fff; border: 1px solid var(--border); padding: 11px 12px; border-radius: 10px; font-size: 0.95rem; outline: none; cursor: pointer; width: 100%; }
+
+    /* زر الأفضل الأخضر المضيء */
+    .best-toggle-btn {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.22s ease;
+    }
+    .best-toggle-btn:hover {
+      border-color: var(--green);
+    }
+    .best-toggle-btn.active {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border-color: #34d399;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.55);
+    }
+    .best-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4b5563;
+      transition: 0.2s;
+    }
+    .best-toggle-btn.active .best-dot {
+      background: #ffffff;
+      box-shadow: 0 0 8px #ffffff;
+    }
+
     .status-bar { max-width: 1380px; margin: 14px auto 10px; padding: 0 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 0.92rem; }
     .badge-live { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; }
     .media-grid { max-width: 1380px; margin: 0 auto; padding: 8px 16px 36px; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
@@ -43,7 +81,7 @@
     .card:hover { transform: translateY(-5px); border-color: var(--primary); }
     .poster-wrap { position: relative; aspect-ratio: 2 / 3; background: #1a2030; overflow: hidden; }
     .poster-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .rank-badge { position: absolute; bottom: 10px; right: 10px; background: linear-gradient(135deg, #f5c518, #d97706); color: #0b0d13; padding: 3px 9px; border-radius: 8px; font-size: 0.8rem; font-weight: 900; z-index: 2; }
+    .rank-badge { position: absolute; bottom: 10px; right: 10px; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; padding: 3px 9px; border-radius: 8px; font-size: 0.82rem; font-weight: 900; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,0.6); }
     .rating-badge { position: absolute; top: 10px; right: 10px; background: rgba(11,13,19,0.9); color: var(--accent); padding: 4px 8px; border-radius: 8px; font-size: 0.82rem; font-weight: 800; border: 1px solid rgba(245,197,24,0.35); z-index: 2; }
     .user-rating-pill { position: absolute; bottom: 40px; right: 10px; background: rgba(16,185,129,0.94); color: #fff; padding: 3px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; z-index: 2; }
     .year-badge { position: absolute; top: 10px; left: 10px; background: rgba(229,9,20,0.92); color: #fff; padding: 3px 8px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; z-index: 2; }
@@ -151,24 +189,28 @@
       <button type="button" class="arabic-sub-btn active" id="arSub-movie" onclick="switchArabicMediaType('movie')">🎬 أفلام عربية (1975 - 2026)</button>
       <button type="button" class="arabic-sub-btn" id="arSub-tv" onclick="switchArabicMediaType('tv')">📺 مسلسلات عربية (1975 - 2026)</button>
     </div>
+
     <div class="search-bar">
-      <input type="text" id="searchInput" class="search-input" placeholder="ابحث بالاسم أو اكتب (الافضل) لعرض أعلى التقييمات الحقيقية..." onkeydown="if(event.key==='Enter') handleSearch()" />
+      <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن فيلم أو مسلسل بالعربي أو الإنجليزي..." onkeydown="if(event.key==='Enter') handleSearch()" />
       <button type="button" class="search-btn" onclick="handleSearch()">بحث</button>
     </div>
+
     <div class="filters-grid">
       <div class="filter-group">
-        <label>الترتيب والقائمة</label>
-        <select id="sortSelect" onchange="applyFilters()">
-          <option value="popularity">🔥 الأكثر شهرة ورواجاً</option>
-          <option value="top_rated">🏆 الأفضل (أعلى التقييمات الحقيقية)</option>
-        </select>
+        <label>القائمة المميزة</label>
+        <button type="button" id="bestFilterBtn" class="best-toggle-btn" onclick="toggleBestMode()">
+          <span class="best-dot"></span>
+          <span>🏆 الأفضل</span>
+        </button>
       </div>
+
       <div class="filter-group">
         <label>التصنيف / النوع</label>
         <select id="genreSelect" onchange="applyFilters()">
           <option value="">جميع التصنيفات</option>
         </select>
       </div>
+
       <div class="filter-group">
         <label>سنة الإصدار (1975 - 2026)</label>
         <select id="yearSelect" onchange="applyFilters()">
@@ -255,12 +297,12 @@
     const STORAGE_RATINGS_KEY = "cinema_world_user_ratings_v1";
     const STORAGE_EP_RATINGS_KEY = "cinema_world_ep_ratings_v1";
 
-    let currentTab = "movie", arabicMediaType = "movie", currentPage = 1, totalPages = 1, totalResults = 0;
+    let currentTab = "movie", arabicMediaType = "movie", isBestActive = false;
+    let currentPage = 1, totalPages = 1, totalResults = 0;
     let currentMode = "discover", currentQuery = "", activeModalItem = null, activeSeriesMainVideos = [];
     let ytPlayerInstance = null, activePlaybackToken = 0, selectedSeasonNumber = null, selectedEpisodeNumber = null;
     let currentSeasonEpisodes = [], allSeasonsMatrixData = [], graphMode = "global";
 
-    const TOP_RATED_KEYWORDS = ["الافضل", "افضل", "الافضل عالميا", "الافضل عربيا", "افضل الافلام", "افضل المسلسلات", "top", "top rated", "best"];
     const PHONETIC_MAP = {
       "دون": "Dune", "ديون": "Dune", "كثيب": "Dune", "ذا قود فاذر": "The Godfather", "قود فاذر": "The Godfather",
       "العراب": "The Godfather", "سكريم": "Scream", "الصرخه": "Scream", "الصرخة": "Scream", "بريكنق باد": "Breaking Bad",
@@ -360,6 +402,17 @@
       });
     }
 
+    function toggleBestMode() {
+      isBestActive = !isBestActive;
+      document.getElementById("bestFilterBtn").classList.toggle("active", isBestActive);
+      if (isBestActive) {
+        currentQuery = "";
+        document.getElementById("searchInput").value = "";
+        currentMode = "discover";
+      }
+      fetchMedia(true);
+    }
+
     function switchType(tab) {
       currentTab = tab;
       ["movie", "tv", "arabic", "saved"].forEach(t => {
@@ -379,7 +432,7 @@
       controls.style.display = "block";
       arabicSubTabs.style.display = tab === "arabic" ? "flex" : "none";
       populateGenres();
-      currentMode = (currentMode === "search" && currentQuery) ? "search" : "discover";
+      currentMode = (currentMode === "search" && currentQuery && !isBestActive) ? "search" : "discover";
       fetchMedia(true);
     }
 
@@ -417,36 +470,48 @@
     }
 
     function handleSearch() {
-      const raw = document.getElementById("searchInput").value;
-      const norm = normalizeArabic(raw);
-      if (!norm) { currentQuery = ""; currentMode = "discover"; fetchMedia(true); return; }
-      if (TOP_RATED_KEYWORDS.some(k => normalizeArabic(k) === norm)) {
-        document.getElementById("sortSelect").value = "top_rated";
-        currentQuery = ""; currentMode = "discover"; fetchMedia(true); return;
+      const raw = document.getElementById("searchInput").value.trim();
+      if (!raw) {
+        currentQuery = "";
+        currentMode = "discover";
+        fetchMedia(true);
+        return;
+      }
+      if (isBestActive) {
+        isBestActive = false;
+        document.getElementById("bestFilterBtn").classList.remove("active");
       }
       currentQuery = resolveSearchQuery(raw);
       currentMode = "search";
       fetchMedia(true);
     }
 
-    function applyFilters() { currentMode = "discover"; fetchMedia(true); }
+    function applyFilters() {
+      currentMode = "discover";
+      fetchMedia(true);
+    }
 
     function resetAll() {
       if (currentTab === "saved") switchType("movie");
+      isBestActive = false;
+      document.getElementById("bestFilterBtn").classList.remove("active");
       document.getElementById("searchInput").value = "";
-      document.getElementById("sortSelect").value = "popularity";
       document.getElementById("genreSelect").value = "";
       document.getElementById("yearSelect").value = "";
-      currentQuery = ""; currentMode = "discover";
+      currentQuery = "";
+      currentMode = "discover";
       fetchMedia(true);
     }
 
     function getMinVoteCount(mediaType, isArabicOnly, year, genre) {
-      if (isArabicOnly) return (year || genre) ? 3 : (mediaType === "movie" ? 15 : 10);
-      if (year === "2026") return mediaType === "movie" ? 80 : 30;
-      if (year === "2025") return mediaType === "movie" ? 250 : 80;
-      if (year || genre) return mediaType === "movie" ? 400 : 150;
-      return mediaType === "movie" ? 3000 : 1000;
+      if (isArabicOnly) {
+        if (year || genre) return 3;
+        return mediaType === "movie" ? 20 : 12;
+      }
+      if (year === "2026") return mediaType === "movie" ? 100 : 40;
+      if (year === "2025") return mediaType === "movie" ? 300 : 100;
+      if (year || genre) return mediaType === "movie" ? 600 : 200;
+      return mediaType === "movie" ? 5000 : 1500;
     }
 
     async function fetchMedia(reset = false) {
@@ -455,8 +520,8 @@
       const info = document.getElementById("resultsInfo");
       const mediaType = getActiveMediaType();
       const isArabicOnly = currentTab === "arabic";
-      const sortMode = document.getElementById("sortSelect").value;
-      const isTopRated = sortMode === "top_rated" && currentMode !== "search";
+      const genre = document.getElementById("genreSelect").value;
+      const year = document.getElementById("yearSelect").value;
 
       if (reset) {
         currentPage = 1;
@@ -469,20 +534,28 @@
 
       try {
         let url = "";
-        const genre = document.getElementById("genreSelect").value;
-        const year = document.getElementById("yearSelect").value;
 
-        if (currentMode === "search" && currentQuery) {
+        if (currentMode === "search" && currentQuery && !isBestActive) {
           url = `${BASE_URL}/search/${mediaType}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(currentQuery)}&page=${currentPage}&include_adult=false`;
           if (year) url += mediaType === "movie" ? `&primary_release_year=${year}` : `&first_air_date_year=${year}`;
+        } else if (isBestActive && !isArabicOnly && !genre && !year) {
+          // القائمة الرسمية المباشرة لأفضل الأفلام والمسلسلات في التاريخ على TMDB
+          url = `${BASE_URL}/${mediaType}/top_rated?api_key=${TMDB_API_KEY}&page=${currentPage}`;
         } else {
-          const apiSort = isTopRated ? "vote_average.desc" : "popularity.desc";
+          const apiSort = isBestActive ? "vote_average.desc" : "popularity.desc";
           url = `${BASE_URL}/discover/${mediaType}?api_key=${TMDB_API_KEY}&sort_by=${apiSort}&page=${currentPage}&include_adult=false`;
-          if (isTopRated) url += `&vote_count.gte=${getMinVoteCount(mediaType, isArabicOnly, year, genre)}`;
+          if (isBestActive) {
+            url += `&vote_count.gte=${getMinVoteCount(mediaType, isArabicOnly, year, genre)}`;
+          }
           if (isArabicOnly) url += `&with_original_language=ar`;
           if (genre) url += `&with_genres=${genre}`;
-          if (year) url += mediaType === "movie" ? `&primary_release_year=${year}` : `&first_air_date_year=${year}`;
-          else url += mediaType === "movie" ? `&primary_release_date.gte=1975-01-01&primary_release_date.lte=2026-12-31` : `&first_air_date.gte=1975-01-01&first_air_date.lte=2026-12-31`;
+          if (year) {
+            url += mediaType === "movie" ? `&primary_release_year=${year}` : `&first_air_date_year=${year}`;
+          } else {
+            url += mediaType === "movie"
+              ? `&primary_release_date.gte=1975-01-01&primary_release_date.lte=2026-12-31`
+              : `&first_air_date.gte=1975-01-01&first_air_date.lte=2026-12-31`;
+          }
         }
 
         const [arRes, enRes] = await Promise.all([
@@ -513,10 +586,13 @@
           return;
         }
 
-        renderCards(items, isTopRated, (currentPage - 1) * 20);
-        const typeLabel = isArabicOnly ? (mediaType === "movie" ? "فيلم عربي" : "مسلسل عربي") : (mediaType === "movie" ? "فيلم" : "مسلسل");
-        info.textContent = isTopRated
-          ? `🏆 قائمة الأفضل: ${totalResults.toLocaleString()} ${typeLabel} مرتبة حسب التقييم الحقيقي (صفحة ${currentPage} من ${totalPages})`
+        renderCards(items, isBestActive, (currentPage - 1) * 20);
+        const typeLabel = isArabicOnly
+          ? (mediaType === "movie" ? "فيلم عربي" : "مسلسل عربي")
+          : (mediaType === "movie" ? "فيلم" : "مسلسل");
+
+        info.textContent = isBestActive
+          ? `🏆 الأفضل: ${totalResults.toLocaleString()} ${typeLabel} مرتبة حسب أعلى تقييم حقيقي (صفحة ${currentPage} من ${totalPages})`
           : `تم العثور على ${totalResults.toLocaleString()} ${typeLabel} (صفحة ${currentPage} من ${totalPages})`;
 
         if (currentPage < totalPages) {
