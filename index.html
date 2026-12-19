@@ -726,23 +726,27 @@
 
     .publish-rating-btn {
       width: 100%;
-      background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%);
+      background: linear-gradient(90deg, #0f172a 0%, #1d4ed8 50%, #0ea5e9 100%);
       color: #fff;
-      border: none;
-      padding: 9px 14px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 11px 14px;
       border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 0.88rem;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: opacity 0.2s;
+      gap: 8px;
+      transition: transform 0.15s, opacity 0.2s;
     }
 
     .publish-rating-btn:hover {
-      opacity: 0.92;
+      opacity: 0.94;
+    }
+
+    .publish-rating-btn:active {
+      transform: scale(0.98);
     }
 
     .graph-legend {
@@ -769,45 +773,58 @@
       display: inline-block;
     }
 
+    /* مربعات ثابتة 100% لا تتمدد حتى لو المسلسل موسم واحد مثل رشاش */
     .graph-fit-wrap {
       width: 100%;
-      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+      padding: 6px 0;
     }
 
     .series-graph-table {
-      width: 100%;
-      table-layout: fixed;
+      width: max-content !important;
+      table-layout: fixed !important;
+      margin: 0 auto !important;
       border-collapse: separate;
-      border-spacing: 3px;
+      border-spacing: 5px;
       direction: ltr;
     }
 
     .series-graph-table th {
       color: var(--muted);
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      padding: 3px 1px;
+      padding: 3px 0;
       text-align: center;
+      width: 42px !important;
+      min-width: 42px !important;
+      max-width: 42px !important;
     }
 
     .ep-row-label {
-      width: 26px;
+      width: 30px !important;
+      min-width: 30px !important;
+      max-width: 30px !important;
       color: var(--muted);
-      font-size: 0.7rem;
+      font-size: 0.74rem;
       font-weight: 800;
       text-align: center;
       white-space: nowrap;
     }
 
     .rate-cell {
-      height: 26px;
-      border-radius: 5px;
-      font-size: 0.74rem;
+      width: 42px !important;
+      min-width: 42px !important;
+      max-width: 42px !important;
+      height: 31px !important;
+      border-radius: 6px;
+      font-size: 0.78rem;
       font-weight: 800;
       text-align: center;
       cursor: pointer;
       transition: transform 0.15s;
-      padding: 0 1px;
+      padding: 0;
       user-select: none;
     }
 
@@ -822,6 +839,18 @@
 
     .rate-cell.empty:hover {
       transform: none;
+    }
+
+    .series-graph-table.compact {
+      border-spacing: 3px;
+    }
+    .series-graph-table.compact th,
+    .series-graph-table.compact .rate-cell {
+      width: 33px !important;
+      min-width: 33px !important;
+      max-width: 33px !important;
+      height: 26px !important;
+      font-size: 0.68rem;
     }
 
     .tier-cinema { background: #1d9bf0; color: #05131f; }
@@ -1119,19 +1148,22 @@
       .episodes-grid-pills {
         grid-template-columns: repeat(3, 1fr);
       }
-      .series-graph-table {
+      .series-graph-table.compact {
         border-spacing: 2px;
       }
-      .rate-cell {
-        height: 24px;
-        font-size: 0.68rem;
-      }
-      .series-graph-table th {
-        font-size: 0.68rem;
+      .series-graph-table.compact th,
+      .series-graph-table.compact .rate-cell {
+        width: 30px !important;
+        min-width: 30px !important;
+        max-width: 30px !important;
+        height: 24px !important;
+        font-size: 0.66rem;
       }
       .ep-row-label {
-        width: 22px;
-        font-size: 0.65rem;
+        width: 24px !important;
+        min-width: 24px !important;
+        max-width: 24px !important;
+        font-size: 0.66rem;
       }
     }
   </style>
@@ -1235,8 +1267,8 @@
           </div>
 
           <div class="graph-share-bar">
-            <button class="publish-rating-btn" onclick="publishCurrentRatings()">
-              📤 نشر ومشاركة التقييمات (الشخصية أو العالمية)
+            <button class="publish-rating-btn" id="publishRatingBtn" onclick="publishCurrentRatings()">
+              📸 نشر ومشاركة التقييمات كصورة (لتويتر X والتطبيقات)
             </button>
           </div>
 
@@ -1282,7 +1314,7 @@
     </div>
   </div>
 
-  <div class="toast-msg" id="toastMsg">✅ تم نسخ التقييمات بنجاح!</div>
+  <div class="toast-msg" id="toastMsg">✅ تم تجهيز صورة التقييمات بنجاح!</div>
 
   <script>
     const TMDB_API_KEY = "5ff5460161c4d7251f493aad8fc34e68";
@@ -1390,7 +1422,7 @@
       el.style.display = "block";
       setTimeout(() => {
         el.style.display = "none";
-      }, 2800);
+      }, 3000);
     }
 
     function getSavedList() {
@@ -1932,6 +1964,15 @@
       return "tier-bad";
     }
 
+    function getTierColorsHex(score) {
+      if (score >= 9.5) return { bg: "#1d9bf0", fg: "#05131f" };
+      if (score >= 8.8) return { bg: "#10b981", fg: "#031c13" };
+      if (score >= 8.0) return { bg: "#4ade80", fg: "#052e16" };
+      if (score >= 7.0) return { bg: "#facc15", fg: "#271f02" };
+      if (score >= 6.0) return { bg: "#fb923c", fg: "#2b1102" };
+      return { bg: "#ef4444", fg: "#ffffff" };
+    }
+
     function renderSeriesGraphTable() {
       const wrap = document.getElementById("graphTableWrap");
       if (!activeModalItem || allSeasonsMatrixData.length === 0) return;
@@ -1970,7 +2011,8 @@
 
       if (maxEpisodes === 0) maxEpisodes = 1;
 
-      let html = `<table class="series-graph-table"><thead><tr><th class="ep-row-label"></th>`;
+      const compactClass = seasonsToShow.length > 6 ? "compact" : "";
+      let html = `<table class="series-graph-table ${compactClass}"><thead><tr><th class="ep-row-label"></th>`;
       seasonsToShow.forEach(s => {
         html += `<th>S${s.season_number}</th>`;
       });
@@ -2016,69 +2058,246 @@
       wrap.innerHTML = html;
     }
 
-    async function publishCurrentRatings() {
-      if (!activeModalItem) return;
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    async function generateRatingsCardBlob() {
       const tvId = activeModalItem.id;
       const title = activeModalItem.arTitle && activeModalItem.arTitle !== activeModalItem.enTitle
         ? `${activeModalItem.arTitle} (${activeModalItem.enTitle})`
         : (activeModalItem.arTitle || activeModalItem.enTitle);
 
-      let shareText = "";
-
+      let seasonsToDraw = allSeasonsMatrixData;
       if (graphMode === "personal") {
-        const myOverall = getUserRating(tvId, "tv");
-        shareText += `⭐ تقييماتي الشخصية لمسلسل: ${title}\n`;
-        if (myOverall) shareText += `التقييم العام: ${myOverall}/10\n`;
-        shareText += `━━━━━━━━━━━━━━\n`;
+        seasonsToDraw = allSeasonsMatrixData.filter(s =>
+          s.episodes.some(ep => getEpisodeRating(tvId, s.season_number, ep.episode_number) > 0)
+        );
+        if (seasonsToDraw.length === 0) return null;
+      }
 
-        let hasEp = false;
-        allSeasonsMatrixData.forEach(s => {
-          const ratedEps = s.episodes.filter(ep => getEpisodeRating(tvId, s.season_number, ep.episode_number) > 0);
-          if (ratedEps.length > 0) {
-            hasEp = true;
-            shareText += `📺 الموسم ${s.season_number}:\n`;
-            ratedEps.forEach(ep => {
-              const sc = getEpisodeRating(tvId, s.season_number, ep.episode_number);
-              shareText += `  • الحلقة ${ep.episode_number}: ${sc}/10\n`;
-            });
+      let epNumbers = [];
+      if (graphMode === "personal") {
+        const epSet = new Set();
+        seasonsToDraw.forEach(s => {
+          s.episodes.forEach(ep => {
+            if (getEpisodeRating(tvId, s.season_number, ep.episode_number) > 0) {
+              epSet.add(ep.episode_number);
+            }
+          });
+        });
+        epNumbers = Array.from(epSet).sort((a, b) => a - b);
+      } else {
+        let maxEp = 1;
+        seasonsToDraw.forEach(s => {
+          if (s.episodes.length > maxEp) maxEp = s.episodes.length;
+        });
+        for (let i = 1; i <= maxEp; i++) epNumbers.push(i);
+      }
+
+      const cellW = 54;
+      const cellH = 38;
+      const gap = 7;
+      const labelColW = 46;
+      const sidePad = 36;
+      const headerH = 148;
+      const colHeaderH = 36;
+      const footerH = 48;
+
+      const gridW = labelColW + seasonsToDraw.length * (cellW + gap);
+      const canvasW = Math.max(540, gridW + sidePad * 2);
+      const canvasH = headerH + colHeaderH + epNumbers.length * (cellH + gap) + footerH;
+
+      const scale = 2; // دقة عالية لتويتر X
+      const canvas = document.createElement("canvas");
+      canvas.width = canvasW * scale;
+      canvas.height = canvasH * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+
+      // خلفية البطاقة الداكنة الفخمة
+      ctx.fillStyle = "#080a0f";
+      ctx.fillRect(0, 0, canvasW, canvasH);
+
+      // إطار داخلي أنيق
+      ctx.strokeStyle = "#1f2937";
+      ctx.lineWidth = 2;
+      roundRect(ctx, 10, 10, canvasW - 20, canvasH - 20, 18);
+      ctx.stroke();
+
+      // عنوان المسلسل
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 22px -apple-system, BlinkMacSystemFont, Tahoma, Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(title, canvasW / 2, 46, canvasW - 50);
+
+      // نوع التقييم + التقييم العام
+      const overallScore = graphMode === "personal"
+        ? (getUserRating(tvId, "tv") ? `${getUserRating(tvId, "tv")}/10` : "")
+        : (activeModalItem.vote_average ? `${activeModalItem.vote_average.toFixed(1)}/10` : "");
+
+      const subBadgeText = graphMode === "personal"
+        ? `⭐ تقييمي الشخصي ${overallScore ? `• التقييم العام: ${overallScore}` : ""}`
+        : `🌍 التقييم العالمي للحلقات ${overallScore ? `• العام: ${overallScore}` : ""}`;
+
+      ctx.fillStyle = graphMode === "personal" ? "#34d399" : "#facc15";
+      ctx.font = "bold 15px -apple-system, BlinkMacSystemFont, Tahoma, Arial, sans-serif";
+      ctx.fillText(subBadgeText, canvasW / 2, 76);
+
+      // شريط الألوان التوضيحي
+      const legends = [
+        { label: "9.5+ أسطوري", color: "#1d9bf0" },
+        { label: "8.8+ ممتاز", color: "#10b981" },
+        { label: "8.0+ رائع", color: "#4ade80" },
+        { label: "7.0+ جيد", color: "#facc15" },
+        { label: "6.0+ متوسط", color: "#fb923c" },
+        { label: "<6 ضعيف", color: "#ef4444" }
+      ];
+      ctx.font = "bold 11px -apple-system, BlinkMacSystemFont, Tahoma, Arial, sans-serif";
+      const totalLegendW = legends.length * 80;
+      let lx = (canvasW - totalLegendW) / 2 + 10;
+      legends.forEach(item => {
+        ctx.fillStyle = item.color;
+        ctx.beginPath();
+        ctx.arc(lx, 108, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#d1d5db";
+        ctx.textAlign = "left";
+        ctx.fillText(item.label, lx + 9, 112);
+        lx += 82;
+      });
+
+      // توسيط الجدول داخل الصورة
+      const startX = (canvasW - gridW) / 2;
+      let curY = headerH;
+
+      // عناوين المواسم S1, S2...
+      ctx.fillStyle = "#9ca3af";
+      ctx.font = "bold 14px -apple-system, BlinkMacSystemFont, Tahoma, Arial, sans-serif";
+      ctx.textAlign = "center";
+      seasonsToDraw.forEach((s, idx) => {
+        const cx = startX + labelColW + idx * (cellW + gap) + cellW / 2;
+        ctx.fillText(`S${s.season_number}`, cx, curY + 20);
+      });
+
+      curY += colHeaderH;
+
+      // صفوف الحلقات والمربعات الملونة
+      epNumbers.forEach(epNum => {
+        ctx.fillStyle = "#9ca3af";
+        ctx.font = "bold 13px -apple-system, BlinkMacSystemFont, Tahoma, Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`E${epNum}`, startX + labelColW / 2 - 4, curY + cellH / 2 + 5);
+
+        seasonsToDraw.forEach((s, idx) => {
+          const epObj = s.episodes.find(e => e.episode_number === epNum);
+          if (!epObj) return;
+
+          const x = startX + labelColW + idx * (cellW + gap);
+          const y = curY;
+
+          if (graphMode === "personal") {
+            const myScore = getEpisodeRating(tvId, s.season_number, epNum);
+            if (!myScore) return;
+            const colors = getTierColorsHex(myScore);
+            ctx.fillStyle = colors.bg;
+            roundRect(ctx, x, y, cellW, cellH, 7);
+            ctx.fill();
+
+            ctx.fillStyle = colors.fg;
+            ctx.font = "bold 15px -apple-system, BlinkMacSystemFont, Tahoma, Arial, sans-serif";
+            ctx.fillText(String(myScore), x + cellW / 2, y + cellH / 2 + 5);
+          } else {
+            const gScore = epObj.vote_average;
+            if (!gScore) {
+              ctx.fillStyle = "#1f2937";
+              roundRect(ctx, x, y, cellW, cellH, 7);
+              ctx.fill();
+              ctx.fillStyle = "#9ca3af";
+              ctx.font = "bold 14px sans-serif";
+              ctx.fillText("-", x + cellW / 2, y + cellH / 2 + 5);
+            } else {
+              const colors = getTierColorsHex(gScore);
+              ctx.fillStyle = colors.bg;
+              roundRect(ctx, x, y, cellW, cellH, 7);
+              ctx.fill();
+
+              ctx.fillStyle = colors.fg;
+              ctx.font = "bold 15px -apple-system, BlinkMacSystemFont, Tahoma, Arial, sans-serif";
+              ctx.fillText(gScore.toFixed(1), x + cellW / 2, y + cellH / 2 + 5);
+            }
           }
         });
 
-        if (!hasEp && !myOverall) {
-          showToast("⚠️ قيّم حلقة واحدة على الأقل أولاً قبل النشر!");
-          return;
-        }
-      } else {
-        const globalOverall = activeModalItem.vote_average ? activeModalItem.vote_average.toFixed(1) : "N/A";
-        shareText += `🌍 التقييمات العالمية لمسلسل: ${title}\n`;
-        shareText += `التقييم العام: ${globalOverall}/10\n`;
-        shareText += `━━━━━━━━━━━━━━\n`;
+        curY += cellH + gap;
+      });
 
-        allSeasonsMatrixData.forEach(s => {
-          const epStrs = s.episodes.map(ep => `E${ep.episode_number}: ${ep.vote_average ? ep.vote_average.toFixed(1) : "-"}`);
-          shareText += `📺 S${s.season_number}: ${epStrs.join(" | ")}\n`;
-        });
-      }
+      // توقيع الموقع في أسفل الصورة
+      ctx.fillStyle = "#6b7280";
+      ctx.font = "bold 12px -apple-system, BlinkMacSystemFont, Tahoma, Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("سينما وورلد • mgkrn7-dev.github.io/Cinema-World", canvasW / 2, canvasH - 18);
 
-      shareText += `\nعبر موقع سينما وورلد 🎬`;
+      return new Promise(resolve => {
+        canvas.toBlob(blob => resolve(blob), "image/png");
+      });
+    }
+
+    async function publishCurrentRatings() {
+      if (!activeModalItem) return;
+      const btn = document.getElementById("publishRatingBtn");
+      const oldText = btn.innerHTML;
+      btn.innerHTML = "⏳ جاري تجهيز صورة التقييمات للمشاركة...";
+      btn.disabled = true;
 
       try {
-        if (navigator.share) {
+        const blob = await generateRatingsCardBlob();
+        if (!blob) {
+          showToast("⚠️ قيّم حلقة واحدة على الأقل أولاً قبل نشر تقييمك الشخصي!");
+          return;
+        }
+
+        const safeName = (activeModalItem.enTitle || "ratings").replace(/[^a-zA-Z0-9_-]/g, "_");
+        const fileName = `${safeName}_ratings.png`;
+        const file = new File([blob], fileName, { type: "image/png" });
+        const title = activeModalItem.arTitle || activeModalItem.enTitle;
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({
+            files: [file],
             title: `تقييمات ${title}`,
-            text: shareText
+            text: `تقييمات مسلسل ${title} عبر سينما وورلد 🎬`
           });
         } else {
-          await navigator.clipboard.writeText(shareText);
-          showToast("✅ تم نسخ التقييمات! الصقها وانشرها في أي مكان");
+          // تنزيل الصورة مباشرة إذا المتصفح لا يدعم مشاركة الملفات
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast("✅ تم حفظ صورة التقييمات في جهازك! انشرها في تويتر مباشرة");
         }
-      } catch {
-        try {
-          await navigator.clipboard.writeText(shareText);
-          showToast("✅ تم نسخ التقييمات بنجاح!");
-        } catch {
-          showToast("تم تجهيز التقييمات للمشاركة");
+      } catch (err) {
+        if (err && err.name !== "AbortError") {
+          showToast("⚠️ تعذر مشاركة الصورة، حاول مرة أخرى.");
         }
+      } finally {
+        btn.innerHTML = oldText;
+        btn.disabled = false;
       }
     }
 
