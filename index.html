@@ -84,13 +84,13 @@
     .load-more-btn:hover { background: var(--primary); }
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 999; align-items: center; justify-content: center; padding: 8px; }
     .modal.open { display: flex; }
-    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 980px; max-height: 95vh; overflow-y: auto; position: relative; scroll-behavior: smooth; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 980px; max-height: 95vh; overflow-y: auto; -webkit-overflow-scrolling: touch; position: relative; }
     .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); z-index: 30; gap: 10px; }
     .modal-header h2 { font-size: 1.02rem; color: #fff; }
     .close-btn { background: var(--bg); border: 1px solid var(--border); color: #fff; width: 36px; height: 36px; border-radius: 50%; font-size: 1.15rem; cursor: pointer; flex-shrink: 0; }
     .now-playing-banner { background: #10141f; border-bottom: 1px solid var(--border); padding: 8px 14px; font-size: 0.85rem; color: var(--accent); font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .rotate-fs-btn { background: var(--primary); color: #fff; border: none; padding: 6px 13px; border-radius: 8px; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
-    .video-container { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+    .video-container { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; scroll-margin-top: 65px; }
     .video-container iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
 
     /* وضع ملء الشاشة بالعرض */
@@ -430,7 +430,14 @@
 
     function scrollToPlayerTop() {
       const box = document.getElementById("modalBoxScroll");
-      if (box) box.scrollTo({ top: 0, behavior: "smooth" });
+      const banner = document.getElementById("nowPlayingBanner");
+      if (box) box.scrollTop = 0;
+      if (banner && typeof banner.scrollIntoView === "function") {
+        banner.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      setTimeout(() => {
+        if (box) box.scrollTop = 0;
+      }, 150);
     }
 
     function applyTableZoom() {
@@ -1310,7 +1317,6 @@
         return;
       }
 
-      // في وضع التقييم الشخصي نعرض جميع مواسم المسلسل مع وضع علامة ? على الحلقات غير المقيّمة (تماماً مثل الصورة)
       const seasonsToShow = allSeasonsMatrixData;
       if (graphMode === "personal") {
         const hasAny = seasonsToShow.some(s => s.episodes.some(ep => getEpisodeRating(tvId, s.season_number, ep.episode_number) > 0));
@@ -1347,7 +1353,6 @@
         html += `</tr>`;
       }
 
-      // صف المتوسط AVG. لكل موسم في الأسفل
       html += `<tr><td class="ep-row-label" style="font-size:0.65rem;">AVG.</td>`;
       seasonsToShow.forEach(s => {
         const vals = graphMode === "personal"
@@ -1366,13 +1371,14 @@
     }
 
     async function jumpToContinuousEpisode(epNum) {
+      scrollToPlayerTop();
       const start = Math.floor((epNum - 1) / 50) * 50 + 1;
       const end = Math.min(allSeasonsMatrixData[0].episodes.length, start + 49);
       const key = `${start}-${end}`;
       if (selectedChunkRange !== key) {
         await selectContinuousChunk(allSeasonsMatrixData[0].season_number, start, end);
       }
-      if (selectedEpisodeNumber !== epNum) toggleEpisodeSelection(epNum);
+      selectAndPlayEpisode(epNum);
     }
 
     function loadImageSafe(url) {
@@ -1593,7 +1599,6 @@
       });
     }
 
-    // توليد بطاقة النشر المطابقة للصورة تماماً: بوستر على اليسار + زوايا منحنية + علامة ? للحلقات غير المقيّمة + AVG.
     async function publishCurrentRatings() {
       if (!activeModalItem) return;
       const tvId = activeModalItem.id;
@@ -1604,7 +1609,6 @@
       const posterUrl = activeModalItem.poster_path ? `${IMG_BASE}${activeModalItem.poster_path}` : "";
       const posterImg = await loadImageSafe(posterUrl);
 
-      // حالة الأنمي المستمر (مثل ون بيس)
       if (isContinuousEpisodesMode && allSeasonsMatrixData[0]) {
         const sNum = allSeasonsMatrixData[0].season_number;
         const allEps = allSeasonsMatrixData[0].episodes;
@@ -1635,7 +1639,6 @@
         ctx.fillStyle = "#080a0f";
         ctx.fillRect(0, 0, canvasW, canvasH);
 
-        // البوستر والمعلومات على اليسار
         const pX = pad, pY = 24, pW = 165, pH = 248;
         ctx.save();
         drawRoundRect(ctx, pX, pY, pW, pH, 12);
@@ -1707,7 +1710,6 @@
         return;
       }
 
-      // حالة المسلسلات المقسمة مواسم (مطابقة للصورة الثانية تماماً)
       const seasonsToDraw = allSeasonsMatrixData;
       if (graphMode === "personal") {
         const hasAny = seasonsToDraw.some(s => s.episodes.some(ep => getEpisodeRating(tvId, s.season_number, ep.episode_number) > 0));
@@ -1732,7 +1734,6 @@
       ctx.fillStyle = "#080a0f";
       ctx.fillRect(0, 0, canvasW, canvasH);
 
-      // البوستر والمعلومات على اليسار
       const pX = pad, pY = 26, pW = 165, pH = 248;
       ctx.save();
       drawRoundRect(ctx, pX, pY, pW, pH, 12);
@@ -1815,7 +1816,6 @@
         curY += cellH + gap;
       }
 
-      // صف AVG. في الأسفل مع خط أخضر تحت كل متوسط موسم
       curY += 6;
       ctx.fillStyle = "#9ca3af";
       ctx.font = "bold 11px Tahoma, Arial";
@@ -1843,8 +1843,9 @@
     }
 
     async function jumpToSeasonEpisode(seasonNum, epNum) {
+      scrollToPlayerTop();
       if (selectedSeasonNumber !== seasonNum) await selectSeason(seasonNum);
-      if (selectedEpisodeNumber !== epNum) toggleEpisodeSelection(epNum);
+      selectAndPlayEpisode(epNum);
     }
 
     function playSeriesMainTrailer(shouldScroll = false) {
@@ -1870,7 +1871,7 @@
       if (!activeModalItem) return;
       if (shouldScroll) scrollToPlayerTop();
       const epLabel = isContinuousEpisodesMode ? `الحلقة ${eNum}` : `الموسم ${sNum} — الحلقة ${eNum}`;
-      document.getElementById("nowPlayingText").textContent = `⏳ جاري البحث عن إعلان (${epLabel})...`;
+      document.getElementById("nowPlayingText").textContent = `⏳ جاري تشغيل إعلان (${epLabel})...`;
 
       let videos = await fetchAllYoutubeVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${sNum}/episode/${eNum}/videos`);
       if (videos.length > 0) {
@@ -1933,23 +1934,28 @@
         const btn = document.createElement("button"); btn.type = "button";
         btn.className = `ep-pill-btn ${selectedEpisodeNumber === ep.episode_number ? "active" : ""}`;
         btn.innerHTML = `<span>الحلقة ${ep.episode_number}</span><span class="ep-pill-sub">${siteRateTxt}${my ? ` • لك:${my}` : ""}</span>`;
-        btn.onclick = () => toggleEpisodeSelection(ep.episode_number);
+        btn.onclick = () => selectAndPlayEpisode(ep.episode_number);
         pills.appendChild(btn);
       });
     }
 
-    function toggleEpisodeSelection(epNum) {
+    function selectAndPlayEpisode(epNum) {
+      scrollToPlayerTop();
       const panel = document.getElementById("activeEpisodePanel");
-      if (selectedEpisodeNumber === epNum) { selectedEpisodeNumber = null; panel.innerHTML = ""; renderEpisodePills(); return; }
-      selectedEpisodeNumber = epNum; renderEpisodePills();
-      const ep = currentSeasonEpisodes.find(e => e.episode_number === epNum); if (!ep) return;
+      selectedEpisodeNumber = epNum;
+      renderEpisodePills();
+      const ep = currentSeasonEpisodes.find(e => e.episode_number === epNum);
+      if (!ep) {
+        playEpisodeTrailer(selectedSeasonNumber, epNum, true);
+        return;
+      }
       const my = getEpisodeRating(activeModalItem.id, selectedSeasonNumber, epNum);
       const siteRateTxt = ep.vote_average > 0 ? `★ ${ep.vote_average.toFixed(1)}/10` : "التقييم: لا يوجد";
       const headingTxt = isContinuousEpisodesMode
         ? `الحلقة ${epNum}: ${escapeHtml(ep.arName)}`
         : `الموسم ${selectedSeasonNumber} • الحلقة ${epNum}: ${escapeHtml(ep.arName)}`;
       let btns = ""; for (let i = 1; i <= 10; i++) btns += `<button type="button" class="ep-score-btn ${my === i ? "active" : ""}" data-s="${i}">${i}</button>`;
-      panel.innerHTML = `<div class="active-episode-panel"><div class="ep-panel-top"><div class="ep-title">${headingTxt}</div><div><span class="ep-site-rate">${siteRateTxt}</span> <button type="button" class="ep-trailer-btn" onclick="playEpisodeTrailer(${selectedSeasonNumber},${epNum},true)">▶ الإعلان</button> <button type="button" class="ep-close-toggle-btn" onclick="toggleEpisodeSelection(${epNum})">✕</button></div></div><div class="ep-overview">${escapeHtml(ep.arOverview)}</div><div class="ep-user-rate"><span>⭐ تقييمك:</span>${btns}</div></div>`;
+      panel.innerHTML = `<div class="active-episode-panel"><div class="ep-panel-top"><div class="ep-title">${headingTxt}</div><div><span class="ep-site-rate">${siteRateTxt}</span> <button type="button" class="ep-trailer-btn" onclick="playEpisodeTrailer(${selectedSeasonNumber},${epNum},true)">▶ إعادة تشغيل الإعلان</button> <button type="button" class="ep-close-toggle-btn" onclick="closeEpisodePanel()">✕</button></div></div><div class="ep-overview">${escapeHtml(ep.arOverview)}</div><div class="ep-user-rate"><span>⭐ تقييمك:</span>${btns}</div></div>`;
       panel.querySelectorAll(".ep-score-btn").forEach(b => {
         b.onclick = () => {
           setEpisodeRating(activeModalItem.id, selectedSeasonNumber, epNum, Number(b.dataset.s));
@@ -1958,6 +1964,12 @@
         };
       });
       playEpisodeTrailer(selectedSeasonNumber, epNum, true);
+    }
+
+    function closeEpisodePanel() {
+      selectedEpisodeNumber = null;
+      document.getElementById("activeEpisodePanel").innerHTML = "";
+      renderEpisodePills();
     }
 
     function updateModalSaveButton() {
