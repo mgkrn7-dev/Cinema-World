@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>سينما وورلد | مكتبة الأفلام والمسلسلات والأنمي (1970 - 2026)</title>
   <meta name="description" content="استكشف وقيّم آلاف الأفلام والمسلسلات العالمية والعربية والأنمي بتقييمات IMDb وجدول الحلقات والمواسم." />
   <meta name="google-site-verification" content="44l26ogbKjO5-W_XaSzMSNGSese-FUbwCMXSPp1_L8g" />
@@ -129,7 +130,8 @@
     }
     .video-fallback > * { position: relative; z-index: 2; }
     .fallback-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-    .fallback-season-btn { background: var(--primary); border: none; color: #fff; padding: 8px 15px; border-radius: 9px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .fallback-season-btn { background: var(--primary); border: none; color: #fff; padding: 9px 16px; border-radius: 9px; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
+    .fallback-yt-btn { background: #1d4ed8; border: none; color: #fff; padding: 9px 16px; border-radius: 9px; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
 
     .modal-details { padding: 14px; }
     .modal-top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
@@ -372,8 +374,8 @@
     let tableZoomScale = 1, pinchStartDist = 0, pinchStartScale = 1;
     const translationCache = new Map();
     const liveImdbCache = new Map();
+    const ytSearchCache = new Map();
 
-    // قاعدة تقييمات IMDb الرسمية لأشهر الأفلام والمسلسلات والأنمي
     const IMDB_SCORES = {
       "movie_278": 9.3, "movie_238": 9.2, "movie_155": 9.0, "movie_240": 9.0, "movie_389": 9.0,
       "movie_424": 9.0, "movie_122": 9.0, "movie_680": 8.9, "movie_120": 8.9, "movie_429": 8.8,
@@ -439,7 +441,6 @@
       "دراغون بول": "Dragon Ball Z", "اكاديمية بطلي": "My Hero Academia", "العائدون": "Les Revenants"
     };
 
-    // دالة ذكية لفحص هل النص عربي أم أجنبي وترجمته تلقائياً للعربية
     function hasArabicChars(str) {
       return /[\u0600-\u06FF]/.test(str || "");
     }
@@ -465,7 +466,6 @@
       return text;
     }
 
-    // جلب تقييم IMDb الرسمي الحقيقي لأي فيلم أو مسلسل عبر معرّف IMDb
     async function fetchRealImdbScore(tmdbId, mediaType) {
       const key = `${mediaType}_${tmdbId}`;
       if (liveImdbCache.has(key)) return liveImdbCache.get(key);
@@ -488,6 +488,47 @@
         }
       } catch {}
       return null;
+    }
+
+    // محرك جلب معرّفات فيديو يوتيوب حقيقية (videoId) بدون استخدام listType=search المعطّل من يوتيوب
+    async function searchRealYoutubeVideoIds(query) {
+      if (!query) return [];
+      if (ytSearchCache.has(query)) return ytSearchCache.get(query);
+
+      const endpoints = [
+        `https://pipedapi.kavin.rocks/search?q=${encodeURIComponent(query)}&filter=videos`,
+        `https://pipedapi.adminforge.de/search?q=${encodeURIComponent(query)}&filter=videos`,
+        `https://api.piped.private.coffee/search?q=${encodeURIComponent(query)}&filter=videos`,
+        `https://inv.nadeko.net/api/v1/search?q=${encodeURIComponent(query)}&type=video`,
+        `https://invidious.nerdvpn.de/api/v1/search?q=${encodeURIComponent(query)}&type=video`
+      ];
+
+      for (const ep of endpoints) {
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 3200);
+          const data = await fetch(ep, { signal: ctrl.signal }).then(r => r.json());
+          clearTimeout(timer);
+
+          const items = Array.isArray(data) ? data : (data.items || []);
+          const ids = [];
+          for (const it of items) {
+            let vid = it.videoId || "";
+            if (!vid && it.url && it.url.includes("v=")) {
+              vid = it.url.split("v=")[1].split("&")[0];
+            }
+            if (vid && /^[a-zA-Z0-9_-]{11}$/.test(vid) && !ids.includes(vid)) {
+              ids.push({ key: vid, site: "YouTube", type: "Trailer" });
+            }
+            if (ids.length >= 6) break;
+          }
+          if (ids.length > 0) {
+            ytSearchCache.set(query, ids);
+            return ids;
+          }
+        } catch {}
+      }
+      return [];
     }
 
     function scrollToPlayerTop() {
@@ -1011,7 +1052,6 @@
         };
         grid.appendChild(card);
 
-        // تحديث تقييم IMDb الحي لكل بطاقة في الخلفية
         fetchRealImdbScore(item.id, mediaType).then(realScore => {
           if (realScore) {
             const b = card.querySelector(`[data-imdb-badge="${mediaType}_${item.id}"]`);
@@ -1029,7 +1069,7 @@
     async function fetchAllYoutubeVideos(endpointBase) {
       try {
         const res = await fetch(`${endpointBase}?api_key=${TMDB_API_KEY}&include_video_language=en,fr,ja,ar,null`).then(r => r.json());
-        const all = (res.results || []).filter(v => v.site === "YouTube" && v.key);
+        const all = (res.results || []).filter(v => v.site === "YouTube" && v.key && /^[a-zA-Z0-9_-]{11}$/.test(v.key));
         const score = v => (v.type === "Trailer" ? 100 : v.type === "Teaser" ? 80 : v.type === "Clip" ? 60 : 40) + (v.iso_639_1 === "en" ? 15 : v.iso_639_1 === "fr" ? 12 : v.iso_639_1 === "ja" ? 10 : 0);
         const map = new Map();
         all.sort((a, b) => score(b) - score(a)).forEach(v => { if (!map.has(v.key)) map.set(v.key, v); });
@@ -1042,21 +1082,7 @@
       ytPlayerInstance = null;
     }
 
-    // تشغيل البحث الذكي في يوتيوب داخل الموقع عندما لا تتوفر للحلقة فيديو مسجل في TMDB (بدون تكرار إعلان المسلسل الرئيسي)
-    function playYoutubeQueryEmbed(queryText, label, scrollTop = true) {
-      activePlaybackToken++;
-      const videoContainer = document.getElementById("videoContainer");
-      const rotateBtn = document.getElementById("rotateFsBtn");
-      document.getElementById("nowPlayingText").textContent = `🎬 ${label}`;
-      destroyCurrentPlayer();
-      if (scrollTop) scrollToPlayerTop();
-      rotateBtn.style.display = "inline-block";
-
-      const encodedQ = encodeURIComponent(queryText);
-      videoContainer.innerHTML = `<iframe src="https://www.youtube.com/embed?listType=search&list=${encodedQ}&autoplay=1&rel=0&playsinline=1&fs=1" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-    }
-
-    function playFirstWorkingVideo(videos, opts = {}) {
+    async function playFirstWorkingVideo(videos, opts = {}) {
       activePlaybackToken++;
       const token = activePlaybackToken;
       const videoContainer = document.getElementById("videoContainer");
@@ -1067,30 +1093,50 @@
 
       if (opts.scrollTop) scrollToPlayerTop();
 
-      const showNoTrailerScreen = () => {
+      let queue = [...(videos || [])];
+
+      // إذا لم تتوفر فيديوهات في TMDB، نجلب معرّفات فيديو حقيقية (videoId) من يوتيوب مباشرة
+      if (queue.length === 0 && opts.youtubeSearchQuery) {
+        videoContainer.innerHTML = `<div class="video-fallback">⏳ جاري جلب مقطع (${escapeHtml(label)})...</div>`;
+        const extra = await searchRealYoutubeVideoIds(opts.youtubeSearchQuery);
         if (token !== activePlaybackToken) return;
+        queue = extra;
+      }
+
+      const showFallbackScreen = async () => {
+        if (token !== activePlaybackToken) return;
+        // محاولة أخيرة عبر البحث عن معرّفات YouTube حقيقية إذا لم نكن قد بحثنا بعد
+        if (opts.youtubeSearchQuery && !opts._searchedExtra) {
+          opts._searchedExtra = true;
+          videoContainer.innerHTML = `<div class="video-fallback">⏳ جاري البحث عن مقطع بديل شغال...</div>`;
+          const extra = await searchRealYoutubeVideoIds(opts.youtubeSearchQuery);
+          if (token !== activePlaybackToken) return;
+          if (extra.length > 0) {
+            queue = extra;
+            tryIndex(0);
+            return;
+          }
+        }
+
         rotateBtn.style.display = "none";
         const bgUrl = activeModalItem && (activeModalItem.backdrop_path || activeModalItem.poster_path)
           ? `${BACKDROP_BASE}${activeModalItem.backdrop_path || activeModalItem.poster_path}`
           : "";
+        const ytDirectSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(opts.youtubeSearchQuery || label)}`;
         const hasMainSeriesTrailer = activeModalItem && activeModalItem.mediaType === "tv" && activeSeriesMainVideos.length > 0 && !opts.isMainSeriesTrailer;
 
         videoContainer.innerHTML = `
           <div class="video-fallback" style="${bgUrl ? `background-image:url('${bgUrl}')` : ""}">
-            <p style="font-weight:800; font-size:0.98rem; color:#fff;">🎬 لا يوجد إعلان مسجّل لـ (${escapeHtml(label)})</p>
-            ${hasMainSeriesTrailer ? `
-              <div class="fallback-actions">
-                <button type="button" class="fallback-season-btn" onclick="playSeriesMainTrailer(true)">▶ تشغيل إعلان العمل الرئيسي</button>
-              </div>` : `<p style="font-size:0.82rem;color:#9ca3af;">هذا العمل لا يتوفر له فيديو ترويجي في قاعدة البيانات</p>`}
+            <p style="font-weight:800; font-size:0.95rem; color:#fff;">🎬 تعذر تضمين المقطع تلقائياً لـ (${escapeHtml(label)})</p>
+            <div class="fallback-actions">
+              <a class="fallback-yt-btn" href="${ytDirectSearchUrl}" target="_blank" rel="noopener">▶ فتح المقطع على YouTube</a>
+              ${hasMainSeriesTrailer ? `<button type="button" class="fallback-season-btn" onclick="playSeriesMainTrailer(true)">▶ إعلان العمل الرئيسي</button>` : ""}
+            </div>
           </div>`;
       };
 
-      if (!videos || videos.length === 0) {
-        if (opts.youtubeSearchFallback) {
-          playYoutubeQueryEmbed(opts.youtubeSearchFallback, label, opts.scrollTop);
-          return;
-        }
-        showNoTrailerScreen();
+      if (queue.length === 0) {
+        showFallbackScreen();
         return;
       }
 
@@ -1098,29 +1144,50 @@
 
       const tryIndex = (idx) => {
         if (token !== activePlaybackToken) return;
-        if (idx >= videos.length) {
-          if (opts.youtubeSearchFallback) {
-            playYoutubeQueryEmbed(opts.youtubeSearchFallback, label, opts.scrollTop);
-            return;
-          }
-          showNoTrailerScreen();
+        if (idx >= queue.length) {
+          showFallbackScreen();
           return;
         }
-        const vid = videos[idx];
+        const vid = queue[idx];
         destroyCurrentPlayer();
+
         if (window.YT && window.YT.Player) {
           videoContainer.innerHTML = `<div id="ytAutoPlayerHost"></div>`;
           let advanced = false;
-          const goNext = () => { if (!advanced && token === activePlaybackToken) { advanced = true; tryIndex(idx + 1); } };
+          const goNext = () => {
+            if (!advanced && token === activePlaybackToken) {
+              advanced = true;
+              tryIndex(idx + 1);
+            }
+          };
+
+          const originParam = (window.location.origin && window.location.origin.startsWith("http"))
+            ? window.location.origin
+            : undefined;
+
           ytPlayerInstance = new YT.Player("ytAutoPlayerHost", {
-            width: "100%", height: "100%", videoId: vid.key,
-            playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 1 },
+            width: "100%",
+            height: "100%",
+            videoId: vid.key,
+            host: "https://www.youtube.com",
+            playerVars: {
+              autoplay: 1,
+              rel: 0,
+              modestbranding: 1,
+              playsinline: 1,
+              fs: 1,
+              enablejsapi: 1,
+              ...(originParam ? { origin: originParam } : {})
+            },
             events: {
               onReady: e => {
                 if (token === activePlaybackToken) {
                   try {
                     const ifr = e.target.getIframe();
-                    if (ifr) ifr.setAttribute("allow", "autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture");
+                    if (ifr) {
+                      ifr.setAttribute("allow", "autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture");
+                      ifr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+                    }
                     e.target.playVideo();
                   } catch {}
                 }
@@ -1129,9 +1196,10 @@
             }
           });
         } else {
-          videoContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${vid.key}?autoplay=1&rel=0&playsinline=1&fs=1" allow="autoplay; fullscreen; accelerometer; gyroscope" allowfullscreen></iframe>`;
+          videoContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${vid.key}?autoplay=1&rel=0&playsinline=1&fs=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
         }
       };
+
       tryIndex(0);
     }
 
@@ -1164,7 +1232,6 @@
       document.getElementById("trailerModal").classList.add("open");
       scrollToPlayerTop();
 
-      // ترجمة القصة فوراً للعربية إذا كانت بلغة أجنبية + جلب تقييم IMDb الرسمي الحي
       ensureArabicText(item.arOverview).then(arStory => {
         if (activeModalItem && activeModalItem.id === item.id) {
           item.arOverview = arStory;
@@ -1186,7 +1253,7 @@
       playFirstWorkingVideo(videos, {
         label: item.mediaType === "tv" ? "إعلان العمل الرئيسي" : "إعلان الفيلم",
         isMainSeriesTrailer: true,
-        youtubeSearchFallback: mainQuery
+        youtubeSearchQuery: mainQuery
       });
 
       if (item.mediaType === "tv") {
@@ -1280,7 +1347,7 @@
           const enMap = new Map(); (enS.episodes || []).forEach(ep => enMap.set(ep.episode_number, ep));
           const merged = (arS.episodes || enS.episodes || []).map(ep => {
             const e = enMap.get(ep.episode_number) || ep;
-            return { ...e, vote_average: Number(e.vote_average || 0), arName: ep.name || e.name, arOverview: ep.overview || e.overview || "لا يوجد ملخص." };
+            return { ...e, vote_average: Number(e.vote_average || 0), enName: e.name || "", arName: ep.name || e.name, arOverview: ep.overview || e.overview || "لا يوجد ملخص." };
           });
           window._cachedContinuousSeason = { tvId: activeModalItem.id, episodes: merged };
         }
@@ -1952,7 +2019,7 @@
         label: "إعلان العمل الرئيسي",
         isMainSeriesTrailer: true,
         scrollTop: shouldScroll,
-        youtubeSearchFallback: mainQ
+        youtubeSearchQuery: mainQ
       });
     }
 
@@ -1960,15 +2027,14 @@
       if (!activeModalItem || !selectedSeasonNumber) return;
       if (shouldScroll) scrollToPlayerTop();
       const videos = await fetchAllYoutubeVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${selectedSeasonNumber}/videos`);
-      const seasonQ = `${activeModalItem.enTitle || activeModalItem.arTitle} Season ${selectedSeasonNumber} trailer`;
+      const seasonQ = `${activeModalItem.enTitle || activeModalItem.arTitle} Season ${selectedSeasonNumber} official trailer`;
       playFirstWorkingVideo(videos, {
         label: `إعلان الموسم ${selectedSeasonNumber}`,
         scrollTop: shouldScroll,
-        youtubeSearchFallback: seasonQ
+        youtubeSearchQuery: seasonQ
       });
     }
 
-    // تشغيل إعلان الحلقة المحددة دون تكرار إعلان المسلسل الرئيسي
     async function playEpisodeTrailer(sNum, eNum, shouldScroll = true) {
       if (!activeModalItem) return;
       if (shouldScroll) scrollToPlayerTop();
@@ -1978,20 +2044,14 @@
         : `الموسم ${sNum} — الحلقة ${eNum}`;
       document.getElementById("nowPlayingText").textContent = `⏳ جاري تشغيل إعلان (${epLabel})...`;
 
-      // 1. نبحث أولاً عن إعلان خاص بهذه الحلقة في قاعدة البيانات
-      let videos = await fetchAllYoutubeVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${sNum}/episode/${eNum}/videos`);
-      if (videos.length > 0) {
-        playFirstWorkingVideo(videos, {
-          label: epLabel,
-          scrollTop: shouldScroll,
-          youtubeSearchFallback: buildEpisodeYoutubeQuery(sNum, eNum, epObj)
-        });
-        return;
-      }
-
-      // 2. إذا لم يوجد إعلان مسجل للحلقة في TMDB، نشغّل برومو/إعلان الحلقة مباشرة من يوتيوب داخل المشغل (بدلاً من تكرار إعلان المسلسل)
+      const videos = await fetchAllYoutubeVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${sNum}/episode/${eNum}/videos`);
       const ytEpQuery = buildEpisodeYoutubeQuery(sNum, eNum, epObj);
-      playYoutubeQueryEmbed(ytEpQuery, `${epLabel} • برومو / إعلان الحلقة`, shouldScroll);
+
+      playFirstWorkingVideo(videos, {
+        label: epLabel,
+        scrollTop: shouldScroll,
+        youtubeSearchQuery: ytEpQuery
+      });
     }
 
     function buildEpisodeYoutubeQuery(sNum, eNum, epObj) {
@@ -2066,7 +2126,6 @@
         return;
       }
 
-      // تشغيل إعلان الحلقة فوراً في الأعلى
       playEpisodeTrailer(selectedSeasonNumber, epNum, true);
 
       const my = getEpisodeRating(activeModalItem.id, selectedSeasonNumber, epNum);
@@ -2086,7 +2145,6 @@
         };
       });
 
-      // ترجمة عنوان وملخص الحلقة للعربية تلقائياً إذا كان أجنبياً
       const [trName, trOverview] = await Promise.all([
         ensureArabicText(ep.arName),
         ensureArabicText(ep.arOverview)
