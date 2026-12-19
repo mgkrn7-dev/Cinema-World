@@ -31,20 +31,20 @@
     .search-input { flex: 1; background: var(--surface); border: 1px solid var(--border); color: #fff; padding: 13px 16px; border-radius: 12px; font-size: 0.98rem; outline: none; }
     .search-input:focus { border-color: var(--primary); }
     .search-btn { background: var(--primary); color: #fff; border: none; padding: 0 22px; border-radius: 12px; font-weight: 700; font-size: 0.98rem; cursor: pointer; }
-    .filters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; background: var(--surface); padding: 14px; border-radius: 14px; border: 1px solid var(--border); }
+    .filters-box { background: var(--surface); padding: 14px; border-radius: 14px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
+    .filters-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .filter-group { display: flex; flex-direction: column; gap: 6px; }
     .filter-group label { font-size: 0.85rem; color: var(--muted); font-weight: 700; }
     select { background: var(--bg); color: #fff; border: 1px solid var(--border); padding: 11px 12px; border-radius: 10px; font-size: 0.95rem; outline: none; cursor: pointer; width: 100%; }
 
-    /* زر الأفضل الأخضر المضيء */
     .best-toggle-btn {
       width: 100%;
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 11px 14px;
+      padding: 12px 16px;
       border-radius: 10px;
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -61,17 +61,6 @@
       border-color: #34d399;
       color: #ffffff;
       box-shadow: 0 0 18px rgba(16, 185, 129, 0.55);
-    }
-    .best-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #4b5563;
-      transition: 0.2s;
-    }
-    .best-toggle-btn.active .best-dot {
-      background: #ffffff;
-      box-shadow: 0 0 8px #ffffff;
     }
 
     .status-bar { max-width: 1380px; margin: 14px auto 10px; padding: 0 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 0.92rem; }
@@ -195,28 +184,26 @@
       <button type="button" class="search-btn" onclick="handleSearch()">بحث</button>
     </div>
 
-    <div class="filters-grid">
-      <div class="filter-group">
-        <label>القائمة المميزة</label>
-        <button type="button" id="bestFilterBtn" class="best-toggle-btn" onclick="toggleBestMode()">
-          <span class="best-dot"></span>
-          <span>🏆 الأفضل</span>
-        </button>
+    <div class="filters-box">
+      <div class="filters-row">
+        <div class="filter-group">
+          <label>التصنيف / النوع</label>
+          <select id="genreSelect" onchange="applyFilters()">
+            <option value="">جميع التصنيفات</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>سنة الإصدار (1975 - 2026)</label>
+          <select id="yearSelect" onchange="applyFilters()">
+            <option value="">جميع السنوات (1975 - 2026)</option>
+          </select>
+        </div>
       </div>
 
-      <div class="filter-group">
-        <label>التصنيف / النوع</label>
-        <select id="genreSelect" onchange="applyFilters()">
-          <option value="">جميع التصنيفات</option>
-        </select>
-      </div>
-
-      <div class="filter-group">
-        <label>سنة الإصدار (1975 - 2026)</label>
-        <select id="yearSelect" onchange="applyFilters()">
-          <option value="">جميع السنوات (1975 - 2026)</option>
-        </select>
-      </div>
+      <button type="button" id="bestFilterBtn" class="best-toggle-btn" onclick="toggleBestMode()">
+        <span>الأفضل</span>
+      </button>
     </div>
   </section>
 
@@ -503,15 +490,16 @@
       fetchMedia(true);
     }
 
-    function getMinVoteCount(mediaType, isArabicOnly, year, genre) {
+    function getStrictMinVotes(mediaType, isArabicOnly, year, genre) {
       if (isArabicOnly) {
-        if (year || genre) return 3;
-        return mediaType === "movie" ? 20 : 12;
+        if (year || genre) return 5;
+        return mediaType === "movie" ? 25 : 15;
       }
-      if (year === "2026") return mediaType === "movie" ? 100 : 40;
-      if (year === "2025") return mediaType === "movie" ? 300 : 100;
-      if (year || genre) return mediaType === "movie" ? 600 : 200;
-      return mediaType === "movie" ? 5000 : 1500;
+      if (year === "2026") return mediaType === "movie" ? 250 : 120;
+      if (year === "2025") return mediaType === "movie" ? 800 : 300;
+      if (year || genre) return mediaType === "movie" ? 1500 : 600;
+      // أقوى الأفلام والمسلسلات العالمية في التاريخ بدون أي أعمال وهمية
+      return mediaType === "movie" ? 10000 : 4500;
     }
 
     async function fetchMedia(reset = false) {
@@ -538,15 +526,14 @@
         if (currentMode === "search" && currentQuery && !isBestActive) {
           url = `${BASE_URL}/search/${mediaType}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(currentQuery)}&page=${currentPage}&include_adult=false`;
           if (year) url += mediaType === "movie" ? `&primary_release_year=${year}` : `&first_air_date_year=${year}`;
-        } else if (isBestActive && !isArabicOnly && !genre && !year) {
-          // القائمة الرسمية المباشرة لأفضل الأفلام والمسلسلات في التاريخ على TMDB
-          url = `${BASE_URL}/${mediaType}/top_rated?api_key=${TMDB_API_KEY}&page=${currentPage}`;
         } else {
           const apiSort = isBestActive ? "vote_average.desc" : "popularity.desc";
           url = `${BASE_URL}/discover/${mediaType}?api_key=${TMDB_API_KEY}&sort_by=${apiSort}&page=${currentPage}&include_adult=false`;
+
           if (isBestActive) {
-            url += `&vote_count.gte=${getMinVoteCount(mediaType, isArabicOnly, year, genre)}`;
+            url += `&vote_count.gte=${getStrictMinVotes(mediaType, isArabicOnly, year, genre)}`;
           }
+
           if (isArabicOnly) url += `&with_original_language=ar`;
           if (genre) url += `&with_genres=${genre}`;
           if (year) {
@@ -592,7 +579,7 @@
           : (mediaType === "movie" ? "فيلم" : "مسلسل");
 
         info.textContent = isBestActive
-          ? `🏆 الأفضل: ${totalResults.toLocaleString()} ${typeLabel} مرتبة حسب أعلى تقييم حقيقي (صفحة ${currentPage} من ${totalPages})`
+          ? `الأفضل: ${totalResults.toLocaleString()} ${typeLabel} مرتبة حسب أعلى تقييم عالمي حقيقي (صفحة ${currentPage} من ${totalPages})`
           : `تم العثور على ${totalResults.toLocaleString()} ${typeLabel} (صفحة ${currentPage} من ${totalPages})`;
 
         if (currentPage < totalPages) {
