@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سينما العرب | مكتبة الأفلام والمسلسلات (1975 - 2026)</title>
+  <style>
+    :root {
+      --bg: #0b0d13;
+      --surface: #141824;
+      --surface-hover: #1d2334;
+      --primary: #e50914;
+      --primary-hover: #ff1e29;
+      --accent: #f5c518;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #262d40;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(180deg, rgba(11,13,19,0.98) 0%, rgba(20,24,36,0.95) 100%);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      padding: 14px 20px;
+    }
+
+    .nav-container {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .logo span {
+      background: var(--primary);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+    }
+
+    .type-tabs {
+      display: flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px 20px;
+      border-radius: 9px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Search & Filters */
+    .controls-section {
+      max-width: 1380px;
+      margin: 22px auto 10px;
+      padding: 0 20px;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .search-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      background: var(--surface);
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .filter-group label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    select {
+      background: var(--bg);
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tag-chip:hover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    /* Status Bar */
+    .status-bar {
+      max-width: 1380px;
+      margin: 18px auto 12px;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .badge-live {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Grid */
+    .media-grid {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 20px 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .poster-wrap {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      background: #1a2030;
+      overflow: hidden;
+    }
+
+    .poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s;
+    }
+
+    .card:hover .poster-wrap img {
+      transform: scale(1.05);
+    }
+
+    .rating-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(11, 13, 19, 0.88);
+      color: var(--accent);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      border: 1px solid rgba(245, 197, 24, 0.3);
+    }
+
+    .year-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(229, 9, 20, 0.92);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .card:hover .play-overlay {
+      opacity: 1;
+    }
+
+    .play-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 0 20px rgba(229, 9, 20, 0.7);
+    }
+
+    .card-body {
+      padding: 12px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .trailer-btn {
+      width: 100%;
+      background: rgba(229, 9, 20, 0.14);
+      border: 1px solid rgba(229, 9, 20, 0.45);
+      color: #fff;
+      padding: 8px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 4px;
+    }
+
+    .card:hover .trailer-btn {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Pagination */
+    .load-more-wrap {
+      text-align: center;
+      padding: 10px 20px 60px;
+    }
+
+    .load-more-btn {
+      background: var(--surface);
+      border: 1px solid var(--primary);
+      color: #fff;
+      padding: 14px 36px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .load-more-btn:hover {
+      background: var(--primary);
+    }
+
+    .load-more-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Modal Player */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 920px;
+      max-height: 92vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h2 {
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .close-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 14px;
+      background: radial-gradient(circle at center, #1b2234 0%, #090b10 100%);
+    }
+
+    .modal-details {
+      padding: 20px;
+    }
+
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .modal-overview {
+      color: #d1d5db;
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+
+    .loader {
+      text-align: center;
+      padding: 40px;
+      color: var(--muted);
+      font-size: 1.1rem;
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 600px) {
+      .media-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 10px 12px 30px;
+      }
+      .card-title {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo" onclick="resetAll(); return false;">
+        <span>▶</span> سينما العرب (1975 - 2026)
+      </a>
+
+      <div class="type-tabs">
+        <button class="tab-btn active" id="tab-movie" onclick="switchType('movie')">🎬 الأفلام</button>
+        <button class="tab-btn" id="tab-tv" onclick="switchType('tv')">📺 المسلسلات</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls-section">
+    <div class="search-bar">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="ابحث بالعربي أو الإنجليزي (مثال: دون، كثيب، ذا قود فاذر، سكريم، Dune، Breaking Bad)..."
+        onkeydown="if(event.key==='Enter') handleSearch()"
+      />
+      <button class="search-btn" onclick="handleSearch()">بحث</button>
+    </div>
+
+    <div class="filters-grid">
+      <div class="filter-group">
+        <label>التصنيف / النوع</label>
+        <select id="genreSelect" onchange="applyFilters()">
+          <option value="">جميع التصنيفات</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>سنة الإصدار (1975 - 2026)</label>
+        <select id="yearSelect" onchange="applyFilters()">
+          <option value="">جميع السنوات (1975 - 2026)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>الترتيب حسب</label>
+        <select id="sortSelect" onchange="applyFilters()">
+          <option value="popularity.desc">الأكثر شهرة</option>
+          <option value="vote_average.desc">الأعلى تقييماً</option>
+          <option value="primary_release_date.desc">الأحدث إصداراً</option>
+          <option value="revenue.desc">الأعلى إيرادات</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>حقبة زمنية سريعة</label>
+        <select id="decadeSelect" onchange="applyDecade()">
+          <option value="">اختر حقبة...</option>
+          <option value="2020-2026">2020 – 2026 (الحديثة)</option>
+          <option value="2010-2019">2010 – 2019 (الألفية الثانية)</option>
+          <option value="2000-2009">2000 – 2009 (الألفينات)</option>
+          <option value="1990-1999">1990 – 1999 (التسعينات)</option>
+          <option value="1980-1989">1980 – 1989 (الثمانينات)</option>
+          <option value="1975-1979">1975 – 1979 (السبعينات)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="quick-tags">
+      <span class="tag-chip" onclick="quickSearch('Dune')">🏜️ سلسلة Dune (كثيب)</span>
+      <span class="tag-chip" onclick="quickSearch('The Godfather')">🎩 The Godfather (العراب)</span>
+      <span class="tag-chip" onclick="quickSearch('Scream')">🔪 سلسلة Scream (سكريم)</span>
+      <span class="tag-chip" onclick="quickSearch('Breaking Bad')">🧪 Breaking Bad</span>
+      <span class="tag-chip" onclick="quickSearch('From')">🌲 مسلسل From</span>
+      <span class="tag-chip" onclick="quickSearch('One Piece')">🏴‍☠️ One Piece</span>
+      <span class="tag-chip" onclick="quickPreset('tv', '35', '2016')">😂 مسلسلات كوميدي 2016</span>
+      <span class="tag-chip" onclick="quickPreset('movie', '', '2014')">🎥 أفلام 2014</span>
+    </div>
+  </section>
+
+  <div class="status-bar">
+    <div id="resultsInfo">جاري تحميل المكتبة الشاملة...</div>
+    <div class="badge-live">● متصل بقاعدة بيانات TMDB العالمية</div>
+  </div>
+
+  <main class="media-grid" id="mediaGrid"></main>
+
+  <div class="load-more-wrap">
+    <button id="loadMoreBtn" class="load-more-btn" onclick="loadMore()" style="display:none;">
+      عرض المزيد من النتائج ⬇
+    </button>
+  </div>
+
+  <!-- Trailer Modal -->
+  <div class="modal" id="trailerModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalTitle">عنوان العمل</h2>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div class="video-container" id="videoContainer"></div>
+      <div class="modal-details">
+        <div class="modal-meta" id="modalMeta"></div>
+        <p class="modal-overview" id="modalOverview"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // مفتاح TMDB المدمج
+    const TMDB_API_KEY = "5ff5460161c4d7251f493aad8fc34e68";
+    const BASE_URL = "https://api.themoviedb.org/3";
+    const IMG_BASE = "https://image.tmdb.org/t/p/w500";
+
+    let currentType = "movie"; // 'movie' or 'tv'
+    let currentPage = 1;
+    let totalPages = 1;
+    let totalResults = 0;
+    let currentMode = "discover"; // 'discover' or 'search'
+    let currentQuery = "";
+    let decadeRange = null;
+
+    // قاموس ترجمة صوتي ذكي للبحث بالعربي والنطق العامي
+    const PHONETIC_MAP = {
+      "دون": "Dune",
+      "ديون": "Dune",
+      "كثيب": "Dune",
+      "ذا قود فاذر": "The Godfather",
+      "قود فاذر": "The Godfather",
+      "العراب": "The Godfather",
+      "سكريم": "Scream",
+      "الصرخه": "Scream",
+      "الصرخة": "Scream",
+      "بريكنق باد": "Breaking Bad",
+      "فروم": "From",
+      "ون بيس": "One Piece",
+      "انترستيلر": "Interstellar",
+      "انسبشن": "Inception",
+      "دارك نايت": "The Dark Knight",
+      "باتمان": "Batman",
+      "سبايدرمان": "Spider-Man",
+      "جون ويك": "John Wick",
+      "قيم اوف ثرونز": "Game of Thrones",
+      "صراع العروش": "Game of Thrones",
+      "سترينجر ثينقز": "Stranger Things",
+      "ذا لاست اوف اس": "The Last of Us",
+      "بيكي بلايندرز": "Peaky Blinders",
+      "فايكنقز": "Vikings",
+      "لوست": "Lost",
+      "بريزون بريك": "Prison Break",
+      "فريندز": "Friends",
+      "ذا اوفيس": "The Office",
+      "هجوم العمالقه": "Attack on Titan",
+      "ناروتو": "Naruto",
+      "كونان": "Detective Conan"
+    };
+
+    const MOVIE_GENRES = [
+      { id: 28, name: "أكشن (Action)" },
+      { id: 12, name: "مغامرة (Adventure)" },
+      { id: 16, name: "أنمي / رسوم متحركة" },
+      { id: 35, name: "كوميدي (Comedy)" },
+      { id: 80, name: "جريمة (Crime)" },
+      { id: 99, name: "وثائقي (Documentary)" },
+      { id: 18, name: "دراما (Drama)" },
+      { id: 10751, name: "عائلي (Family)" },
+      { id: 14, name: "فانتازيا (Fantasy)" },
+      { id: 36, name: "تاريخي (History)" },
+      { id: 27, name: "رعب (Horror)" },
+      { id: 9648, name: "غموض (Mystery)" },
+      { id: 10749, name: "رومانسي (Romance)" },
+      { id: 878, name: "خيال علمي (Sci-Fi)" },
+      { id: 53, name: "إثارة وتشويق (Thriller)" },
+      { id: 10752, name: "حرب (War)" },
+      { id: 37, name: "ويسترن (Western)" }
+    ];
+
+    const TV_GENRES = [
+      { id: 10759, name: "أكشن ومغامرة" },
+      { id: 16, name: "أنمي / رسوم متحركة" },
+      { id: 35, name: "كوميدي (Comedy)" },
+      { id: 80, name: "جريمة (Crime)" },
+      { id: 99, name: "وثائقي (Documentary)" },
+      { id: 18, name: "دراما (Drama)" },
+      { id: 10751, name: "عائلي (Family)" },
+      { id: 9648, name: "غموض (Mystery)" },
+      { id: 10765, name: "خيال علمي وفانتازيا" },
+      { id: 10768, name: "حرب وسياسة" },
+      { id: 37, name: "ويسترن (Western)" }
+    ];
+
+    function init() {
+      populateYears();
+      populateGenres();
+      fetchMedia(true);
+    }
+
+    function populateYears() {
+      const yearSelect = document.getElementById("yearSelect");
+      yearSelect.innerHTML = '<option value="">جميع السنوات (1975 - 2026)</option>';
+      for (let y = 2026; y >= 1975; y--) {
+        const opt = document.createElement("option");
+        opt.value = y;
+        opt.textContent = y;
+        yearSelect.appendChild(opt);
+      }
+    }
+
+    function populateGenres() {
+      const genreSelect = document.getElementById("genreSelect");
+      const list = currentType === "movie" ? MOVIE_GENRES : TV_GENRES;
+      genreSelect.innerHTML = '<option value="">جميع التصنيفات</option>';
+      list.forEach(g => {
+        const opt = document.createElement("option");
+        opt.value = g.id;
+        opt.textContent = g.name;
+        genreSelect.appendChild(opt);
+      });
+    }
+
+    function switchType(type) {
+      currentType = type;
+      document.getElementById("tab-movie").classList.toggle("active", type === "movie");
+      document.getElementById("tab-tv").classList.toggle("active", type === "tv");
+      populateGenres();
+
+      if (currentMode === "search" && currentQuery) {
+        fetchMedia(true);
+      } else {
+        currentMode = "discover";
+        fetchMedia(true);
+      }
+    }
+
+    function normalizeArabic(str) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي");
+    }
+
+    function resolveSearchQuery(raw) {
+      const norm = normalizeArabic(raw);
+      for (const [key, val] of Object.entries(PHONETIC_MAP)) {
+        if (normalizeArabic(key) === norm) {
+          return val;
+        }
+      }
+      return raw.trim();
+    }
+
+    function handleSearch() {
+      const raw = document.getElementById("searchInput").value;
+      if (!raw.trim()) {
+        currentMode = "discover";
+        fetchMedia(true);
+        return;
+      }
+      currentQuery = resolveSearchQuery(raw);
+      currentMode = "search";
+      fetchMedia(true);
+    }
+
+    function quickSearch(term) {
+      document.getElementById("searchInput").value = term;
+      currentQuery = term;
+      currentMode = "search";
+      fetchMedia(true);
+    }
+
+    function quickPreset(type, genreId, year) {
+      currentType = type;
+      document.getElementById("tab-movie").classList.toggle("active", type === "movie");
+      document.getElementById("tab-tv").classList.toggle("active", type === "tv");
+      populateGenres();
+      document.getElementById("searchInput").value = "";
+      document.getElementById("genreSelect").value = genreId;
+      document.getElementById("yearSelect").value = year;
+      document.getElementById("decadeSelect").value = "";
+      decadeRange = null;
+      currentMode = "discover";
+      fetchMedia(true);
+    }
+
+    function applyFilters() {
+      document.getElementById("decadeSelect").value = "";
+      decadeRange = null;
+      currentMode = "discover";
+      fetchMedia(true);
+    }
+
+    function applyDecade() {
+      const val = document.getElementById("decadeSelect").value;
+      document.getElementById("yearSelect").value = "";
+      if (!val) {
+        decadeRange = null;
+      } else {
+        const [start, end] = val.split("-");
+        decadeRange = { start, end };
+      }
+      currentMode = "discover";
+      fetchMedia(true);
+    }
+
+    function resetAll() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("genreSelect").value = "";
+      document.getElementById("yearSelect").value = "";
+      document.getElementById("decadeSelect").value = "";
+      document.getElementById("sortSelect").value = "popularity.desc";
+      decadeRange = null;
+      currentMode = "discover";
+      fetchMedia(true);
+    }
+
+    async function fetchMedia(reset = false) {
+      const grid = document.getElementById("mediaGrid");
+      const loadMoreBtn = document.getElementById("loadMoreBtn");
+      const info = document.getElementById("resultsInfo");
+
+      if (reset) {
+        currentPage = 1;
+        grid.innerHTML = '<div class="loader">⏳ جاري جلب الأفلام والمسلسلات...</div>';
+        loadMoreBtn.style.display = "none";
+      } else {
+        loadMoreBtn.disabled = true;
+        loadMoreBtn.textContent = "جاري التحميل...";
+      }
+
+      try {
+        let url = "";
+        const genre = document.getElementById("genreSelect").value;
+        const year = document.getElementById("yearSelect").value;
+        let sort = document.getElementById("sortSelect").value;
+
+        if (currentType === "tv" && sort === "primary_release_date.desc") {
+          sort = "first_air_date.desc";
+        }
+
+        if (currentMode === "search" && currentQuery) {
+          url = `${BASE_URL}/search/${currentType}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(currentQuery)}&page=${currentPage}&include_adult=false`;
+          if (year) {
+            url += currentType === "movie" ? `&primary_release_year=${year}` : `&first_air_date_year=${year}`;
+          }
+        } else {
+          url = `${BASE_URL}/discover/${currentType}?api_key=${TMDB_API_KEY}&sort_by=${sort}&page=${currentPage}&include_adult=false`;
+          if (sort === "vote_average.desc") {
+            url += "&vote_count.gte=150";
+          }
+          if (genre) {
+            url += `&with_genres=${genre}`;
+          }
+          if (year) {
+            url += currentType === "movie"
+              ? `&primary_release_year=${year}`
+              : `&first_air_date_year=${year}`;
+          } else if (decadeRange) {
+            url += currentType === "movie"
+              ? `&primary_release_date.gte=${decadeRange.start}-01-01&primary_release_date.lte=${decadeRange.end}-12-31`
+              : `&first_air_date.gte=${decadeRange.start}-01-01&first_air_date.lte=${decadeRange.end}-12-31`;
+          } else {
+            url += currentType === "movie"
+              ? `&primary_release_date.gte=1975-01-01&primary_release_date.lte=2026-12-31`
+              : `&first_air_date.gte=1975-01-01&first_air_date.lte=2026-12-31`;
+          }
+        }
+
+        // جلب النسختين العربية والإنجليزية لدمج العنوان والوصف العربي مع توفر كافة النتائج
+        const [arRes, enRes] = await Promise.all([
+          fetch(`${url}&language=ar-SA`).then(r => r.json()),
+          fetch(`${url}&language=en-US`).then(r => r.json())
+        ]);
+
+        const arMap = new Map();
+        (arRes.results || []).forEach(item => arMap.set(item.id, item));
+
+        const items = (enRes.results || []).map(enItem => {
+          const arItem = arMap.get(enItem.id) || {};
+          return {
+            ...enItem,
+            arTitle: arItem.title || arItem.name || "",
+            enTitle: enItem.title || enItem.name || "",
+            arOverview: arItem.overview || enItem.overview || "لا يوجد وصف متاح حالياً."
+          };
+        });
+
+        totalPages = enRes.total_pages || 1;
+        totalResults = enRes.total_results || items.length;
+
+        if (reset) {
+          grid.innerHTML = "";
+        }
+
+        if (items.length === 0 && reset) {
+          grid.innerHTML = '<div class="loader">❌ لم يتم العثور على نتائج مطابقة، جرب كلمة بحث أو سنة أخرى.</div>';
+          info.textContent = "0 نتيجة";
+          return;
+        }
+
+        renderCards(items);
+
+        const typeLabel = currentType === "movie" ? "فيلم" : "مسلسل";
+        info.textContent = `تم العثور على ${totalResults.toLocaleString()} ${typeLabel} (صفحة ${currentPage} من ${totalPages})`;
+
+        if (currentPage < totalPages) {
+          loadMoreBtn.style.display = "inline-block";
+          loadMoreBtn.disabled = false;
+          loadMoreBtn.textContent = "عرض المزيد من النتائج ⬇";
+        } else {
+          loadMoreBtn.style.display = "none";
+        }
+      } catch (err) {
+        console.error(err);
+        if (reset) {
+          grid.innerHTML = '<div class="loader">⚠️ تعذر الاتصال بقاعدة البيانات، تأكد من اتصال الإنترنت.</div>';
+        }
+      }
+    }
+
+    function renderCards(items) {
+      const grid = document.getElementById("mediaGrid");
+
+      items.forEach(item => {
+        const title = item.arTitle && item.arTitle !== item.enTitle
+          ? `${item.arTitle}`
+          : item.enTitle;
+        const subTitle = item.arTitle && item.arTitle !== item.enTitle
+          ? item.enTitle
+          : "";
+
+        const dateStr = item.release_date || item.first_air_date || "";
+        const year = dateStr ? dateStr.slice(0, 4) : "غير محدد";
+        const rating = item.vote_average ? item.vote_average.toFixed(1) : "N/A";
+        const posterUrl = item.poster_path
+          ? `${IMG_BASE}${item.poster_path}`
+          : `https://placehold.co/500x750/141824/ffffff?text=${encodeURIComponent(item.enTitle || "No Poster")}`;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.onclick = () => openTrailerModal(item);
+
+        card.innerHTML = `
+          <div class="poster-wrap">
+            <img src="${posterUrl}" alt="${escapeHtml(title)}" loading="lazy" />
+            <span class="year-badge">${year}</span>
+            <span class="rating-badge">★ ${rating}</span>
+            <div class="play-overlay">
+              <div class="play-circle">▶</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-title">${escapeHtml(title)}</div>
+              ${subTitle ? `<div class="card-sub">${escapeHtml(subTitle)}</div>` : ""}
+            </div>
+            <button class="trailer-btn">▶ تشغيل الإعلان فوراً</button>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function loadMore() {
+      if (currentPage < totalPages) {
+        currentPage++;
+        fetchMedia(false);
+      }
+    }
+
+    async function openTrailerModal(item) {
+      const modal = document.getElementById("trailerModal");
+      const titleEl = document.getElementById("modalTitle");
+      const metaEl = document.getElementById("modalMeta");
+      const overviewEl = document.getElementById("modalOverview");
+      const videoContainer = document.getElementById("videoContainer");
+
+      const displayTitle = item.arTitle && item.arTitle !== item.enTitle
+        ? `${item.arTitle} (${item.enTitle})`
+        : item.enTitle;
+
+      const dateStr = item.release_date || item.first_air_date || "غير محدد";
+      const rating = item.vote_average ? item.vote_average.toFixed(1) : "N/A";
+
+      titleEl.textContent = displayTitle;
+      metaEl.innerHTML = `<span>📅 الإصدار: ${dateStr}</span> • <span>★ التقييم: ${rating}/10</span>`;
+      overviewEl.textContent = item.arOverview;
+      videoContainer.innerHTML = '<div class="video-fallback">⏳ جاري تجهيز الإعلان التشويقي...</div>';
+      modal.classList.add("open");
+
+      try {
+        const vidRes = await fetch(
+          `${BASE_URL}/${currentType}/${item.id}/videos?api_key=${TMDB_API_KEY}&language=en-US`
+        ).then(r => r.json());
+
+        const videos = vidRes.results || [];
+        const trailer =
+          videos.find(v => v.site === "YouTube" && v.type === "Trailer" && v.official) ||
+          videos.find(v => v.site === "YouTube" && v.type === "Trailer") ||
+          videos.find(v => v.site === "YouTube" && v.type === "Teaser") ||
+          videos.find(v => v.site === "YouTube");
+
+        if (trailer && trailer.key) {
+          videoContainer.innerHTML = `
+            <iframe
+              src="https://www.youtube.com/embed/${trailer.key}?autoplay=1&rel=0&modestbranding=1"
+              title="${escapeHtml(displayTitle)}"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          `;
+        } else {
+          videoContainer.innerHTML = `
+            <div class="video-fallback">
+              <p>🎬 لا يتوفر إعلان رسمي مدمج لهذا العمل في قاعدة البيانات.</p>
+            </div>
+          `;
+        }
+      } catch (e) {
+        videoContainer.innerHTML = `
+          <div class="video-fallback">
+            <p>⚠️ تعذر تحميل الإعلان حالياً.</p>
+          </div>
+        `;
+      }
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("trailerModal");
+      const videoContainer = document.getElementById("videoContainer");
+      modal.classList.remove("open");
+      videoContainer.innerHTML = "";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text || "";
+      return div.innerHTML;
+    }
+
+    init();
+  </script>
+</body>
+</html>
