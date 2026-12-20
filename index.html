@@ -20,7 +20,7 @@
     .logo { display: flex; align-items: center; gap: 8px; font-size: 1.35rem; font-weight: 800; color: #fff; text-decoration: none; cursor: pointer; }
     .logo span { background: var(--primary); padding: 3px 9px; border-radius: 8px; font-size: 1rem; }
     .type-tabs { display: flex; flex-wrap: wrap; background: var(--bg); padding: 4px; border-radius: 12px; border: 1px solid var(--border); gap: 4px; }
-    .tab-btn { background: transparent; border: none; color: var(--muted); padding: 8px 12px; border-radius: 9px; font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .tab-btn { background: transparent; border: none; color: var(--muted); padding: 8px 11px; border-radius: 9px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
     .tab-btn.active { background: var(--primary); color: #fff; }
     .saved-count-badge { background: rgba(255,255,255,0.2); padding: 1px 7px; border-radius: 10px; font-size: 0.78rem; margin-right: 4px; }
     .controls-section { max-width: 1380px; margin: 16px auto 10px; padding: 0 16px; }
@@ -79,12 +79,14 @@
     .card:hover { transform: translateY(-5px); border-color: var(--primary); }
     .poster-wrap { position: relative; aspect-ratio: 2 / 3; background: #1a2030; overflow: hidden; }
     .poster-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .poster-wrap img.hd-enhanced { filter: contrast(1.07) saturate(1.12) brightness(1.02); image-rendering: -webkit-optimize-contrast; }
     .rank-badge { position: absolute; bottom: 10px; right: 10px; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; padding: 3px 9px; border-radius: 8px; font-size: 0.82rem; font-weight: 900; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,0.6); }
     .new-release-badge { position: absolute; bottom: 10px; right: 10px; background: linear-gradient(135deg, #e50914, #b91c1c); color: #ffffff; padding: 3px 9px; border-radius: 8px; font-size: 0.76rem; font-weight: 900; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,0.6); }
     .media-type-pill { position: absolute; bottom: 10px; right: 10px; background: rgba(29, 78, 216, 0.94); color: #fff; padding: 3px 8px; border-radius: 7px; font-size: 0.74rem; font-weight: 800; z-index: 2; }
-    .rating-badge { position: absolute; top: 10px; right: 10px; background: rgba(11,13,19,0.94); color: var(--accent); padding: 4px 8px; border-radius: 8px; font-size: 0.78rem; font-weight: 900; border: 1px solid rgba(245,197,24,0.55); z-index: 2; }
+    .rating-badge { position: absolute; top: 10px; right: 10px; background: rgba(11,13,19,0.94); color: var(--accent); padding: 4px 8px; border-radius: 8px; font-size: 0.74rem; font-weight: 900; border: 1px solid rgba(245,197,24,0.55); z-index: 2; max-width: 72%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rating-badge.cw-badge { background: linear-gradient(135deg, rgba(229,9,20,0.95), rgba(153,27,27,0.95)); color: #fff; border-color: #f5c518; }
     .rating-badge.no-rate { color: var(--muted); border-color: var(--border); font-size: 0.74rem; }
-    .user-rating-pill { position: absolute; bottom: 40px; right: 10px; background: rgba(16,185,129,0.94); color: #fff; padding: 3px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; z-index: 2; }
+    .user-rating-pill { position: absolute; bottom: 40px; right: 10px; background: rgba(16,185,129,0.95); color: #fff; padding: 3px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; z-index: 2; }
     .year-badge { position: absolute; top: 10px; left: 10px; background: rgba(229,9,20,0.92); color: #fff; padding: 3px 8px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; z-index: 2; }
     .fav-icon-btn { position: absolute; bottom: 10px; left: 10px; background: rgba(11,13,19,0.88); border: 1px solid var(--border); color: #fff; width: 35px; height: 35px; border-radius: 50%; font-size: 1rem; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 3; }
     .fav-icon-btn.saved { background: var(--primary); border-color: var(--primary); }
@@ -92,6 +94,8 @@
     .card-title { font-size: 0.96rem; font-weight: 800; color: #fff; display: -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .card-sub { font-size: 0.82rem; color: var(--accent); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-known { font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rated-summary-box { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 9px; padding: 6px 8px; display: flex; flex-direction: column; gap: 3px; font-size: 0.76rem; }
+    .rated-summary-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
     .trailer-btn { width: 100%; background: rgba(229,9,20,0.14); border: 1px solid rgba(229,9,20,0.45); color: #fff; padding: 8px; border-radius: 9px; font-size: 0.83rem; font-weight: 700; cursor: pointer; }
     .card:hover .trailer-btn { background: var(--primary); border-color: var(--primary); }
     .load-more-wrap { text-align: center; padding: 8px 16px 50px; }
@@ -130,18 +134,25 @@
     .video-fallback > * { position: relative; z-index: 2; }
     .fallback-season-btn { background: var(--primary); border: none; color: #fff; padding: 9px 16px; border-radius: 9px; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
 
+    .dual-watch-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .full-watch-special-btn {
       width: 100%; background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      border: 1px solid #34d399; color: #fff; padding: 13px 16px; border-radius: 12px;
-      font-size: 0.95rem; font-weight: 900; cursor: pointer; margin-bottom: 14px;
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35); display: flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid #34d399; color: #fff; padding: 12px 14px; border-radius: 12px;
+      font-size: 0.9rem; font-weight: 900; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35); display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .full-watch-special-btn.trailer-alt {
+      background: linear-gradient(135deg, #e50914 0%, #b91c1c 100%);
+      border-color: #f87171;
+      box-shadow: 0 4px 16px rgba(229, 9, 20, 0.35);
     }
     .full-watch-special-btn:hover { filter: brightness(1.08); }
 
     .modal-details { padding: 14px; }
     .modal-top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-    .modal-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.9rem; color: var(--accent); font-weight: 700; }
-    .imdb-pill { background: #f5c518; color: #000; padding: 2px 8px; border-radius: 6px; font-weight: 900; font-size: 0.85rem; }
+    .modal-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.9rem; color: var(--accent); font-weight: 700; align-items: center; }
+    .imdb-pill { background: #f5c518; color: #000; padding: 3px 9px; border-radius: 6px; font-weight: 900; font-size: 0.85rem; }
+    .cw-pill { background: linear-gradient(135deg, #e50914, #b91c1c); color: #fff; border: 1px solid #f5c518; padding: 3px 10px; border-radius: 6px; font-weight: 900; font-size: 0.85rem; }
     .modal-save-btn { background: var(--bg); border: 1px solid var(--border); color: #fff; padding: 8px 15px; border-radius: 10px; font-weight: 700; cursor: pointer; }
     .modal-save-btn.saved { background: var(--primary); border-color: var(--primary); }
     .personal-rating-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
@@ -149,6 +160,11 @@
     .rating-stars { display: flex; flex-wrap: wrap; gap: 4px; }
     .star-score-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); width: 29px; height: 29px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
     .star-score-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+    .decimal-picker-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 8px 10px; background: var(--surface); border: 1px dashed rgba(245,197,24,0.45); border-radius: 10px; width: 100%; }
+    .decimal-picker-row span { font-size: 0.8rem; color: var(--accent); font-weight: 800; margin-left: 4px; }
+    .dec-score-btn { background: var(--bg); border: 1px solid var(--border); color: #e5e7eb; padding: 4px 8px; border-radius: 7px; font-size: 0.78rem; font-weight: 800; cursor: pointer; direction: ltr; }
+    .dec-score-btn.active { background: var(--green); color: #fff; border-color: #34d399; }
+
     .graph-section { background: #080a0f; border: 1px solid var(--border); border-radius: 14px; padding: 12px 8px; margin-bottom: 14px; }
     .graph-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding: 0 4px; }
     .graph-mode-tabs { display: flex; background: var(--surface); padding: 4px; border-radius: 10px; border: 1px solid var(--border); gap: 4px; width: 100%; }
@@ -212,7 +228,8 @@
     .ep-trailer-btn { background: var(--primary); border: none; color: #fff; padding: 6px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
     .ep-close-toggle-btn { background: var(--bg); border: 1px solid var(--border); color: var(--muted); padding: 6px 9px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; }
     .ep-overview { font-size: 0.9rem; color: #e5e7eb; line-height: 1.75; direction: rtl; text-align: right; }
-    .ep-user-rate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 0.83rem; }
+    .ep-user-rate { display: flex; flex-direction: column; gap: 7px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 0.83rem; }
+    .ep-user-rate-main { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
     .ep-score-btn { background: var(--bg); border: 1px solid var(--border); color: var(--muted); width: 26px; height: 26px; border-radius: 6px; font-size: 0.77rem; font-weight: 700; cursor: pointer; }
     .ep-score-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
 
@@ -242,6 +259,7 @@
         <button type="button" class="tab-btn" id="tab-tv" onclick="switchType('tv')">📺 المسلسلات</button>
         <button type="button" class="tab-btn" id="tab-actors" onclick="switchType('actors')">🎭 الممثلون</button>
         <button type="button" class="tab-btn" id="tab-arabic" onclick="switchType('arabic')">🇸🇦 الأعمال العربية</button>
+        <button type="button" class="tab-btn" id="tab-rated" onclick="switchType('rated')">⭐ تقييماتي <span class="saved-count-badge" id="ratedCountBadge">0</span></button>
         <button type="button" class="tab-btn" id="tab-saved" onclick="switchType('saved')">❤️ قائمتي <span class="saved-count-badge" id="savedCountBadge">0</span></button>
       </div>
     </div>
@@ -346,6 +364,7 @@
             <div><strong>⭐ تقييمك الشخصي:</strong> <span id="userRatingLabel" style="color:var(--accent);">لم تقم بالتقييم بعد</span></div>
             <div class="rating-stars" id="userRatingStars"></div>
           </div>
+          <div id="userDecimalPickerWrap"></div>
           <button type="button" class="publish-rating-btn" id="publishSingleWorkBtn" onclick="publishSingleWorkRating()">📸 نشر ومشاركة تقييمي لهذا العمل كصورة (لتويتر X والتطبيقات)</button>
         </div>
         <div class="graph-section" id="graphSection" style="display:none;">
@@ -430,6 +449,216 @@
     const STORAGE_LIST_KEY = "cinema_world_saved_list_v1";
     const STORAGE_RATINGS_KEY = "cinema_world_user_ratings_v1";
     const STORAGE_EP_RATINGS_KEY = "cinema_world_ep_ratings_v1";
+    const STORAGE_RATED_META_KEY = "cinema_world_rated_meta_v1";
+
+    // بوستر فيلم "عودة المحامي" مرسوم بدقة فائقة ومتكاملة (Canvas HD)
+    function generateLawyerReturnPosterDataUrl() {
+      const c = document.createElement("canvas");
+      c.width = 600;
+      c.height = 900;
+      const ctx = c.getContext("2d");
+
+      // خلفية سينمائية دافئة مع إضاءة سقفية
+      const bg = ctx.createLinearGradient(0, 0, 600, 900);
+      bg.addColorStop(0, "#5c4a3e");
+      bg.addColorStop(0.45, "#3a2e28");
+      bg.addColorStop(1, "#120f0e");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 600, 900);
+
+      // إضاءة هندسية في السقف
+      ctx.save();
+      ctx.fillStyle = "rgba(255, 244, 224, 0.22)";
+      ctx.beginPath();
+      ctx.moveTo(290, 0); ctx.lineTo(560, 0); ctx.lineTo(490, 210); ctx.lineTo(240, 140);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(255, 244, 224, 0.14)";
+      ctx.beginPath();
+      ctx.moveTo(480, 180); ctx.lineTo(600, 120); ctx.lineTo(600, 340); ctx.lineTo(430, 290);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // بدلة المحامي العنابية والقميص الأزرق وربطة العنق الصفراء
+      ctx.save();
+      // البدلة العنابية
+      const suitGrad = ctx.createLinearGradient(0, 320, 420, 820);
+      suitGrad.addColorStop(0, "#5a2832");
+      suitGrad.addColorStop(1, "#2a1217");
+      ctx.fillStyle = suitGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, 420);
+      ctx.quadraticCurveTo(140, 320, 290, 350);
+      ctx.quadraticCurveTo(420, 410, 445, 830);
+      ctx.lineTo(0, 830);
+      ctx.closePath();
+      ctx.fill();
+
+      // القميص الأزرق
+      const shirtGrad = ctx.createLinearGradient(110, 350, 280, 750);
+      shirtGrad.addColorStop(0, "#2389b8");
+      shirtGrad.addColorStop(1, "#104c6b");
+      ctx.fillStyle = shirtGrad;
+      ctx.beginPath();
+      ctx.moveTo(145, 355);
+      ctx.lineTo(265, 365);
+      ctx.lineTo(255, 760);
+      ctx.lineTo(130, 760);
+      ctx.closePath();
+      ctx.fill();
+
+      // ربطة العنق الصفراء الذهبية
+      const tieGrad = ctx.createLinearGradient(165, 365, 225, 700);
+      tieGrad.addColorStop(0, "#e7c349");
+      tieGrad.addColorStop(1, "#a88620");
+      ctx.fillStyle = tieGrad;
+      ctx.beginPath();
+      ctx.moveTo(175, 368);
+      ctx.lineTo(212, 368);
+      ctx.lineTo(228, 630);
+      ctx.lineTo(194, 675);
+      ctx.lineTo(160, 630);
+      ctx.closePath();
+      ctx.fill();
+
+      // منديل الجيب الأصفر
+      ctx.fillStyle = "#d9b43b";
+      ctx.beginPath();
+      ctx.moveTo(315, 495);
+      ctx.lineTo(368, 480);
+      ctx.lineTo(372, 515);
+      ctx.lineTo(320, 520);
+      ctx.closePath();
+      ctx.fill();
+
+      // الرأس والنظارة
+      const skinGrad = ctx.createRadialGradient(185, 225, 20, 195, 235, 130);
+      skinGrad.addColorStop(0, "#d8a382");
+      skinGrad.addColorStop(1, "#8c583c");
+      ctx.fillStyle = skinGrad;
+      ctx.beginPath();
+      ctx.ellipse(190, 235, 88, 118, -0.14, 0, Math.PI * 2);
+      ctx.fill();
+
+      // الشعر
+      ctx.fillStyle = "#241813";
+      ctx.beginPath();
+      ctx.ellipse(175, 132, 86, 46, -0.18, 0, Math.PI * 2);
+      ctx.fill();
+
+      // الشارب
+      ctx.fillStyle = "#2b1b14";
+      ctx.beginPath();
+      ctx.ellipse(216, 258, 36, 13, -0.08, 0, Math.PI * 2);
+      ctx.fill();
+
+      // النظارة
+      ctx.strokeStyle = "#141414";
+      ctx.lineWidth = 7;
+      ctx.fillStyle = "rgba(255,255,255,0.16)";
+      ctx.beginPath();
+      ctx.roundRect(164, 188, 48, 34, 8);
+      ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.roundRect(222, 182, 42, 32, 8);
+      ctx.fill(); ctx.stroke();
+      ctx.restore();
+
+      // تظليل سفلي لإبراز العنوان والنصوص
+      const botFade = ctx.createLinearGradient(0, 440, 0, 900);
+      botFade.addColorStop(0, "rgba(10,10,12,0)");
+      botFade.addColorStop(0.42, "rgba(10,10,12,0.78)");
+      botFade.addColorStop(1, "rgba(6,6,8,0.97)");
+      ctx.fillStyle = botFade;
+      ctx.fillRect(0, 440, 600, 460);
+
+      // عنوان الفيلم الكبير باللون الأصفر الفاقع
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.85)";
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = "#e6e82e";
+      ctx.textAlign = "right";
+      ctx.font = "900 92px Tahoma, Arial";
+      ctx.fillText("عودة", 505, 558);
+      ctx.font = "900 96px Tahoma, Arial";
+      ctx.fillText("المحامي", 555, 646);
+      ctx.restore();
+
+      // شريط المخرجين
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.font = "bold 18px Tahoma, Arial";
+      ctx.fillText("فيلم لـ عبدالإله الصقعبي  ×  عبدالله الهاجري", 405, 678);
+
+      // طاقم العمل
+      ctx.fillStyle = "#d1d5db";
+      ctx.font = "bold 12px Tahoma, Arial";
+      ctx.fillText("إنتاج تركي بن عبيد  •  فكرة وكتابة محمد خالد الوهيبي", 300, 725);
+      ctx.fillText("مدير التصوير عمرو العماري  •  مصمم الإنتاج محمد نبهان  •  مدير فني عهد موسى", 300, 747);
+      ctx.fillText("مساعد مخرج معتز طارق  •  تحرير إبراهيم جلال  •  المؤثرات البصرية زياد المسعود", 300, 769);
+      ctx.fillText("الصوت والموسيقى أحمد شبانه", 300, 791);
+
+      // خط فاصل وشعارات الرعاة
+      ctx.strokeStyle = "rgba(255,255,255,0.2)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(40, 814); ctx.lineTo(560, 814); ctx.stroke();
+
+      ctx.fillStyle = "#9ca3af";
+      ctx.font = "bold 14px Tahoma, Arial";
+      ctx.fillText("Specter   •   Team Falcons   •   Jahez   •   مذهلة   •   AIIIX   •   cine crew", 300, 852);
+
+      return c.toDataURL("image/jpeg", 0.94);
+    }
+
+    const CUSTOM_MOVIES_CATALOG = [
+      {
+        id: 990001,
+        isCustomMovie: true,
+        mediaType: "movie",
+        arTitle: "عودة المحامي",
+        enTitle: "",
+        arOverview: "فيلم كوميدي درامي سعودي من إخراج وبطولة عبدالإله الصقعبي وعبدالله الهاجري، يعود فيه المحامي في مغامرة جديدة مليئة بالمواقف الساخرة والقضايا غير المتوقعة.",
+        customPosterUrl: null,
+        poster_path: "",
+        backdrop_path: "",
+        original_language: "ar",
+        genre_ids: [35, 18],
+        release_date: "2026-01-01",
+        vote_average: 7.6,
+        vote_count: 99999,
+        popularity: 9999,
+        cwCustomRating: "7.6/10",
+        fullMovieVideoId: "97qV42lUZVc",
+        trailerSearchQueries: [
+          "اعلان فيلم عودة المحامي",
+          "برومو فيلم عودة المحامي عبدالإله الصقعبي",
+          "تريلر عودة المحامي"
+        ]
+      }
+    ];
+
+    function getCustomMovieById(id) {
+      return CUSTOM_MOVIES_CATALOG.find(m => Number(m.id) === Number(id)) || null;
+    }
+
+    function ensureCustomPosterReady(item) {
+      if (!item || !item.isCustomMovie) return "";
+      if (!item.customPosterUrl) {
+        item.customPosterUrl = generateLawyerReturnPosterDataUrl();
+      }
+      return item.customPosterUrl;
+    }
+
+    function getItemPosterUrl(item, fallbackTitle = "No Poster") {
+      if (item && item.isCustomMovie) {
+        return ensureCustomPosterReady(item);
+      }
+      if (item && item.customPosterUrl) return item.customPosterUrl;
+      if (item && item.poster_path) return `${IMG_BASE}${item.poster_path}`;
+      return `https://placehold.co/500x750/141824/ffffff?text=${encodeURIComponent(fallbackTitle)}`;
+    }
 
     // مقاطع المشاهدة الكاملة المضافة يدوياً للأعمال المحددة
     const CUSTOM_FULL_WATCH_VIDEOS = {
@@ -442,6 +671,13 @@
 
     function getCustomFullWatchConfig(item) {
       if (!item) return null;
+      if (item.isCustomMovie && item.fullMovieVideoId) {
+        return {
+          videoId: item.fullMovieVideoId,
+          btnLabel: "🎬 مشاهدة الفيلم كامل",
+          bannerLabel: `فيلم ${item.arTitle} (كامل)`
+        };
+      }
       const en = (item.enTitle || item.original_title || item.original_name || "").toLowerCase().trim();
       const ar = (item.arTitle || "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").trim();
       if (
@@ -609,7 +845,9 @@
       "les revenants": { id: 47892, mediaType: "tv" },
       "ثم لم يبق احد": { id: 63914, mediaType: "tv" },
       "ثم لم يبقي احد": { id: 63914, mediaType: "tv" },
-      "and then there were none": { id: 63914, mediaType: "tv" }
+      "and then there were none": { id: 63914, mediaType: "tv" },
+      "عودة المحامي": { id: 990001, mediaType: "movie", isCustomMovie: true },
+      "عوده المحامي": { id: 990001, mediaType: "movie", isCustomMovie: true }
     };
 
     const PHONETIC_MAP = {
@@ -635,6 +873,12 @@
       6: "السادس", 7: "السابع", 8: "الثامن", 9: "التاسع", 10: "العاشر"
     };
 
+    function formatScoreValue(val) {
+      const n = Number(val);
+      if (!n || isNaN(n)) return "";
+      return Number.isInteger(n) ? String(n) : n.toFixed(1);
+    }
+
     function getTodayIsoDate() {
       return new Date().toISOString().slice(0, 10);
     }
@@ -652,7 +896,7 @@
 
     function isArabicOrTurkishWork(item) {
       if (!item) return false;
-      if (item.original_language === "ar" || item.original_language === "tr" || currentTab === "arabic") return true;
+      if (item.isCustomMovie || item.original_language === "ar" || item.original_language === "tr" || currentTab === "arabic") return true;
       return /[\u0600-\u06FF]/.test(item.enTitle || item.original_title || item.original_name || "");
     }
 
@@ -737,7 +981,7 @@
         }
       }
 
-      if (titleNorm.includes("official trailer") || titleNorm.includes("trailer") || titleNorm.includes("اعلان")) {
+      if (titleNorm.includes("official trailer") || titleNorm.includes("trailer") || titleNorm.includes("اعلان") || titleNorm.includes("تريلر")) {
         score += 150;
       } else if (titleNorm.includes("promo") || titleNorm.includes("preview") || titleNorm.includes("teaser") || titleNorm.includes("برومو") || titleNorm.includes("تشويقي")) {
         score += 100;
@@ -758,6 +1002,10 @@
       const typeWordAr = item.mediaType === "tv" ? "مسلسل" : "فيلم";
       const netName = (item.networks && item.networks[0] && item.networks[0].name) ? item.networks[0].name : "";
       const meta = { enShow: enName, arShow: arName, year };
+
+      if (item.trailerSearchQueries && item.trailerSearchQueries.length > 0) {
+        return item.trailerSearchQueries.map(q => ({ q, tag: "إعلان رسمي", isClip: false, meta }));
+      }
 
       if (isArabicOrTurkishWork(item)) {
         return [
@@ -1126,6 +1374,7 @@
     }
 
     async function fetchRealImdbScore(tmdbId, mediaType) {
+      if (getCustomMovieById(tmdbId)) return null;
       const key = `${mediaType}_${tmdbId}`;
       if (liveImdbCache.has(key)) return liveImdbCache.get(key);
       if (IMDB_SCORES[key] !== undefined) {
@@ -1205,12 +1454,14 @@
     }
 
     function getEffectiveNumericScore(item, mediaType) {
+      if (item && item.isCustomMovie) return Number(item.vote_average || 7.6);
       const key = `${mediaType}_${item.id}`;
       if (IMDB_SCORES[key] !== undefined) return IMDB_SCORES[key];
       return Number(item.vote_average || 0);
     }
 
     function getDisplayScore(item, mediaType) {
+      if (item && item.isCustomMovie) return item.cwCustomRating || "7.6/10";
       const val = getEffectiveNumericScore(item, mediaType);
       return val > 0 ? val.toFixed(1) : "لا يوجد";
     }
@@ -1283,24 +1534,99 @@
         id: item.id, mediaType, arTitle: item.arTitle || "", enTitle: item.enTitle || "",
         arOverview: item.arOverview || "", poster_path: item.poster_path || "",
         backdrop_path: item.backdrop_path || "", original_language: item.original_language || "",
-        release_date: item.release_date || item.first_air_date || "", vote_average: item.vote_average || 0
+        release_date: item.release_date || item.first_air_date || "", vote_average: item.vote_average || 0,
+        isCustomMovie: !!item.isCustomMovie, cwCustomRating: item.cwCustomRating || "",
+        fullMovieVideoId: item.fullMovieVideoId || ""
       });
       setSavedList(list);
       if (currentTab === "saved") renderSavedList();
     }
 
+    // حفظ بيانات الأعمال والحلقات المقيّمة لعرضها في تبويب "تقييماتي"
+    function getRatedMetaList() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_RATED_META_KEY) || "[]"); } catch { return []; }
+    }
+    function setRatedMetaList(list) {
+      localStorage.setItem(STORAGE_RATED_META_KEY, JSON.stringify(list));
+      updateRatedCountBadge();
+    }
+    function updateRatedCountBadge() {
+      const badge = document.getElementById("ratedCountBadge");
+      if (badge) badge.textContent = getRatedMetaList().length;
+    }
+
+    function saveRatedWorkRecord(item, score) {
+      if (!item || !score) return;
+      const mediaType = item.mediaType || getActiveMediaType();
+      const uid = `work_${mediaType}_${item.id}`;
+      let list = getRatedMetaList().filter(x => x.uid !== uid);
+      list.unshift({
+        uid,
+        entryType: "work",
+        id: item.id,
+        mediaType,
+        arTitle: item.arTitle || "",
+        enTitle: item.enTitle || "",
+        arOverview: item.arOverview || "",
+        poster_path: item.poster_path || "",
+        backdrop_path: item.backdrop_path || "",
+        original_language: item.original_language || "",
+        release_date: item.release_date || item.first_air_date || "",
+        vote_average: getEffectiveNumericScore(item, mediaType),
+        isCustomMovie: !!item.isCustomMovie,
+        cwCustomRating: item.cwCustomRating || "",
+        fullMovieVideoId: item.fullMovieVideoId || "",
+        userScore: score,
+        updatedAt: Date.now()
+      });
+      setRatedMetaList(list);
+    }
+
+    function saveRatedEpisodeRecord(tvItem, sNum, eNum, epObj, score) {
+      if (!tvItem || !score) return;
+      const uid = `ep_${tvItem.id}_s${sNum}_e${eNum}`;
+      let list = getRatedMetaList().filter(x => x.uid !== uid);
+      list.unshift({
+        uid,
+        entryType: "episode",
+        id: tvItem.id,
+        mediaType: "tv",
+        seasonNumber: sNum,
+        episodeNumber: eNum,
+        episodeName: (epObj && (epObj.arName || epObj.enName)) || `الحلقة ${eNum}`,
+        episodeGlobalScore: epObj ? Number(epObj.vote_average || 0) : 0,
+        arTitle: tvItem.arTitle || "",
+        enTitle: tvItem.enTitle || "",
+        arOverview: tvItem.arOverview || "",
+        poster_path: tvItem.poster_path || "",
+        backdrop_path: tvItem.backdrop_path || "",
+        original_language: tvItem.original_language || "",
+        release_date: tvItem.release_date || tvItem.first_air_date || "",
+        vote_average: getEffectiveNumericScore(tvItem, "tv"),
+        userScore: score,
+        updatedAt: Date.now()
+      });
+      setRatedMetaList(list);
+    }
+
     function getUserRatings() { try { return JSON.parse(localStorage.getItem(STORAGE_RATINGS_KEY) || "{}"); } catch { return {}; } }
-    function setUserRating(id, mediaType, score) {
+    function setUserRating(id, mediaType, score, itemObj = null) {
       const r = getUserRatings(); r[`${mediaType}_${id}`] = score;
       localStorage.setItem(STORAGE_RATINGS_KEY, JSON.stringify(r));
+      const targetItem = itemObj || activeModalItem || getCustomMovieById(id);
+      if (targetItem) saveRatedWorkRecord(targetItem, score);
+      if (currentTab === "rated") renderRatedWorksList();
     }
     function getUserRating(id, mediaType) { return getUserRatings()[`${mediaType}_${id}`] || 0; }
 
     function getEpisodeRatings() { try { return JSON.parse(localStorage.getItem(STORAGE_EP_RATINGS_KEY) || "{}"); } catch { return {}; } }
-    function setEpisodeRating(tvId, sNum, eNum, score) {
+    function setEpisodeRating(tvId, sNum, eNum, score, epObj = null) {
       const r = getEpisodeRatings(); r[`${tvId}_s${sNum}_e${eNum}`] = score;
       localStorage.setItem(STORAGE_EP_RATINGS_KEY, JSON.stringify(r));
-      setUserRating(tvId, "tv", score);
+      if (activeModalItem) {
+        saveRatedEpisodeRecord(activeModalItem, sNum, eNum, epObj, score);
+      }
+      if (currentTab === "rated") renderRatedWorksList();
     }
     function getEpisodeRating(tvId, sNum, eNum) { return getEpisodeRatings()[`${tvId}_s${sNum}_e${eNum}`] || 0; }
 
@@ -1356,7 +1682,7 @@
       selectedActor = null;
       document.getElementById("actorProfileBanner").classList.remove("show");
 
-      ["movie", "tv", "actors", "arabic", "saved"].forEach(t => {
+      ["movie", "tv", "actors", "arabic", "rated", "saved"].forEach(t => {
         const btn = document.getElementById(`tab-${t}`);
         if (btn) btn.classList.toggle("active", t === tab);
       });
@@ -1367,6 +1693,14 @@
       const loadMoreBtn = document.getElementById("loadMoreBtn");
       const savedShareWrap = document.getElementById("savedShareWrap");
       const searchInput = document.getElementById("searchInput");
+
+      if (tab === "rated") {
+        controls.style.display = "none";
+        loadMoreBtn.style.display = "none";
+        savedShareWrap.style.display = "none";
+        renderRatedWorksList();
+        return;
+      }
 
       if (tab === "saved") {
         controls.style.display = "none";
@@ -1697,9 +2031,89 @@
       }
     }
 
+    // عرض قائمة الأعمال والحلقات المقيّمة في خانة "تقييماتي"
+    function renderRatedWorksList() {
+      const grid = document.getElementById("mediaGrid");
+      const info = document.getElementById("resultsInfo");
+      const ratedList = getRatedMetaList();
+      grid.innerHTML = "";
+      info.textContent = `الأعمال والحلقات التي قمت بتقييمها (${ratedList.length})`;
+
+      if (ratedList.length === 0) {
+        grid.innerHTML = '<div class="loader">⭐ لم تقم بتقييم أي فيلم أو مسلسل أو حلقة بعد. افتح أي عمل وقيّمه ليظهر هنا!</div>';
+        return;
+      }
+
+      ratedList.forEach(entry => {
+        const customDef = getCustomMovieById(entry.id);
+        const mergedItem = customDef ? { ...customDef, ...entry } : entry;
+        const posterUrl = getItemPosterUrl(mergedItem, entry.arTitle || entry.enTitle || "Poster");
+        const mainTitle = entry.arTitle || entry.enTitle || "عمل";
+        const isEp = entry.entryType === "episode";
+        const subTitle = isEp
+          ? (isContinuousEpisodesMode
+            ? `الحلقة ${entry.episodeNumber}: ${entry.episodeName}`
+            : `الموسم ${entry.seasonNumber} • الحلقة ${entry.episodeNumber}`)
+          : (entry.enTitle && entry.enTitle !== mainTitle ? entry.enTitle : "");
+
+        const myScoreVal = isEp
+          ? getEpisodeRating(entry.id, entry.seasonNumber, entry.episodeNumber) || entry.userScore
+          : getUserRating(entry.id, entry.mediaType) || entry.userScore;
+
+        const globalTxt = mergedItem.isCustomMovie
+          ? `تقييم عالم السينما ${mergedItem.cwCustomRating || "7.6/10"}`
+          : (isEp
+            ? (entry.episodeGlobalScore > 0 ? `IMDb ★ ${Number(entry.episodeGlobalScore).toFixed(1)}/10` : "لا يوجد")
+            : (getDisplayScore(mergedItem, entry.mediaType) === "لا يوجد"
+              ? "لا يوجد"
+              : `IMDb ★ ${getDisplayScore(mergedItem, entry.mediaType)}/10`));
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="poster-wrap">
+            <img src="${posterUrl}" class="${mergedItem.isCustomMovie ? "hd-enhanced" : ""}" alt="${escapeHtml(mainTitle)}" loading="lazy" />
+            <span class="year-badge">${isEp ? `🎞️ حلقة` : (entry.mediaType === "tv" ? "📺 مسلسل" : "🎬 فيلم")}</span>
+            <span class="rating-badge ${mergedItem.isCustomMovie ? "cw-badge" : ""}">${escapeHtml(globalTxt)}</span>
+            <span class="user-rating-pill">تقييمك: ${formatScoreValue(myScoreVal)}/10</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-title">${escapeHtml(mainTitle)}</div>
+              ${subTitle ? `<div class="card-sub">${escapeHtml(subTitle)}</div>` : ""}
+              <div class="rated-summary-box" style="margin-top:6px;">
+                <div class="rated-summary-row">
+                  <span style="color:var(--muted);">⭐ تقييمك الشخصي:</span>
+                  <strong style="color:#34d399;">${formatScoreValue(myScoreVal)} / 10</strong>
+                </div>
+                <div class="rated-summary-row">
+                  <span style="color:var(--muted);">${mergedItem.isCustomMovie ? "🏆 تقييم الموقع:" : "🌍 التقييم العالمي:"}</span>
+                  <strong style="color:var(--accent);">${escapeHtml(globalTxt)}</strong>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="trailer-btn">⭐ عرض وتعديل التقييم</button>
+          </div>
+        `;
+
+        card.onclick = async () => {
+          await openDetailsModal({ ...mergedItem, mediaType: entry.mediaType });
+          if (isEp && entry.seasonNumber && entry.episodeNumber) {
+            setTimeout(() => {
+              jumpToSeasonEpisode(entry.seasonNumber, entry.episodeNumber);
+            }, 650);
+          }
+        };
+        grid.appendChild(card);
+      });
+    }
+
     function renderSavedList() {
       const grid = document.getElementById("mediaGrid");
-      const list = getSavedList();
+      const list = getSavedList().map(it => {
+        const customDef = getCustomMovieById(it.id);
+        return customDef ? { ...customDef, ...it } : it;
+      });
       grid.innerHTML = "";
       document.getElementById("resultsInfo").textContent = `قائمتك المحفوظة (${list.length} عمل)`;
       if (list.length === 0) {
@@ -1730,6 +2144,11 @@
     }
 
     async function fetchSingleItemBilingual(id, mediaType) {
+      const custom = getCustomMovieById(id);
+      if (custom) {
+        ensureCustomPosterReady(custom);
+        return { ...custom };
+      }
       try {
         const [ar, en] = await Promise.all([
           fetch(`${BASE_URL}/${mediaType}/${id}?api_key=${TMDB_API_KEY}&language=ar-SA`).then(r => r.json()),
@@ -1766,9 +2185,9 @@
         document.getElementById("newFilterBtn").classList.remove("new-active");
       }
       const pinned = findPinnedWork(raw);
-      if (pinned && currentTab !== pinned.mediaType) {
+      if (pinned && currentTab !== pinned.mediaType && currentTab !== "arabic") {
         currentTab = pinned.mediaType;
-        ["movie", "tv", "actors", "arabic", "saved"].forEach(t => {
+        ["movie", "tv", "actors", "arabic", "rated", "saved"].forEach(t => {
           const btn = document.getElementById(`tab-${t}`);
           if (btn) btn.classList.toggle("active", t === currentTab);
         });
@@ -1786,7 +2205,7 @@
     }
 
     function resetAll() {
-      if (currentTab === "saved" || currentTab === "actors") switchType("movie");
+      if (currentTab === "saved" || currentTab === "actors" || currentTab === "rated") switchType("movie");
       isBestActive = false;
       isNewActive = false;
       document.getElementById("bestFilterBtn").classList.remove("active");
@@ -1832,6 +2251,21 @@
         totalPages: enRes.total_pages || 1,
         totalResults: enRes.total_results || items.length
       };
+    }
+
+    function getMatchingCustomMovies(mediaType, genre, year, queryText) {
+      if (mediaType !== "movie") return [];
+      const normQ = normalizeArabic(queryText || "");
+      return CUSTOM_MOVIES_CATALOG.filter(m => {
+        ensureCustomPosterReady(m);
+        if (genre && !(m.genre_ids || []).includes(Number(genre))) return false;
+        if (year && !(m.release_date || "").startsWith(String(year))) return false;
+        if (normQ) {
+          const titleNorm = normalizeArabic(m.arTitle);
+          return titleNorm.includes(normQ) || normQ.includes(titleNorm);
+        }
+        return true;
+      }).map(m => ({ ...m }));
     }
 
     async function fetchMedia(reset = false) {
@@ -1940,6 +2374,16 @@
           }
         }
 
+        // إدراج فيلم "عودة المحامي" في الصفحة الأولى عند تطابق الشروط
+        if (reset && mediaType === "movie") {
+          const customMatches = getMatchingCustomMovies(mediaType, genre, year, currentMode === "search" ? rawSearchInput : "");
+          if (customMatches.length > 0) {
+            const customIds = new Set(customMatches.map(c => c.id));
+            items = [...customMatches, ...items.filter(x => !customIds.has(x.id))];
+            totalResults += customMatches.length;
+          }
+        }
+
         if (reset) grid.innerHTML = "";
 
         if (items.length === 0 && reset) {
@@ -1979,24 +2423,29 @@
         const subTitle = item.arTitle && item.arTitle !== item.enTitle ? item.enTitle : "";
         const dateStr = item.release_date || item.first_air_date || "";
         const year = dateStr ? dateStr.slice(0, 4) : "جديد";
+        const isCwCustom = !!item.isCustomMovie;
         const siteRating = getDisplayScore(item, mediaType);
         const hasRealScore = siteRating !== "لا يوجد";
         const userRating = getUserRating(item.id, mediaType);
         const saved = isItemSaved(item.id, mediaType);
-        const posterUrl = item.poster_path ? `${IMG_BASE}${item.poster_path}` : `https://placehold.co/500x750/141824/ffffff?text=${encodeURIComponent(title || "No Poster")}`;
+        const posterUrl = getItemPosterUrl(item, title || "No Poster");
+
+        const badgeText = isCwCustom
+          ? `تقييم عالم السينما ${siteRating}`
+          : (hasRealScore ? `IMDb ★ ${siteRating}` : "جديد");
 
         const card = document.createElement("div");
         card.className = "card";
         card.onclick = () => openDetailsModal({ ...item, mediaType });
         card.innerHTML = `
           <div class="poster-wrap">
-            <img src="${posterUrl}" alt="${escapeHtml(title)}" loading="lazy" />
+            <img src="${posterUrl}" class="${isCwCustom ? "hd-enhanced" : ""}" alt="${escapeHtml(title)}" loading="lazy" />
             <span class="year-badge">${year}</span>
-            <span class="rating-badge ${hasRealScore ? "" : "no-rate"}" data-imdb-badge="${mediaType}_${item.id}">${hasRealScore ? `IMDb ★ ${siteRating}` : "جديد"}</span>
+            <span class="rating-badge ${isCwCustom ? "cw-badge" : (hasRealScore ? "" : "no-rate")}" data-imdb-badge="${mediaType}_${item.id}">${badgeText}</span>
             ${showRank ? `<span class="rank-badge">#${startRank + idx + 1}</span>` : ""}
             ${showNewBadge ? `<span class="new-release-badge">جديد 🔥</span>` : ""}
             ${showMediaTypeBadge ? `<span class="media-type-pill">${mediaType === "tv" ? "مسلسل" : "فيلم"}</span>` : ""}
-            ${userRating ? `<span class="user-rating-pill">لك: ${userRating}/10</span>` : ""}
+            ${userRating ? `<span class="user-rating-pill">لك: ${formatScoreValue(userRating)}/10</span>` : ""}
             <button type="button" class="fav-icon-btn ${saved ? "saved" : ""}">${saved ? "❤️" : "🤍"}</button>
           </div>
           <div class="card-body">
@@ -2004,7 +2453,7 @@
               <div class="card-title">${escapeHtml(title)}</div>
               ${subTitle ? `<div class="card-sub">${escapeHtml(subTitle)}</div>` : ""}
             </div>
-            <button type="button" class="trailer-btn">${mediaType === "tv" ? "▶ الحلقات والإعلانات" : "▶ الإعلان وتقييم IMDb"}</button>
+            <button type="button" class="trailer-btn">${isCwCustom ? "🎬 مشاهدة الفيلم كامل والإعلان" : (mediaType === "tv" ? "▶ الحلقات والإعلانات" : "▶ الإعلان وتقييم IMDb")}</button>
           </div>
         `;
         const favBtn = card.querySelector(".fav-icon-btn");
@@ -2017,15 +2466,17 @@
         };
         grid.appendChild(card);
 
-        fetchRealImdbScore(item.id, mediaType).then(realScore => {
-          if (realScore) {
-            const b = card.querySelector(`[data-imdb-badge="${mediaType}_${item.id}"]`);
-            if (b) {
-              b.classList.remove("no-rate");
-              b.textContent = `IMDb ★ ${realScore.toFixed(1)}`;
+        if (!isCwCustom) {
+          fetchRealImdbScore(item.id, mediaType).then(realScore => {
+            if (realScore) {
+              const b = card.querySelector(`[data-imdb-badge="${mediaType}_${item.id}"]`);
+              if (b) {
+                b.classList.remove("no-rate");
+                b.textContent = `IMDb ★ ${realScore.toFixed(1)}`;
+              }
             }
-          }
-        });
+          });
+        }
       });
     }
 
@@ -2130,14 +2581,18 @@
 
         rotateBtn.style.display = "none";
         document.getElementById("nowPlayingText").textContent = `🎬 ${label}`;
-        const bgUrl = activeModalItem && (activeModalItem.backdrop_path || activeModalItem.poster_path)
-          ? `${BACKDROP_BASE}${activeModalItem.backdrop_path || activeModalItem.poster_path}`
+        const bgUrl = activeModalItem
+          ? (activeModalItem.isCustomMovie
+            ? getItemPosterUrl(activeModalItem)
+            : ((activeModalItem.backdrop_path || activeModalItem.poster_path)
+              ? `${BACKDROP_BASE}${activeModalItem.backdrop_path || activeModalItem.poster_path}`
+              : ""))
           : "";
 
         videoContainer.innerHTML = `
           <div class="video-fallback" style="${bgUrl ? `background-image:url('${bgUrl}')` : ""}">
-            <p style="font-weight:800; font-size:0.95rem; color:#fff;">⚠️ لا يتوفر إعلان أو برومو أو لقطة متاحة في بلدك لـ (${escapeHtml(label)})</p>
-            ${!isMainSeriesTrailer && activeSeriesMainVideos.length > 0 ? `<button type="button" class="fallback-season-btn" onclick="playSeriesMainTrailer(false)">▶ تشغيل إعلان المسلسل الرئيسي</button>` : ""}
+            <p style="font-weight:800; font-size:0.95rem; color:#fff;">⚠️ لا يتوفر إعلان أو برومو منفصل متاح حالياً لـ (${escapeHtml(label)})</p>
+            ${!isMainSeriesTrailer && activeSeriesMainVideos.length > 0 ? `<button type="button" class="fallback-season-btn" onclick="playSeriesMainTrailer(false)">▶ تشغيل إعلان العمل الرئيسي</button>` : ""}
           </div>`;
         return;
       }
@@ -2273,14 +2728,20 @@
       currentSeasonEpisodes = []; allSeasonsMatrixData = []; graphMode = "global";
       tableZoomScale = 1;
 
-      const displayTitle = item.arTitle && item.arTitle !== item.enTitle ? `${item.arTitle} (${item.enTitle})` : (item.arTitle || item.enTitle);
+      const isCwCustom = !!item.isCustomMovie;
+      const displayTitle = isCwCustom
+        ? item.arTitle
+        : (item.arTitle && item.arTitle !== item.enTitle ? `${item.arTitle} (${item.enTitle})` : (item.arTitle || item.enTitle));
       const dateStr = item.release_date || item.first_air_date || "غير محدد";
       const rating = getDisplayScore(item, item.mediaType);
       const ratingText = rating === "لا يوجد" ? "لا يوجد" : `${rating}/10`;
 
       document.getElementById("modalTitle").textContent = displayTitle;
-      document.getElementById("modalMeta").innerHTML = `<span>📅 الإصدار: ${dateStr}</span> • <span class="imdb-pill">IMDb ★ ${ratingText}</span>`;
-      document.getElementById("modalOverview").textContent = "⏳ جاري ترجمة القصة للعربية...";
+      document.getElementById("modalMeta").innerHTML = isCwCustom
+        ? `<span>📅 الإصدار: ${dateStr}</span> • <span class="cw-pill">تقييم عالم السينما ${item.cwCustomRating || "7.6/10"}</span>`
+        : `<span>📅 الإصدار: ${dateStr}</span> • <span class="imdb-pill">IMDb ★ ${ratingText}</span>`;
+
+      document.getElementById("modalOverview").textContent = isCwCustom ? item.arOverview : "⏳ جاري ترجمة القصة للعربية...";
       document.getElementById("seriesSection").style.display = "none";
       document.getElementById("graphSection").style.display = "none";
       document.getElementById("episodesSelectorBox").style.display = "none";
@@ -2290,7 +2751,15 @@
 
       const customFullCfg = getCustomFullWatchConfig(item);
       const specialBox = document.getElementById("specialFullWatchBox");
-      if (customFullCfg) {
+      if (customFullCfg && isCwCustom) {
+        specialBox.innerHTML = `
+          <div class="dual-watch-actions">
+            <button type="button" class="full-watch-special-btn" id="triggerFullWatchBtn">${escapeHtml(customFullCfg.btnLabel)}</button>
+            <button type="button" class="full-watch-special-btn trailer-alt" id="triggerCustomTrailerBtn">▶ مشاهدة الإعلان</button>
+          </div>`;
+        document.getElementById("triggerFullWatchBtn").onclick = () => playCustomFullWatchVideo(customFullCfg, true);
+        document.getElementById("triggerCustomTrailerBtn").onclick = () => playSeriesMainTrailer(true);
+      } else if (customFullCfg) {
         specialBox.innerHTML = `<button type="button" class="full-watch-special-btn" id="triggerFullWatchBtn">${escapeHtml(customFullCfg.btnLabel)}</button>`;
         document.getElementById("triggerFullWatchBtn").onclick = () => playCustomFullWatchVideo(customFullCfg, true);
       } else {
@@ -2302,19 +2771,21 @@
       document.getElementById("trailerModal").classList.add("open");
       scrollToPlayerTop();
 
-      ensureArabicText(item.arOverview).then(arStory => {
-        if (activeModalItem && activeModalItem.id === item.id) {
-          item.arOverview = arStory;
-          document.getElementById("modalOverview").textContent = arStory;
-        }
-      });
+      if (!isCwCustom) {
+        ensureArabicText(item.arOverview).then(arStory => {
+          if (activeModalItem && activeModalItem.id === item.id) {
+            item.arOverview = arStory;
+            document.getElementById("modalOverview").textContent = arStory;
+          }
+        });
 
-      fetchRealImdbScore(item.id, item.mediaType).then(realImdb => {
-        if (realImdb && activeModalItem && activeModalItem.id === item.id) {
-          const pill = document.querySelector("#modalMeta .imdb-pill");
-          if (pill) pill.textContent = `IMDb ★ ${realImdb.toFixed(1)}/10`;
-        }
-      });
+        fetchRealImdbScore(item.id, item.mediaType).then(realImdb => {
+          if (realImdb && activeModalItem && activeModalItem.id === item.id) {
+            const pill = document.querySelector("#modalMeta .imdb-pill");
+            if (pill) pill.textContent = `IMDb ★ ${realImdb.toFixed(1)}/10`;
+          }
+        });
+      }
 
       if (customFullCfg) {
         playCustomFullWatchVideo(customFullCfg, false);
@@ -2324,7 +2795,7 @@
 
       const mainQueries = buildMainMediaQueries(item);
       const [tmdbVideos, searchedMain] = await Promise.all([
-        fetchAllTmdbVideos(`${BASE_URL}/${item.mediaType}/${item.id}/videos`),
+        isCwCustom ? Promise.resolve([]) : fetchAllTmdbVideos(`${BASE_URL}/${item.mediaType}/${item.id}/videos`),
         fetchOrderedMultiSourceClips(mainQueries)
       ]);
 
@@ -2345,7 +2816,7 @@
         });
       }
 
-      if (item.mediaType === "tv") {
+      if (item.mediaType === "tv" && !isCwCustom) {
         try {
           const tvDetails = await fetch(`${BASE_URL}/tv/${item.id}?api_key=${TMDB_API_KEY}&language=ar-SA`).then(r => r.json());
           if (tvDetails && tvDetails.networks) {
@@ -2535,7 +3006,7 @@
               if (!ep) { html += `<td class="rate-cell empty"></td>`; continue; }
               const my = getEpisodeRating(tvId, sNum, ep.episode_number);
               if (my > 0) {
-                html += `<td class="rate-cell ${getTierClass(my)}" title="الحلقة ${ep.episode_number}" onclick="jumpToContinuousEpisode(${ep.episode_number})">${my}</td>`;
+                html += `<td class="rate-cell ${getTierClass(my)}" title="الحلقة ${ep.episode_number}" onclick="jumpToContinuousEpisode(${ep.episode_number})">${formatScoreValue(my)}</td>`;
               } else {
                 html += `<td class="rate-cell unrated-q" title="الحلقة ${ep.episode_number} (لم تُقيّم)" onclick="jumpToContinuousEpisode(${ep.episode_number})">?</td>`;
               }
@@ -2597,7 +3068,7 @@
           if (graphMode === "personal") {
             const my = getEpisodeRating(tvId, s.season_number, epNum);
             html += my > 0
-              ? `<td class="rate-cell ${getTierClass(my)}" onclick="jumpToSeasonEpisode(${s.season_number},${epNum})">${my.toFixed(1)}</td>`
+              ? `<td class="rate-cell ${getTierClass(my)}" onclick="jumpToSeasonEpisode(${s.season_number},${epNum})">${formatScoreValue(my)}</td>`
               : `<td class="rate-cell unrated-q" onclick="jumpToSeasonEpisode(${s.season_number},${epNum})">?</td>`;
           } else {
             const g = epObj.vote_average;
@@ -2637,7 +3108,17 @@
       selectAndPlayEpisode(epNum);
     }
 
-    async function loadPosterForCanvas(posterPath) {
+    async function loadPosterForCanvas(itemOrPath) {
+      if (itemOrPath && typeof itemOrPath === "object" && itemOrPath.isCustomMovie) {
+        const dataUrl = ensureCustomPosterReady(itemOrPath);
+        return await new Promise(resolve => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = () => resolve(null);
+          im.src = dataUrl;
+        });
+      }
+      const posterPath = typeof itemOrPath === "string" ? itemOrPath : (itemOrPath && itemOrPath.poster_path);
       if (!posterPath) return null;
       const rawUrl = `${IMG_BASE}${posterPath}`;
       const corsUrls = [
@@ -2737,8 +3218,9 @@
       }
 
       showToast("⏳ جاري تجهيز صورة التقييم...");
+      const isCwCustom = !!activeModalItem.isCustomMovie;
       const arTitle = activeModalItem.arTitle || activeModalItem.enTitle || "عمل سينمائي";
-      const enTitle = activeModalItem.enTitle && activeModalItem.enTitle !== arTitle ? activeModalItem.enTitle : "";
+      const enTitle = !isCwCustom && activeModalItem.enTitle && activeModalItem.enTitle !== arTitle ? activeModalItem.enTitle : "";
       const dateStr = activeModalItem.release_date || activeModalItem.first_air_date || "";
       const year = dateStr ? dateStr.slice(0, 4) : "";
       const typeLabel = activeModalItem.mediaType === "tv" ? "مسلسل / أنمي" : "فيلم";
@@ -2762,7 +3244,7 @@
       drawRoundRect(ctx, 16, 16, canvasW - 32, canvasH - 32, 22);
       ctx.stroke();
 
-      const posterImg = await loadPosterForCanvas(activeModalItem.poster_path);
+      const posterImg = await loadPosterForCanvas(activeModalItem);
       const pX = canvasW - 235, pY = 38, pW = 195, pH = 292;
       ctx.save();
       drawRoundRect(ctx, pX, pY, pW, pH, 16);
@@ -2807,7 +3289,7 @@
 
       ctx.fillStyle = tier.bg;
       ctx.font = "bold 42px Tahoma, Arial";
-      ctx.fillText(`${myScore} / 10`, textRightX - 18, boxY + 86);
+      ctx.fillText(`${formatScoreValue(myScore)} / 10`, textRightX - 18, boxY + 86);
 
       ctx.textAlign = "left";
       ctx.fillStyle = "#ffffff";
@@ -2817,14 +3299,17 @@
       ctx.textAlign = "right";
       ctx.fillStyle = "#facc15";
       ctx.font = "bold 15px Tahoma, Arial";
-      ctx.fillText(`IMDb ★ ${globalScore === "لا يوجد" ? "لا يوجد" : globalScore + " / 10"}`, textRightX, 312);
+      const footerScoreLine = isCwCustom
+        ? `تقييم عالم السينما ${activeModalItem.cwCustomRating || "7.6/10"}`
+        : `IMDb ★ ${globalScore === "لا يوجد" ? "لا يوجد" : globalScore + " / 10"}`;
+      ctx.fillText(footerScoreLine, textRightX, 312);
 
       ctx.fillStyle = "#6b7280";
       ctx.font = "bold 13px Tahoma, Arial";
       ctx.textAlign = "center";
       ctx.fillText("عالم السينما • Cinema World", canvasW / 2, canvasH - 30);
 
-      shareCanvasImage(canvas, "movie-rating.png", `تقييمي لـ ${arTitle}: ${myScore}/10`);
+      shareCanvasImage(canvas, "movie-rating.png", `تقييمي لـ ${arTitle}: ${formatScoreValue(myScore)}/10`);
     }
 
     async function publishSavedListRatings() {
@@ -2877,11 +3362,11 @@
         ctx.textAlign = "left";
         if (my > 0) {
           const c = getTierHex(my);
-          fillRoundRect(ctx, 36, curY + 6, 76, 26, 7, c.bg);
+          fillRoundRect(ctx, 36, curY + 6, 82, 26, 7, c.bg);
           ctx.fillStyle = c.fg;
           ctx.font = "bold 14px Tahoma, Arial";
           ctx.textAlign = "center";
-          ctx.fillText(`${my} / 10`, 74, curY + 24);
+          ctx.fillText(`${formatScoreValue(my)} / 10`, 77, curY + 24);
         } else {
           ctx.fillStyle = "#9ca3af";
           ctx.font = "bold 12px Tahoma, Arial";
@@ -2907,7 +3392,7 @@
       const enTitle = activeModalItem.enTitle || arTitle;
       const dateStr = activeModalItem.release_date || activeModalItem.first_air_date || "";
       const year = dateStr ? dateStr.slice(0, 4) : "";
-      const posterImg = await loadPosterForCanvas(activeModalItem.poster_path);
+      const posterImg = await loadPosterForCanvas(activeModalItem);
 
       if (isContinuousEpisodesMode && allSeasonsMatrixData[0]) {
         const sNum = allSeasonsMatrixData[0].season_number;
@@ -2995,7 +3480,7 @@
             ctx.font = "bold 9px Tahoma, Arial";
             ctx.fillText(`E${ep.episode_number}`, x + cellW / 2, y + 12);
             ctx.font = "bold 13px Tahoma, Arial";
-            ctx.fillText(val.toFixed(1), x + cellW / 2, y + 27);
+            ctx.fillText(formatScoreValue(val), x + cellW / 2, y + 27);
           } else {
             fillRoundRect(ctx, x, y, cellW, cellH, radius, "#8e9299");
             ctx.fillStyle = "#111317";
@@ -3105,7 +3590,7 @@
             fillRoundRect(ctx, x, curY, cellW, cellH, radius, c.bg);
             ctx.fillStyle = c.fg;
             ctx.font = "bold 15px Tahoma, Arial";
-            ctx.fillText(val.toFixed(1), x + cellW / 2, curY + cellH / 2 + 5);
+            ctx.fillText(formatScoreValue(val), x + cellW / 2, curY + cellH / 2 + 5);
           } else {
             fillRoundRect(ctx, x, curY, cellW, cellH, radius, "#8e9299");
             ctx.fillStyle = "#111317";
@@ -3151,7 +3636,7 @@
     function playSeriesMainTrailer(shouldScroll = false) {
       if (!activeModalItem) return;
       playFirstWorkingVideo(activeSeriesMainVideos, {
-        label: "إعلان العمل الرئيسي",
+        label: activeModalItem.mediaType === "tv" ? "إعلان العمل الرئيسي" : "إعلان الفيلم",
         isMainSeriesTrailer: true,
         allowMainFallback: true,
         scrollTop: shouldScroll,
@@ -3265,9 +3750,36 @@
         const siteRateTxt = ep.vote_average > 0 ? `★ ${ep.vote_average.toFixed(1)}` : "جديد";
         const btn = document.createElement("button"); btn.type = "button";
         btn.className = `ep-pill-btn ${selectedEpisodeNumber === ep.episode_number ? "active" : ""}`;
-        btn.innerHTML = `<span>الحلقة ${ep.episode_number}</span><span class="ep-pill-sub">${siteRateTxt}${my ? ` • لك:${my}` : ""}</span>`;
+        btn.innerHTML = `<span>الحلقة ${ep.episode_number}</span><span class="ep-pill-sub">${siteRateTxt}${my ? ` • لك:${formatScoreValue(my)}` : ""}</span>`;
         btn.onclick = () => selectAndPlayEpisode(ep.episode_number);
         pills.appendChild(btn);
+      });
+    }
+
+    function renderEpisodeDecimalRow(panel, ep, sNum, eNum, currentScore) {
+      const wrap = panel.querySelector("#epDecimalRowWrap");
+      if (!wrap) return;
+      const baseInt = Math.floor(Number(currentScore || 0));
+      if (!baseInt || baseInt >= 10) {
+        wrap.innerHTML = "";
+        return;
+      }
+      const currentDec = Math.round((Number(currentScore) - baseInt) * 10);
+      let decBtns = "";
+      for (let d = 0; d <= 9; d++) {
+        const val = Number((baseInt + d / 10).toFixed(1));
+        const label = d === 0 ? `${baseInt}` : `${baseInt}.${d}`;
+        decBtns += `<button type="button" class="dec-score-btn ${currentDec === d ? "active" : ""}" data-dec-val="${val}">${label}</button>`;
+      }
+      wrap.innerHTML = `<div class="decimal-picker-row"><span>الفاصلة:</span>${decBtns}</div>`;
+      wrap.querySelectorAll(".dec-score-btn").forEach(db => {
+        db.onclick = () => {
+          const v = Number(db.dataset.decVal);
+          setEpisodeRating(activeModalItem.id, sNum, eNum, v, ep);
+          renderEpisodePills();
+          renderSeriesGraphTable();
+          renderEpisodeDecimalRow(panel, ep, sNum, eNum, v);
+        };
       });
     }
 
@@ -3290,19 +3802,26 @@
       }
 
       const my = getEpisodeRating(activeModalItem.id, selectedSeasonNumber, epNum);
+      const myInt = Math.floor(Number(my || 0));
       const siteRateTxt = ep.vote_average > 0 ? `IMDb ★ ${ep.vote_average.toFixed(1)}/10` : "التقييم: جديد";
       const headingTxt = isContinuousEpisodesMode
         ? `الحلقة ${epNum}: ${escapeHtml(ep.arName)}`
         : `الموسم ${selectedSeasonNumber} • الحلقة ${epNum}: ${escapeHtml(ep.arName)}`;
-      let btns = ""; for (let i = 1; i <= 10; i++) btns += `<button type="button" class="ep-score-btn ${my === i ? "active" : ""}" data-s="${i}">${i}</button>`;
+      let btns = ""; for (let i = 1; i <= 10; i++) btns += `<button type="button" class="ep-score-btn ${myInt === i ? "active" : ""}" data-s="${i}">${i}</button>`;
 
-      panel.innerHTML = `<div class="active-episode-panel"><div class="ep-panel-top"><div class="ep-title" id="epPanelTitleTxt">${headingTxt}</div><div><span class="ep-site-rate">${siteRateTxt}</span> <button type="button" class="ep-trailer-btn" onclick="playEpisodeTrailer(${selectedSeasonNumber},${epNum},true)">▶ إعادة تشغيل</button> <button type="button" class="ep-close-toggle-btn" onclick="closeEpisodePanel()">✕</button></div></div><div class="ep-overview" id="epPanelOverviewTxt">⏳ جاري ترجمة قصة الحلقة للعربية...</div><div class="ep-user-rate"><span>⭐ تقييمك:</span>${btns}</div></div>`;
+      panel.innerHTML = `<div class="active-episode-panel"><div class="ep-panel-top"><div class="ep-title" id="epPanelTitleTxt">${headingTxt}</div><div><span class="ep-site-rate">${siteRateTxt}</span> <button type="button" class="ep-trailer-btn" onclick="playEpisodeTrailer(${selectedSeasonNumber},${epNum},true)">▶ إعادة تشغيل</button> <button type="button" class="ep-close-toggle-btn" onclick="closeEpisodePanel()">✕</button></div></div><div class="ep-overview" id="epPanelOverviewTxt">⏳ جاري ترجمة قصة الحلقة للعربية...</div><div class="ep-user-rate"><div class="ep-user-rate-main"><span>⭐ تقييمك:</span>${btns}</div><div id="epDecimalRowWrap"></div></div></div>`;
+
+      renderEpisodeDecimalRow(panel, ep, selectedSeasonNumber, epNum, my);
 
       panel.querySelectorAll(".ep-score-btn").forEach(b => {
         b.onclick = () => {
-          setEpisodeRating(activeModalItem.id, selectedSeasonNumber, epNum, Number(b.dataset.s));
-          panel.querySelectorAll(".ep-score-btn").forEach(x => x.classList.remove("active")); b.classList.add("active");
-          renderEpisodePills(); renderModalUserRating(); renderSeriesGraphTable();
+          const chosenInt = Number(b.dataset.s);
+          setEpisodeRating(activeModalItem.id, selectedSeasonNumber, epNum, chosenInt, ep);
+          panel.querySelectorAll(".ep-score-btn").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          renderEpisodePills();
+          renderSeriesGraphTable();
+          renderEpisodeDecimalRow(panel, ep, selectedSeasonNumber, epNum, chosenInt);
         };
       });
 
@@ -3339,21 +3858,51 @@
     }
     function toggleSaveCurrent() { if (activeModalItem) { toggleSaveItem(activeModalItem); updateModalSaveButton(); } }
 
+    // تقييم العمل الشخصي مع اختيار الفاصلة العشرية من 0.1 إلى 0.9
     function renderModalUserRating() {
       if (!activeModalItem) return;
-      const sc = getUserRating(activeModalItem.id, activeModalItem.mediaType);
-      document.getElementById("userRatingLabel").textContent = sc ? `${sc} / 10` : "لم تقم بالتقييم بعد";
+      const sc = Number(getUserRating(activeModalItem.id, activeModalItem.mediaType) || 0);
+      const baseInt = Math.floor(sc);
+      document.getElementById("userRatingLabel").textContent = sc ? `${formatScoreValue(sc)} / 10` : "لم تقم بالتقييم بعد";
 
-      const box = document.getElementById("userRatingStars"); box.innerHTML = "";
+      const box = document.getElementById("userRatingStars");
+      box.innerHTML = "";
       for (let i = 1; i <= 10; i++) {
-        const b = document.createElement("button"); b.type = "button";
-        b.className = `star-score-btn ${sc === i ? "active" : ""}`; b.textContent = i;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `star-score-btn ${baseInt === i ? "active" : ""}`;
+        b.textContent = i;
         b.onclick = () => {
-          setUserRating(activeModalItem.id, activeModalItem.mediaType, i);
+          setUserRating(activeModalItem.id, activeModalItem.mediaType, i, activeModalItem);
           renderModalUserRating();
           if (currentTab === "saved") renderSavedList();
         };
         box.appendChild(b);
+      }
+
+      const decWrap = document.getElementById("userDecimalPickerWrap");
+      if (baseInt >= 1 && baseInt <= 9) {
+        const currentDec = Math.round((sc - baseInt) * 10);
+        const row = document.createElement("div");
+        row.className = "decimal-picker-row";
+        row.innerHTML = `<span>الفاصلة لـ (${baseInt}):</span>`;
+        for (let d = 0; d <= 9; d++) {
+          const val = Number((baseInt + d / 10).toFixed(1));
+          const db = document.createElement("button");
+          db.type = "button";
+          db.className = `dec-score-btn ${currentDec === d ? "active" : ""}`;
+          db.textContent = d === 0 ? `${baseInt}` : `${baseInt}.${d}`;
+          db.onclick = () => {
+            setUserRating(activeModalItem.id, activeModalItem.mediaType, val, activeModalItem);
+            renderModalUserRating();
+            if (currentTab === "saved") renderSavedList();
+          };
+          row.appendChild(db);
+        }
+        decWrap.innerHTML = "";
+        decWrap.appendChild(row);
+      } else {
+        decWrap.innerHTML = "";
       }
     }
 
@@ -3371,6 +3920,7 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("savedCountBadge").textContent = getSavedList().length;
+      updateRatedCountBadge();
       populateYears();
       populateGenres();
       fetchMedia(true);
