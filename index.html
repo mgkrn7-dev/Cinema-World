@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
-  <meta name="referrer" content="origin" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>سينما وورلد | مكتبة الأفلام والمسلسلات والأنمي (1970 - 2026)</title>
   <meta name="description" content="استكشف وقيّم آلاف الأفلام والمسلسلات العالمية والعربية والأنمي بتقييمات IMDb وجدول الحلقات والمواسم." />
   <meta name="google-site-verification" content="44l26ogbKjO5-W_XaSzMSNGSese-FUbwCMXSPp1_L8g" />
-  <script src="https://www.youtube.com/iframe_api"></script>
   <style>
     :root {
       --bg: #0b0d13; --surface: #141824; --surface-hover: #1d2334;
@@ -375,7 +374,7 @@
     let currentTab = "movie", arabicMediaType = "movie", isBestActive = false, isNewActive = false;
     let currentPage = 1, totalPages = 1, totalResults = 0;
     let currentMode = "discover", currentQuery = "", activeModalItem = null, activeSeriesMainVideos = [];
-    let ytPlayerInstance = null, activePlaybackToken = 0, selectedSeasonNumber = null, selectedEpisodeNumber = null;
+    let activePlaybackToken = 0, selectedSeasonNumber = null, selectedEpisodeNumber = null;
     let selectedChunkRange = null, isContinuousEpisodesMode = false;
     let currentSeasonEpisodes = [], allSeasonsMatrixData = [], graphMode = "global";
     let tableZoomScale = 1, pinchStartDist = 0, pinchStartScale = 1;
@@ -483,7 +482,7 @@
           { q: `اعلان ${typeWordAr} ${arName}`, tag: "إعلان رسمي", allowClipFallback: true },
           { q: `برومو ${typeWordAr} ${arName}`, tag: "برومو رسمي", allowClipFallback: true },
           { q: `تتر ${typeWordAr} ${arName}`, tag: "تتر / مقدمة العمل", allowClipFallback: true },
-          { q: `مشهد من ${typeWordAr} ${arName}`, tag: "لقطة قصيرة من العمل", allowClipFallback: true }
+          { q: `مشهد من ${typeWordAr} ${arName}`, tag: "لقطة قصيرة", allowClipFallback: true }
         ];
       }
 
@@ -553,19 +552,7 @@
       ];
     }
 
-    // استخراج معرفات يوتيوب مباشرة مع جسر CORS لتجاوز حجب المتصفح على الآيفون
-    const DIRECT_YT_NODES = [
-      { type: "inv", url: "https://inv.nadeko.net" },
-      { type: "inv", url: "https://invidious.nerdvpn.de" },
-      { type: "inv", url: "https://invidious.privacyredirect.com" },
-      { type: "inv", url: "https://iv.ggtyler.dev" },
-      { type: "inv", url: "https://invidious.jing.rocks" },
-      { type: "inv", url: "https://invidious.fdn.fr" },
-      { type: "piped", url: "https://pipedapi.kavin.rocks" },
-      { type: "piped", url: "https://pipedapi.adminforge.de" },
-      { type: "piped", url: "https://pipedapi.drgns.space" }
-    ];
-
+    // استخراج معرفات فيديوهات يوتيوب الحقيقية من 6 مسارات متوازية سريعة تعمل في السعودية
     function parseVideoItemsFromResponse(rawList, nodeType, tag, allowClipFallback) {
       const valid = [];
       for (const v of (rawList || []).slice(0, 7)) {
@@ -576,11 +563,9 @@
 
         if (!vid || !/^[a-zA-Z0-9_-]{11}$/.test(vid)) continue;
 
-        // إذا كان الفيديو قصير (إعلان أو برومو أو مشهد أقل من 3.5 دقائق) شغله كاملاً من البداية
-        if (dur === 0 || dur <= 210) {
+        if (dur === 0 || dur <= 220) {
           valid.push({ key: vid, tag, start: 0, end: 0 });
         } else if (allowClipFallback) {
-          // إذا كانت الحلقة كاملة مرفوعة، خذ مقتطفاً قصيراً (90 ثانية) من الدقيقة 4 كـ لقطة من الحلقة!
           const clipStart = Math.min(240, Math.floor(dur * 0.15));
           valid.push({ key: vid, tag: `${tag} (لقطة 90 ثانية)`, start: clipStart, end: clipStart + 90 });
         }
@@ -588,10 +573,95 @@
       return valid;
     }
 
+    // المسار 1: استدعاء واجهة YouTube الداخلية مباشرة عبر corsproxy السريع
+    function fetchYoutubeInternalApi(queryText, tag, allowClipFallback) {
+      return new Promise((resolve, reject) => {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => { ctrl.abort(); reject("timeout"); }, 3500);
+        const ytEndpoint = "https://www.youtube.com/youtubei/v1/search?prettyPrint=false";
+        const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(ytEndpoint)}`;
+
+        fetch(proxyUrl, {
+          method: "POST",
+          signal: ctrl.signal,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            context: {
+              client: {
+                clientName: "WEB",
+                clientVersion: "2.20260101.00.00",
+                hl: "ar",
+                gl: "SA"
+              }
+            },
+            query: queryText
+          })
+        })
+          .then(r => r.text())
+          .then(txt => {
+            clearTimeout(timer);
+            const matches = [...txt.matchAll(/"videoId":"([a-zA-Z0-9_-]{11})"/g)];
+            const seen = new Set();
+            const found = [];
+            for (const m of matches) {
+              const id = m[1];
+              if (!seen.has(id)) {
+                seen.add(id);
+                found.push({ key: id, tag, start: 0, end: 0 });
+                if (found.length >= 6) break;
+              }
+            }
+            if (found.length > 0) resolve(found);
+            else reject("empty");
+          })
+          .catch(() => { clearTimeout(timer); reject("err"); });
+      });
+    }
+
+    // المسار 2: سحب صفحة نتائج يوتيوب عبر corsproxy.io
+    function fetchYoutubeSearchHtmlViaCorsProxy(queryText, tag) {
+      return new Promise((resolve, reject) => {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => { ctrl.abort(); reject("timeout"); }, 3500);
+        const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(queryText)}`;
+        const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(ytSearchUrl)}`;
+
+        fetch(proxyUrl, { signal: ctrl.signal })
+          .then(r => r.text())
+          .then(html => {
+            clearTimeout(timer);
+            const matches = [...html.matchAll(/"videoId":"([a-zA-Z0-9_-]{11})"/g)];
+            const seen = new Set();
+            const found = [];
+            for (const m of matches) {
+              const id = m[1];
+              if (!seen.has(id)) {
+                seen.add(id);
+                found.push({ key: id, tag, start: 0, end: 0 });
+                if (found.length >= 6) break;
+              }
+            }
+            if (found.length > 0) resolve(found);
+            else reject("empty");
+          })
+          .catch(() => { clearTimeout(timer); reject("err"); });
+      });
+    }
+
+    // المسار 3: سيرفرات Invidious / Piped المباشرة
+    const DIRECT_YT_NODES = [
+      { type: "inv", url: "https://inv.nadeko.net" },
+      { type: "inv", url: "https://invidious.nerdvpn.de" },
+      { type: "inv", url: "https://invidious.privacyredirect.com" },
+      { type: "inv", url: "https://iv.ggtyler.dev" },
+      { type: "piped", url: "https://pipedapi.kavin.rocks" },
+      { type: "piped", url: "https://pipedapi.adminforge.de" }
+    ];
+
     function fetchFromNodeDirect(node, queryText, tag, allowClipFallback) {
       return new Promise((resolve, reject) => {
         const ctrl = new AbortController();
-        const timer = setTimeout(() => { ctrl.abort(); reject("timeout"); }, 2200);
+        const timer = setTimeout(() => { ctrl.abort(); reject("timeout"); }, 2500);
         const endpoint = node.type === "inv"
           ? `${node.url}/api/v1/search?q=${encodeURIComponent(queryText)}&type=video`
           : `${node.url}/search?q=${encodeURIComponent(queryText)}&filter=videos`;
@@ -609,61 +679,11 @@
       });
     }
 
-    // جسر CORS مضمون يجلب نتائج البحث حتى لو كانت السيرفرات محجوبة مباشرة من المتصفح
-    function fetchViaCorsBridge(queryText, tag, allowClipFallback) {
-      return new Promise((resolve, reject) => {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => { ctrl.abort(); reject("timeout"); }, 3200);
-        const targetApi = `https://inv.nadeko.net/api/v1/search?q=${encodeURIComponent(queryText)}&type=video`;
-        const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(targetApi)}`;
-
-        fetch(proxyUrl, { signal: ctrl.signal })
-          .then(r => r.json())
-          .then(data => {
-            clearTimeout(timer);
-            const parsed = parseVideoItemsFromResponse(Array.isArray(data) ? data : [], "inv", tag, allowClipFallback);
-            if (parsed.length > 0) resolve(parsed);
-            else reject("empty");
-          })
-          .catch(() => { clearTimeout(timer); reject("err"); });
-      });
-    }
-
-    // استخراج معرفات الفيديو مباشرة من صفحة نتائج يوتيوب عبر جسر HTML كخيار لا يفشل أبداً
-    function fetchDirectYoutubeHtmlScrape(queryText, tag, allowClipFallback) {
-      return new Promise((resolve, reject) => {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => { ctrl.abort(); reject("timeout"); }, 3500);
-        const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(queryText)}`;
-        const proxyUrl = `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(ytSearchUrl)}`;
-
-        fetch(proxyUrl, { signal: ctrl.signal })
-          .then(r => r.text())
-          .then(html => {
-            clearTimeout(timer);
-            const matches = [...html.matchAll(/"videoId":"([a-zA-Z0-9_-]{11})"/g)];
-            const seen = new Set();
-            const found = [];
-            for (const m of matches) {
-              const id = m[1];
-              if (!seen.has(id)) {
-                seen.add(id);
-                found.push({ key: id, tag, start: 0, end: allowClipFallback ? 120 : 0 });
-                if (found.length >= 5) break;
-              }
-            }
-            if (found.length > 0) resolve(found);
-            else reject("empty");
-          })
-          .catch(() => { clearTimeout(timer); reject("err"); });
-      });
-    }
-
     async function searchSingleQueryRace(qItem) {
       const racers = [
-        ...DIRECT_YT_NODES.map(node => fetchFromNodeDirect(node, qItem.q, qItem.tag, qItem.allowClipFallback)),
-        fetchViaCorsBridge(qItem.q, qItem.tag, qItem.allowClipFallback),
-        fetchDirectYoutubeHtmlScrape(qItem.q, qItem.tag, qItem.allowClipFallback)
+        fetchYoutubeInternalApi(qItem.q, qItem.tag, qItem.allowClipFallback),
+        fetchYoutubeSearchHtmlViaCorsProxy(qItem.q, qItem.tag),
+        ...DIRECT_YT_NODES.map(node => fetchFromNodeDirect(node, qItem.q, qItem.tag, qItem.allowClipFallback))
       ];
       try {
         return await Promise.any(racers);
@@ -698,7 +718,6 @@
       return taskPromise;
     }
 
-    // محرك ترجمة رباعي مضمون على Safari للآيفون لترجمة جميع الأعمال والحلقات للعربية
     async function translateChunkToArabic(chunk) {
       if (!chunk || isMainlyArabic(chunk)) return chunk;
 
@@ -729,18 +748,6 @@
           }
         } catch {}
       }
-
-      try {
-        const target = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=${encodeURIComponent(chunk)}`;
-        const proxyRes = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(target)}`).then(r => r.json());
-        if (proxyRes && proxyRes.contents) {
-          const parsed = JSON.parse(proxyRes.contents);
-          if (Array.isArray(parsed) && Array.isArray(parsed[0])) {
-            const t = parsed[0].map(p => p[0] || "").join("").trim();
-            if (t && isMainlyArabic(t)) return t;
-          }
-        }
-      } catch {}
 
       return chunk;
     }
@@ -1379,11 +1386,6 @@
       } catch { return []; }
     }
 
-    function destroyCurrentPlayer() {
-      if (ytPlayerInstance && typeof ytPlayerInstance.destroy === "function") { try { ytPlayerInstance.destroy(); } catch {} }
-      ytPlayerInstance = null;
-    }
-
     function playNextInCurrentQueue() {
       if (!currentQueueState.queue || currentQueueState.queue.length <= 1) return;
       const nextIdx = (currentQueueState.idx + 1) % currentQueueState.queue.length;
@@ -1396,6 +1398,7 @@
       );
     }
 
+    // مشغل iframe قياسي نظيف (بدون origin الذي كان يسبب رفض يوتيوب للفيديوهات العربية!)
     function startAutoYoutubeQueue(queue, idx, token, label, isMainSeriesTrailer) {
       if (token !== activePlaybackToken) return;
       const videoContainer = document.getElementById("videoContainer");
@@ -1405,7 +1408,7 @@
       currentQueueState = { queue, idx, token, label, isMain: isMainSeriesTrailer };
       nextBtn.style.display = queue.length > 1 ? "inline-block" : "none";
 
-      if (idx >= queue.length) {
+      if (!queue || idx >= queue.length) {
         rotateBtn.style.display = "none";
         nextBtn.style.display = "none";
         document.getElementById("nowPlayingText").textContent = `🎬 ${label}`;
@@ -1432,63 +1435,11 @@
       const item = queue[idx];
       document.getElementById("nowPlayingText").textContent = `🎬 ${label} • ${item.tag}`;
       rotateBtn.style.display = "inline-block";
-      destroyCurrentPlayer();
 
-      const pVars = {
-        autoplay: 1,
-        rel: 0,
-        modestbranding: 1,
-        playsinline: 1,
-        fs: 1,
-        hl: "ar",
-        cc_lang_pref: "ar",
-        cc_load_policy: 1,
-        enablejsapi: 1
-      };
-      if (item.start && item.start > 0) pVars.start = item.start;
-      if (item.end && item.end > 0) pVars.end = item.end;
+      const extraParams = `${item.start ? `&start=${item.start}` : ""}${item.end ? `&end=${item.end}` : ""}`;
+      const embedUrl = `https://www.youtube-nocookie.com/embed/${item.key}?autoplay=1&rel=0&playsinline=1&fs=1&hl=ar&cc_lang_pref=ar&cc_load_policy=1${extraParams}`;
 
-      const originParam = (window.location.origin && window.location.origin.startsWith("http"))
-        ? window.location.origin
-        : undefined;
-      if (originParam) pVars.origin = originParam;
-
-      if (window.YT && window.YT.Player) {
-        videoContainer.innerHTML = `<div id="ytAutoPlayerHost"></div>`;
-        let switched = false;
-        const nextSilent = () => {
-          if (!switched && token === activePlaybackToken) {
-            switched = true;
-            startAutoYoutubeQueue(queue, idx + 1, token, label, isMainSeriesTrailer);
-          }
-        };
-
-        ytPlayerInstance = new YT.Player("ytAutoPlayerHost", {
-          width: "100%",
-          height: "100%",
-          videoId: item.key,
-          host: "https://www.youtube.com",
-          playerVars: pVars,
-          events: {
-            onReady: e => {
-              if (token === activePlaybackToken) {
-                try {
-                  const ifr = e.target.getIframe();
-                  if (ifr) {
-                    ifr.setAttribute("allow", "autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture");
-                    ifr.setAttribute("referrerpolicy", "origin");
-                  }
-                  e.target.playVideo();
-                } catch {}
-              }
-            },
-            onError: nextSilent
-          }
-        });
-      } else {
-        const extraParams = `${item.start ? `&start=${item.start}` : ""}${item.end ? `&end=${item.end}` : ""}`;
-        videoContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.key}?autoplay=1&rel=0&playsinline=1&fs=1&hl=ar&cc_lang_pref=ar&cc_load_policy=1${extraParams}" referrerpolicy="origin" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-      }
+      videoContainer.innerHTML = `<iframe src="${embedUrl}" title="${escapeHtml(label)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
     }
 
     async function playFirstWorkingVideo(tmdbVideos, opts = {}) {
@@ -1505,7 +1456,6 @@
       }
 
       document.getElementById("nowPlayingText").textContent = `⚡ جاري جلب (${label})...`;
-      destroyCurrentPlayer();
       videoContainer.innerHTML = `<div class="video-fallback">⚡ جاري جلب الإعلان أو اللقطة الخاصة...</div>`;
 
       let finalQueue = [];
@@ -1513,10 +1463,10 @@
         const searchedClips = await fetchOrderedYoutubeClips(opts.priorityQueries);
         if (token !== activePlaybackToken) return;
 
-        // لا نخلط إعلان المسلسل الرئيسي مع إعلان الحلقة إلا إذا لم نجد أي مقطع للحلقة نهائياً!
+        // لا يكرر إعلان المسلسل الأصلي إذا تم اختيار حلقة أو موسم
         const merged = searchedClips.length > 0
           ? [...searchedClips, ...(tmdbVideos || [])]
-          : [...(tmdbVideos || []), ...(!opts.isMainSeriesTrailer ? activeSeriesMainVideos.map(v => ({ ...v, tag: "إعلان العمل العام" })) : [])];
+          : [...(tmdbVideos || [])];
 
         const uniqueMap = new Map();
         merged.forEach(v => { if (!uniqueMap.has(v.key)) uniqueMap.set(v.key, v); });
@@ -1553,7 +1503,6 @@
 
       updateModalSaveButton();
       renderModalUserRating();
-      destroyCurrentPlayer();
       document.getElementById("videoContainer").innerHTML = '<div class="video-fallback">⚡ جاري تحميل الإعلان...</div>';
       document.getElementById("trailerModal").classList.add("open");
       scrollToPlayerTop();
@@ -1884,7 +1833,7 @@
       const rawUrl = `${IMG_BASE}${posterPath}`;
       const corsUrls = [
         `https://wsrv.nl/?url=${encodeURIComponent(rawUrl)}&w=400&output=jpg`,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(rawUrl)}`,
+        `https://corsproxy.io/?${encodeURIComponent(rawUrl)}`,
         rawUrl
       ];
       for (const u of corsUrls) {
@@ -2429,11 +2378,8 @@
         fetchOrderedYoutubeClips(priorityQueries)
       ]);
 
-      // لا نضيف إعلان المسلسل الرئيسي إذا وجدنا برومو أو مشهد للحلقة
-      const merged = searched.length > 0 || videos.length > 0
-        ? [...searched, ...videos]
-        : activeSeriesMainVideos.map(v => ({ ...v, tag: "إعلان العمل العام" }));
-
+      // لا يكرر إعلان المسلسل العام عند اختيار حلقة
+      const merged = [...searched, ...videos];
       const uniqueMap = new Map();
       merged.forEach(v => { if (!uniqueMap.has(v.key)) uniqueMap.set(v.key, v); });
 
@@ -2587,7 +2533,7 @@
 
     function closeModal() {
       toggleLandscapeFullscreen(false);
-      activePlaybackToken++; destroyCurrentPlayer();
+      activePlaybackToken++;
       document.getElementById("trailerModal").classList.remove("open");
       document.getElementById("videoContainer").innerHTML = "";
     }
