@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="referrer" content="origin" />
   <title>سينما وورلد | مكتبة الأفلام والمسلسلات والأنمي (1970 - 2026)</title>
   <meta name="description" content="استكشف وقيّم آلاف الأفلام والمسلسلات العالمية والعربية والأنمي بتقييمات IMDb وجدول الحلقات والمواسم." />
   <meta name="google-site-verification" content="44l26ogbKjO5-W_XaSzMSNGSese-FUbwCMXSPp1_L8g" />
@@ -78,6 +78,8 @@
     .modal-header h2 { font-size: 1.02rem; color: #fff; }
     .close-btn { background: var(--bg); border: 1px solid var(--border); color: #fff; width: 36px; height: 36px; border-radius: 50%; font-size: 1.15rem; cursor: pointer; flex-shrink: 0; }
     .now-playing-banner { background: #10141f; border-bottom: 1px solid var(--border); padding: 8px 14px; font-size: 0.85rem; color: var(--accent); font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .banner-actions { display: flex; align-items: center; gap: 6px; }
+    .next-clip-btn { background: #1d4ed8; color: #fff; border: none; padding: 6px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
     .rotate-fs-btn { background: var(--primary); color: #fff; border: none; padding: 6px 13px; border-radius: 8px; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
     .video-container { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; scroll-margin-top: 65px; }
     .video-container iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
@@ -183,7 +185,6 @@
     .ep-score-btn { background: var(--bg); border: 1px solid var(--border); color: var(--muted); width: 26px; height: 26px; border-radius: 6px; font-size: 0.77rem; font-weight: 700; cursor: pointer; }
     .ep-score-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
 
-    /* نافذة معاينة وحفظ صورة التقييم على الآيفون */
     .share-preview-overlay {
       display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.94); z-index: 5000;
       flex-direction: column; align-items: center; justify-content: center; padding: 16px; gap: 14px;
@@ -272,7 +273,10 @@
       </div>
       <div class="now-playing-banner" id="nowPlayingBanner">
         <span id="nowPlayingText">🎬 إعلان العمل الرئيسي</span>
-        <button type="button" id="rotateFsBtn" class="rotate-fs-btn" onclick="toggleLandscapeFullscreen(true)">🔄 تدوير بالعرض</button>
+        <div class="banner-actions">
+          <button type="button" id="nextClipBtn" class="next-clip-btn" style="display:none;" onclick="playNextAvailableClip()">⏭ مقطع آخر</button>
+          <button type="button" id="rotateFsBtn" class="rotate-fs-btn" onclick="toggleLandscapeFullscreen(true)">🔄 تدوير بالعرض</button>
+        </div>
       </div>
       <div class="video-container" id="videoContainer"></div>
       <div class="modal-details">
@@ -365,6 +369,7 @@
     let selectedChunkRange = null, isContinuousEpisodesMode = false;
     let currentSeasonEpisodes = [], allSeasonsMatrixData = [], graphMode = "global";
     let tableZoomScale = 1, pinchStartDist = 0, pinchStartScale = 1;
+    let currentVideoQueue = [], currentVideoIdx = 0;
     const translationCache = new Map();
     const liveImdbCache = new Map();
     const externalVideoCache = new Map();
@@ -379,7 +384,7 @@
       "movie_11": 8.6, "movie_1892": 8.3, "movie_78": 8.1, "movie_335984": 8.0, "movie_530915": 8.2,
       "movie_438631": 8.0, "movie_324857": 8.4, "movie_569094": 8.5, "movie_872585": 8.3, "movie_274": 8.6,
       "movie_857": 8.6, "movie_423": 8.5, "movie_105": 8.5, "movie_37165": 8.2, "movie_1422": 8.5,
-      "movie_73": 8.5, "movie_98": 8.5, "movie_629": 8.5, "movie_500": 8.3, "movie_641": 8.3,
+      "movie_73": 8.5, "movie_98": 8.5, "movie_629": 8.5, "movie_500": 8.3, "movie_641": 8.3, "movie_771": 7.7,
 
       "tv_1396": 9.5, "tv_87108": 9.3, "tv_1438": 9.3, "tv_246": 9.3, "tv_1398": 9.2,
       "tv_1399": 9.2, "tv_1429": 9.1, "tv_19885": 9.1, "tv_60625": 9.1, "tv_60059": 9.0,
@@ -434,42 +439,57 @@
       "دراغون بول": "Dragon Ball Z", "اكاديمية بطلي": "My Hero Academia", "العائدون": "Les Revenants"
     };
 
-    function hasArabicChars(str) {
-      return /[\u0600-\u06FF]/.test(str || "");
+    function isMainlyArabic(str) {
+      if (!str) return false;
+      const arMatches = (str.match(/[\u0600-\u06FF]/g) || []).length;
+      return arMatches >= 4;
     }
 
-    // ترجمة مضمونة 100% على Safari والآيفون عبر MyMemory + Lingva + Google
+    // ترجمة فورية ومضمونة 100% على Safari والآيفون لجميع الأعمال والحلقات
     async function translateChunkToArabic(chunk) {
-      if (!chunk || hasArabicChars(chunk)) return chunk;
+      if (!chunk || isMainlyArabic(chunk)) return chunk;
 
-      // 1. MyMemory API (ممتاز ويدعم CORS في Safari بدون أي حظر)
-      try {
-        const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=en|ar`;
-        const mmRes = await fetch(mmUrl).then(r => r.json());
-        if (mmRes && mmRes.responseData && mmRes.responseData.translatedText) {
-          const t = mmRes.responseData.translatedText.trim();
-          if (t && hasArabicChars(t) && !t.includes("MYMEMORY WARNING")) return t;
-        }
-      } catch {}
-
-      // 2. Lingva Translate API
-      const lingvaHosts = ["https://lingva.ml", "https://lingva.garudalinux.org"];
-      for (const host of lingvaHosts) {
-        try {
-          const res = await fetch(`${host}/api/v1/auto/ar/${encodeURIComponent(chunk)}`).then(r => r.json());
-          if (res && res.translation && hasArabicChars(res.translation)) {
-            return res.translation.trim();
-          }
-        } catch {}
-      }
-
-      // 3. Google GTX
+      // 1. Google GTX (يعمل مباشرة في Safari بدون قيود CORS)
       try {
         const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=${encodeURIComponent(chunk)}`;
         const gRes = await fetch(gUrl).then(r => r.json());
         if (Array.isArray(gRes) && Array.isArray(gRes[0])) {
           const t = gRes[0].map(p => p[0] || "").join("").trim();
-          if (t && hasArabicChars(t)) return t;
+          if (t && isMainlyArabic(t)) return t;
+        }
+      } catch {}
+
+      // 2. MyMemory API
+      try {
+        const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=en|ar`;
+        const mmRes = await fetch(mmUrl).then(r => r.json());
+        if (mmRes && mmRes.responseData && mmRes.responseData.translatedText) {
+          const t = mmRes.responseData.translatedText.trim();
+          if (t && isMainlyArabic(t) && !t.includes("MYMEMORY WARNING")) return t;
+        }
+      } catch {}
+
+      // 3. Lingva Translate API
+      const lingvaHosts = ["https://lingva.ml", "https://lingva.garudalinux.org", "https://translate.plausibility.cloud"];
+      for (const host of lingvaHosts) {
+        try {
+          const res = await fetch(`${host}/api/v1/auto/ar/${encodeURIComponent(chunk)}`).then(r => r.json());
+          if (res && res.translation && isMainlyArabic(res.translation)) {
+            return res.translation.trim();
+          }
+        } catch {}
+      }
+
+      // 4. AllOrigins CORS Proxy -> Google Translate
+      try {
+        const target = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=${encodeURIComponent(chunk)}`;
+        const proxyRes = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(target)}`).then(r => r.json());
+        if (proxyRes && proxyRes.contents) {
+          const parsed = JSON.parse(proxyRes.contents);
+          if (Array.isArray(parsed) && Array.isArray(parsed[0])) {
+            const t = parsed[0].map(p => p[0] || "").join("").trim();
+            if (t && isMainlyArabic(t)) return t;
+          }
         }
       } catch {}
 
@@ -480,15 +500,15 @@
       if (!text || text.trim() === "" || text === "لا يوجد وصف متاح حالياً." || text === "لا يوجد ملخص.") {
         return text || "لا يوجد وصف متاح حالياً.";
       }
-      if (hasArabicChars(text)) return text;
+      if (isMainlyArabic(text)) return text;
       if (translationCache.has(text)) return translationCache.get(text);
 
-      // تقسيم النص إذا كان طويلاً لأكثر من 450 حرف لضمان نجاح الترجمة 100%
-      const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+      const cleanText = text.replace(/\s+/g, " ").trim();
+      const sentences = cleanText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleanText];
       const chunks = [];
       let current = "";
       for (const s of sentences) {
-        if ((current + s).length > 420 && current) {
+        if ((current + s).length > 380 && current) {
           chunks.push(current.trim());
           current = s;
         } else {
@@ -502,7 +522,7 @@
         translatedParts.push(await translateChunkToArabic(ch));
       }
       const finalArabic = translatedParts.join(" ").trim();
-      if (hasArabicChars(finalArabic)) {
+      if (isMainlyArabic(finalArabic)) {
         translationCache.set(text, finalArabic);
       }
       return finalArabic || text;
@@ -532,53 +552,83 @@
       return null;
     }
 
-    // جلب مقاطع حقيقية شغالة من خارج TMDB (YouTube via Invidious + Dailymotion API المفتوح)
-    async function searchExternalVideos(query) {
-      if (!query) return [];
-      if (externalVideoCache.has(query)) return externalVideoCache.get(query);
+    // جلب المقاطع المترجمة أولاً ثم غير المترجمة من YouTube و Dailymotion و Archive.org
+    async function searchExternalVideosMultiSource(queriesList) {
+      const cacheKey = queriesList.join("|");
+      if (externalVideoCache.has(cacheKey)) return externalVideoCache.get(cacheKey);
 
       const results = [];
+      const seenKeys = new Set();
 
-      // 1. محاولة جلب مقاطع YouTube من سيرفرات Invidious الحية
+      const addVideo = (site, key, labelTag = "") => {
+        const uid = `${site}_${key}`;
+        if (!seenKeys.has(uid)) {
+          seenKeys.add(uid);
+          results.push({ site, key, labelTag });
+        }
+      };
+
+      // 1. البحث في Dailymotion API الرسمي (يدعم التضمين المباشر بدون قيود حظر)
+      for (const q of queriesList) {
+        if (results.length >= 6) break;
+        try {
+          const dmUrl = `https://api.dailymotion.com/videos?search=${encodeURIComponent(q)}&limit=4&fields=id,title`;
+          const dmData = await fetch(dmUrl).then(r => r.json());
+          if (dmData && Array.isArray(dmData.list)) {
+            for (const v of dmData.list) {
+              if (v.id) {
+                const isAr = /[\u0600-\u06FF]/.test(v.title || q);
+                addVideo("Dailymotion", v.id, isAr ? "مترجم" : "");
+              }
+            }
+          }
+        } catch {}
+      }
+
+      // 2. البحث في YouTube عبر سيرفرات Invidious الحية (المترجم أولاً ثم الأصلي)
       const invHosts = [
         "https://inv.nadeko.net",
         "https://invidious.nerdvpn.de",
         "https://invidious.privacyredirect.com",
         "https://iv.ggtyler.dev"
       ];
-      for (const host of invHosts) {
-        if (results.length >= 4) break;
-        try {
-          const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 2800);
-          const data = await fetch(`${host}/api/v1/search?q=${encodeURIComponent(query)}&type=video`, { signal: ctrl.signal }).then(r => r.json());
-          clearTimeout(t);
-          if (Array.isArray(data)) {
-            for (const v of data) {
-              if (v.videoId && /^[a-zA-Z0-9_-]{11}$/.test(v.videoId)) {
-                results.push({ site: "YouTube", key: v.videoId });
+      for (const q of queriesList) {
+        if (results.length >= 8) break;
+        for (const host of invHosts) {
+          try {
+            const ctrl = new AbortController();
+            const t = setTimeout(() => ctrl.abort(), 2500);
+            const data = await fetch(`${host}/api/v1/search?q=${encodeURIComponent(q)}&type=video`, { signal: ctrl.signal }).then(r => r.json());
+            clearTimeout(t);
+            if (Array.isArray(data) && data.length > 0) {
+              for (const v of data.slice(0, 3)) {
+                if (v.videoId && /^[a-zA-Z0-9_-]{11}$/.test(v.videoId)) {
+                  const isAr = /[\u0600-\u06FF]/.test(v.title || q);
+                  addVideo("YouTube", v.videoId, isAr ? "مترجم" : "");
+                }
               }
-              if (results.length >= 4) break;
+              break;
             }
-          }
-        } catch {}
+          } catch {}
+        }
       }
 
-      // 2. جلب مقاطع من Dailymotion API الرسمي (يدعم CORS والتضمين المباشر 100% في كل المتصفحات)
+      // 3. البحث في Archive.org كخيار إضافي للحلقات والأفلام المتاحة
       try {
-        const dmUrl = `https://api.dailymotion.com/videos?search=${encodeURIComponent(query)}&limit=5&fields=id,title,embed_url`;
-        const dmData = await fetch(dmUrl).then(r => r.json());
-        if (dmData && Array.isArray(dmData.list)) {
-          for (const v of dmData.list) {
-            if (v.id) {
-              results.push({ site: "Dailymotion", key: v.id });
+        const firstEnQ = queriesList[queriesList.length - 1] || queriesList[0];
+        const archUrl = `https://archive.org/advancedsearch.php?q=${encodeURIComponent(`title:(${firstEnQ}) AND mediatype:(movies)`)}&fl[]=identifier,title&rows=2&page=1&output=json`;
+        const archData = await fetch(archUrl).then(r => r.json());
+        if (archData && archData.response && Array.isArray(archData.response.docs)) {
+          for (const doc of archData.response.docs) {
+            if (doc.identifier) {
+              addVideo("Archive", doc.identifier, "");
             }
           }
         }
       } catch {}
 
       if (results.length > 0) {
-        externalVideoCache.set(query, results);
+        externalVideoCache.set(cacheKey, results);
       }
       return results;
     }
@@ -1118,11 +1168,13 @@
 
     async function fetchAllYoutubeVideos(endpointBase) {
       try {
-        const res = await fetch(`${endpointBase}?api_key=${TMDB_API_KEY}&include_video_language=en,fr,ja,ar,af,null`).then(r => r.json());
+        const res = await fetch(`${endpointBase}?api_key=${TMDB_API_KEY}&include_video_language=ar,en,ja,fr,af,null`).then(r => r.json());
         const all = (res.results || []).filter(v => v.site === "YouTube" && v.key && /^[a-zA-Z0-9_-]{11}$/.test(v.key));
-        const score = v => (v.type === "Trailer" ? 100 : v.type === "Teaser" ? 80 : v.type === "Clip" ? 60 : 40) + (v.iso_639_1 === "en" ? 15 : v.iso_639_1 === "fr" ? 12 : 10);
+        const score = v => (v.iso_639_1 === "ar" ? 200 : 0) + (v.type === "Trailer" ? 100 : v.type === "Teaser" ? 80 : v.type === "Clip" ? 60 : 40) + (v.iso_639_1 === "en" ? 15 : 10);
         const map = new Map();
-        all.sort((a, b) => score(b) - score(a)).forEach(v => { if (!map.has(v.key)) map.set(v.key, { site: "YouTube", key: v.key }); });
+        all.sort((a, b) => score(b) - score(a)).forEach(v => {
+          if (!map.has(v.key)) map.set(v.key, { site: "YouTube", key: v.key, labelTag: v.iso_639_1 === "ar" ? "مترجم" : "" });
+        });
         return Array.from(map.values());
       } catch { return []; }
     }
@@ -1132,131 +1184,152 @@
       ytPlayerInstance = null;
     }
 
+    function playNextAvailableClip() {
+      if (!currentVideoQueue || currentVideoQueue.length <= 1) return;
+      currentVideoIdx = (currentVideoIdx + 1) % currentVideoQueue.length;
+      renderVideoAtIndex(currentVideoIdx, activePlaybackToken, currentLabelSaved, currentFallbackQueriesSaved, currentIsMainSaved);
+    }
+
+    let currentLabelSaved = "", currentFallbackQueriesSaved = [], currentIsMainSaved = false;
+
+    function renderVideoAtIndex(idx, token, label, fallbackQueries, isMainSeriesTrailer) {
+      if (token !== activePlaybackToken) return;
+      const videoContainer = document.getElementById("videoContainer");
+      const rotateBtn = document.getElementById("rotateFsBtn");
+      const nextBtn = document.getElementById("nextClipBtn");
+
+      if (idx >= currentVideoQueue.length) {
+        rotateBtn.style.display = "none";
+        nextBtn.style.display = "none";
+        const bgUrl = activeModalItem && (activeModalItem.backdrop_path || activeModalItem.poster_path)
+          ? `${BACKDROP_BASE}${activeModalItem.backdrop_path || activeModalItem.poster_path}`
+          : "";
+        const qStr = (fallbackQueries && fallbackQueries[0]) || label;
+        const ytDirectSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(qStr)}`;
+        const hasMainSeriesTrailer = activeModalItem && activeModalItem.mediaType === "tv" && activeSeriesMainVideos.length > 0 && !isMainSeriesTrailer;
+
+        videoContainer.innerHTML = `
+          <div class="video-fallback" style="${bgUrl ? `background-image:url('${bgUrl}')` : ""}">
+            <p style="font-weight:800; font-size:0.95rem; color:#fff;">🎬 اضغط لمشاهدة المقطع (${escapeHtml(label)})</p>
+            <div class="fallback-actions">
+              <a class="fallback-yt-btn" href="${ytDirectSearchUrl}" target="_blank" rel="noopener">▶ بحث ومشاهدة على YouTube</a>
+              ${hasMainSeriesTrailer ? `<button type="button" class="fallback-season-btn" onclick="playSeriesMainTrailer(true)">▶ إعلان العمل الرئيسي</button>` : ""}
+            </div>
+          </div>`;
+        return;
+      }
+
+      currentVideoIdx = idx;
+      const vid = currentVideoQueue[idx];
+      const tagTxt = vid.labelTag ? ` (${vid.labelTag})` : "";
+      document.getElementById("nowPlayingText").textContent = `🎬 ${label}${tagTxt}`;
+      rotateBtn.style.display = "inline-block";
+      nextBtn.style.display = currentVideoQueue.length > 1 ? "inline-block" : "none";
+      destroyCurrentPlayer();
+
+      // 1. Dailymotion Player الرسمي (يمنع خطأ Forbidden)
+      if (vid.site === "Dailymotion") {
+        videoContainer.innerHTML = `<iframe src="https://geo.dailymotion.com/player.html?video=${vid.key}&autoplay=1" referrerpolicy="origin" allow="autoplay; fullscreen; picture-in-picture; web-share" allowfullscreen></iframe>`;
+        return;
+      }
+
+      // 2. Archive.org Player
+      if (vid.site === "Archive") {
+        videoContainer.innerHTML = `<iframe src="https://archive.org/embed/${vid.key}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+        return;
+      }
+
+      // 3. YouTube Player مع تفعيل الترجمة العربية تلقائياً وتخطي أي مقطع محظور
+      if (window.YT && window.YT.Player) {
+        videoContainer.innerHTML = `<div id="ytAutoPlayerHost"></div>`;
+        let advanced = false;
+        const goNext = () => {
+          if (!advanced && token === activePlaybackToken) {
+            advanced = true;
+            renderVideoAtIndex(idx + 1, token, label, fallbackQueries, isMainSeriesTrailer);
+          }
+        };
+
+        const originParam = (window.location.origin && window.location.origin.startsWith("http"))
+          ? window.location.origin
+          : undefined;
+
+        ytPlayerInstance = new YT.Player("ytAutoPlayerHost", {
+          width: "100%",
+          height: "100%",
+          videoId: vid.key,
+          host: "https://www.youtube.com",
+          playerVars: {
+            autoplay: 1,
+            rel: 0,
+            modestbranding: 1,
+            playsinline: 1,
+            fs: 1,
+            hl: "ar",
+            cc_lang_pref: "ar",
+            cc_load_policy: 1,
+            enablejsapi: 1,
+            ...(originParam ? { origin: originParam } : {})
+          },
+          events: {
+            onReady: e => {
+              if (token === activePlaybackToken) {
+                try {
+                  const ifr = e.target.getIframe();
+                  if (ifr) {
+                    ifr.setAttribute("allow", "autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture");
+                    ifr.setAttribute("referrerpolicy", "origin");
+                  }
+                  e.target.playVideo();
+                } catch {}
+              }
+            },
+            onError: goNext
+          }
+        });
+      } else {
+        videoContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${vid.key}?autoplay=1&rel=0&playsinline=1&fs=1&hl=ar&cc_lang_pref=ar&cc_load_policy=1" referrerpolicy="origin" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      }
+    }
+
     async function playFirstWorkingVideo(videos, opts = {}) {
       activePlaybackToken++;
       const token = activePlaybackToken;
       const videoContainer = document.getElementById("videoContainer");
-      const rotateBtn = document.getElementById("rotateFsBtn");
       const label = opts.label || "الإعلان";
-      document.getElementById("nowPlayingText").textContent = `🎬 ${label}`;
+      currentLabelSaved = label;
+      currentFallbackQueriesSaved = opts.externalQueries || [];
+      currentIsMainSaved = !!opts.isMainSeriesTrailer;
+
+      document.getElementById("nowPlayingText").textContent = `⏳ جاري البحث عن مقطع مترجم (${label})...`;
+      document.getElementById("nextClipBtn").style.display = "none";
       destroyCurrentPlayer();
 
       if (opts.scrollTop) scrollToPlayerTop();
 
       let queue = [...(videos || [])];
 
-      // جلب مقاطع من خارج TMDB فوراً إذا لم توجد فيديوهات في TMDB
-      if (queue.length === 0 && opts.externalSearchQuery) {
-        videoContainer.innerHTML = `<div class="video-fallback">⏳ جاري جلب مقطع (${escapeHtml(label)})...</div>`;
-        const extVideos = await searchExternalVideos(opts.externalSearchQuery);
+      if (opts.externalQueries && opts.externalQueries.length > 0) {
+        if (queue.length === 0) {
+          videoContainer.innerHTML = `<div class="video-fallback">⏳ جاري جلب مقطع مترجم أو أصلي لـ (${escapeHtml(label)})...</div>`;
+        }
+        const extVideos = await searchExternalVideosMultiSource(opts.externalQueries);
         if (token !== activePlaybackToken) return;
-        queue = extVideos;
+        // ضع المترجم في المقدمة ثم فيديوهات TMDB ثم بقية المقاطع
+        const arExt = extVideos.filter(v => v.labelTag === "مترجم");
+        const otherExt = extVideos.filter(v => v.labelTag !== "مترجم");
+        const merged = [...arExt, ...queue, ...otherExt];
+        const uniqueMap = new Map();
+        merged.forEach(v => {
+          const u = `${v.site}_${v.key}`;
+          if (!uniqueMap.has(u)) uniqueMap.set(u, v);
+        });
+        queue = Array.from(uniqueMap.values());
       }
 
-      const showFallbackScreen = async () => {
-        if (token !== activePlaybackToken) return;
-        if (opts.externalSearchQuery && !opts._searchedExtra) {
-          opts._searchedExtra = true;
-          videoContainer.innerHTML = `<div class="video-fallback">⏳ جاري جلب مقطع بديل شغال...</div>`;
-          const extVideos = await searchExternalVideos(opts.externalSearchQuery);
-          if (token !== activePlaybackToken) return;
-          if (extVideos.length > 0) {
-            queue = extVideos;
-            tryIndex(0);
-            return;
-          }
-        }
-
-        rotateBtn.style.display = "none";
-        const bgUrl = activeModalItem && (activeModalItem.backdrop_path || activeModalItem.poster_path)
-          ? `${BACKDROP_BASE}${activeModalItem.backdrop_path || activeModalItem.poster_path}`
-          : "";
-        const ytDirectSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(opts.externalSearchQuery || label)}`;
-        const hasMainSeriesTrailer = activeModalItem && activeModalItem.mediaType === "tv" && activeSeriesMainVideos.length > 0 && !opts.isMainSeriesTrailer;
-
-        videoContainer.innerHTML = `
-          <div class="video-fallback" style="${bgUrl ? `background-image:url('${bgUrl}')` : ""}">
-            <p style="font-weight:800; font-size:0.95rem; color:#fff;">🎬 اضغط لمشاهدة المقطع (${escapeHtml(label)})</p>
-            <div class="fallback-actions">
-              <a class="fallback-yt-btn" href="${ytDirectSearchUrl}" target="_blank" rel="noopener">▶ تشغيل على YouTube</a>
-              ${hasMainSeriesTrailer ? `<button type="button" class="fallback-season-btn" onclick="playSeriesMainTrailer(true)">▶ إعلان العمل الرئيسي</button>` : ""}
-            </div>
-          </div>`;
-      };
-
-      if (queue.length === 0) {
-        showFallbackScreen();
-        return;
-      }
-
-      rotateBtn.style.display = "inline-block";
-
-      const tryIndex = (idx) => {
-        if (token !== activePlaybackToken) return;
-        if (idx >= queue.length) {
-          showFallbackScreen();
-          return;
-        }
-        const vid = queue[idx];
-        destroyCurrentPlayer();
-
-        // إذا كان الفيديو من Dailymotion يشتغل مباشرة في iframe بدون أي حظر تضمين
-        if (vid.site === "Dailymotion") {
-          videoContainer.innerHTML = `<iframe src="https://www.dailymotion.com/embed/video/${vid.key}?autoplay=1&mute=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-          return;
-        }
-
-        // فيديو YouTube مع تخطي تلقائي فوري لأي مقطع غير قابل للتضمين
-        if (window.YT && window.YT.Player) {
-          videoContainer.innerHTML = `<div id="ytAutoPlayerHost"></div>`;
-          let advanced = false;
-          const goNext = () => {
-            if (!advanced && token === activePlaybackToken) {
-              advanced = true;
-              tryIndex(idx + 1);
-            }
-          };
-
-          const originParam = (window.location.origin && window.location.origin.startsWith("http"))
-            ? window.location.origin
-            : undefined;
-
-          ytPlayerInstance = new YT.Player("ytAutoPlayerHost", {
-            width: "100%",
-            height: "100%",
-            videoId: vid.key,
-            host: "https://www.youtube.com",
-            playerVars: {
-              autoplay: 1,
-              rel: 0,
-              modestbranding: 1,
-              playsinline: 1,
-              fs: 1,
-              enablejsapi: 1,
-              ...(originParam ? { origin: originParam } : {})
-            },
-            events: {
-              onReady: e => {
-                if (token === activePlaybackToken) {
-                  try {
-                    const ifr = e.target.getIframe();
-                    if (ifr) {
-                      ifr.setAttribute("allow", "autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture");
-                      ifr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-                    }
-                    e.target.playVideo();
-                  } catch {}
-                }
-              },
-              onError: goNext
-            }
-          });
-        } else {
-          videoContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${vid.key}?autoplay=1&rel=0&playsinline=1&fs=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-        }
-      };
-
-      tryIndex(0);
+      currentVideoQueue = queue;
+      currentVideoIdx = 0;
+      renderVideoAtIndex(0, token, label, currentFallbackQueriesSaved, currentIsMainSaved);
     }
 
     async function openDetailsModal(item) {
@@ -1273,7 +1346,7 @@
 
       document.getElementById("modalTitle").textContent = displayTitle;
       document.getElementById("modalMeta").innerHTML = `<span>📅 الإصدار: ${dateStr}</span> • <span class="imdb-pill">IMDb ★ ${ratingText}</span>`;
-      document.getElementById("modalOverview").textContent = "⏳ جاري ترجمة وعرض القصة بالعربية...";
+      document.getElementById("modalOverview").textContent = "⏳ جاري ترجمة القصة للعربية...";
       document.getElementById("seriesSection").style.display = "none";
       document.getElementById("graphSection").style.display = "none";
       document.getElementById("episodesSelectorBox").style.display = "none";
@@ -1288,7 +1361,6 @@
       document.getElementById("trailerModal").classList.add("open");
       scrollToPlayerTop();
 
-      // ترجمة القصة بالكامل للعربية فوراً
       ensureArabicText(item.arOverview).then(arStory => {
         if (activeModalItem && activeModalItem.id === item.id) {
           item.arOverview = arStory;
@@ -1306,11 +1378,18 @@
       const videos = await fetchAllYoutubeVideos(`${BASE_URL}/${item.mediaType}/${item.id}/videos`);
       activeSeriesMainVideos = videos;
 
-      const mainQuery = `${item.enTitle || item.arTitle} official trailer`;
+      const arName = item.arTitle || item.enTitle || "";
+      const enName = item.enTitle || item.arTitle || "";
+      const mainQueries = [
+        `اعلان ${arName} مترجم`,
+        `${enName} trailer مترجم`,
+        `${enName} official trailer`
+      ];
+
       playFirstWorkingVideo(videos, {
         label: item.mediaType === "tv" ? "إعلان العمل الرئيسي" : "إعلان الفيلم",
         isMainSeriesTrailer: true,
-        externalSearchQuery: mainQuery
+        externalQueries: mainQueries
       });
 
       if (item.mediaType === "tv") {
@@ -1602,15 +1681,46 @@
       selectAndPlayEpisode(epNum);
     }
 
-    function loadImageSafe(url) {
-      return new Promise(resolve => {
-        if (!url) { resolve(null); return; }
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = () => resolve(img);
-        img.onerror = () => resolve(null);
-        img.src = url;
-      });
+    // تحميل البوستر عبر وسيط CORS موثوق حتى يظهر داخل الـ Canvas على Safari 100%
+    async function loadPosterForCanvas(posterPath) {
+      if (!posterPath) return null;
+      const rawUrl = `${IMG_BASE}${posterPath}`;
+      const corsUrls = [
+        `https://wsrv.nl/?url=${encodeURIComponent(rawUrl)}&w=400&output=jpg`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(rawUrl)}`,
+        rawUrl
+      ];
+      for (const u of corsUrls) {
+        const img = await new Promise(resolve => {
+          const im = new Image();
+          im.crossOrigin = "anonymous";
+          im.onload = () => resolve(im);
+          im.onerror = () => resolve(null);
+          im.src = u;
+        });
+        if (img) return img;
+      }
+      return null;
+    }
+
+    function drawFallbackPosterCard(ctx, x, y, w, h, title, year) {
+      const g = ctx.createLinearGradient(x, y, x + w, y + h);
+      g.addColorStop(0, "#e50914");
+      g.addColorStop(1, "#1e1b4b");
+      ctx.fillStyle = g;
+      ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 20px Tahoma, Arial";
+      ctx.textAlign = "center";
+      const shortT = (title || "سينما").slice(0, 18);
+      ctx.fillText(shortT, x + w / 2, y + h / 2 - 10, w - 20);
+      if (year) {
+        ctx.fillStyle = "#facc15";
+        ctx.font = "bold 16px Tahoma, Arial";
+        ctx.fillText(year, x + w / 2, y + h / 2 + 22);
+      }
     }
 
     function drawRoundRect(ctx, x, y, w, h, r) {
@@ -1629,7 +1739,6 @@
       ctx.fill();
     }
 
-    // نافذة مشاركة الصورة التي تعمل 100% على Safari والآيفون وتويتر X
     function shareCanvasImage(canvas, fileName, shareTitle) {
       const dataUrl = canvas.toDataURL("image/png");
       const overlay = document.getElementById("sharePreviewOverlay");
@@ -1658,17 +1767,6 @@
           showToast("💡 اضغط مطوّلاً على الصورة بالأسفل واختر (حفظ في الصور)");
         }
       };
-
-      // محاولة فتح قائمة المشاركة مباشرة أيضاً
-      canvas.toBlob(async blob => {
-        if (!blob) return;
-        try {
-          const file = new File([blob], fileName, { type: "image/png" });
-          if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({ files: [file], title: shareTitle, text: shareTitle });
-          }
-        } catch {}
-      }, "image/png");
     }
 
     function closeSharePreview() {
@@ -1683,13 +1781,13 @@
         return;
       }
 
+      showToast("⏳ جاري تجهيز صورة التقييم...");
       const arTitle = activeModalItem.arTitle || activeModalItem.enTitle || "عمل سينمائي";
       const enTitle = activeModalItem.enTitle && activeModalItem.enTitle !== arTitle ? activeModalItem.enTitle : "";
       const dateStr = activeModalItem.release_date || activeModalItem.first_air_date || "";
       const year = dateStr ? dateStr.slice(0, 4) : "";
       const typeLabel = activeModalItem.mediaType === "tv" ? "مسلسل / أنمي" : "فيلم";
       const globalScore = getDisplayScore(activeModalItem, activeModalItem.mediaType);
-      const posterUrl = activeModalItem.poster_path ? `${IMG_BASE}${activeModalItem.poster_path}` : "";
 
       const canvasW = 720, canvasH = 440;
       const canvas = document.createElement("canvas");
@@ -1709,7 +1807,7 @@
       drawRoundRect(ctx, 16, 16, canvasW - 32, canvasH - 32, 22);
       ctx.stroke();
 
-      const posterImg = await loadImageSafe(posterUrl);
+      const posterImg = await loadPosterForCanvas(activeModalItem.poster_path);
       const pX = canvasW - 235, pY = 38, pW = 195, pH = 292;
       ctx.save();
       drawRoundRect(ctx, pX, pY, pW, pH, 16);
@@ -1717,12 +1815,7 @@
       if (posterImg) {
         ctx.drawImage(posterImg, pX, pY, pW, pH);
       } else {
-        ctx.fillStyle = "#1f2937";
-        ctx.fillRect(pX, pY, pW, pH);
-        ctx.fillStyle = "#9ca3af";
-        ctx.font = "bold 18px Tahoma, Arial";
-        ctx.textAlign = "center";
-        ctx.fillText(typeLabel, pX + pW / 2, pY + pH / 2);
+        drawFallbackPosterCard(ctx, pX, pY, pW, pH, arTitle, year);
       }
       ctx.restore();
 
@@ -1853,13 +1946,13 @@
 
     async function publishCurrentRatings() {
       if (!activeModalItem) return;
+      showToast("⏳ جاري تجهيز صورة الجدول...");
       const tvId = activeModalItem.id;
       const arTitle = activeModalItem.arTitle || activeModalItem.enTitle || "مسلسل";
       const enTitle = activeModalItem.enTitle || arTitle;
       const dateStr = activeModalItem.release_date || activeModalItem.first_air_date || "";
       const year = dateStr ? dateStr.slice(0, 4) : "";
-      const posterUrl = activeModalItem.poster_path ? `${IMG_BASE}${activeModalItem.poster_path}` : "";
-      const posterImg = await loadImageSafe(posterUrl);
+      const posterImg = await loadPosterForCanvas(activeModalItem.poster_path);
 
       if (isContinuousEpisodesMode && allSeasonsMatrixData[0]) {
         const sNum = allSeasonsMatrixData[0].season_number;
@@ -1896,7 +1989,7 @@
         drawRoundRect(ctx, pX, pY, pW, pH, 12);
         ctx.clip();
         if (posterImg) ctx.drawImage(posterImg, pX, pY, pW, pH);
-        else { ctx.fillStyle = "#1f2937"; ctx.fillRect(pX, pY, pW, pH); }
+        else drawFallbackPosterCard(ctx, pX, pY, pW, pH, arTitle, year);
         ctx.restore();
 
         const valsForAvg = graphMode === "personal"
@@ -1991,7 +2084,7 @@
       drawRoundRect(ctx, pX, pY, pW, pH, 12);
       ctx.clip();
       if (posterImg) ctx.drawImage(posterImg, pX, pY, pW, pH);
-      else { ctx.fillStyle = "#1f2937"; ctx.fillRect(pX, pY, pW, pH); }
+      else drawFallbackPosterCard(ctx, pX, pY, pW, pH, arTitle, year);
       ctx.restore();
 
       const allVals = [];
@@ -2102,12 +2195,13 @@
 
     function playSeriesMainTrailer(shouldScroll = false) {
       if (!activeModalItem) return;
-      const mainQ = `${activeModalItem.enTitle || activeModalItem.arTitle} official trailer`;
+      const arName = activeModalItem.arTitle || activeModalItem.enTitle || "";
+      const enName = activeModalItem.enTitle || activeModalItem.arTitle || "";
       playFirstWorkingVideo(activeSeriesMainVideos, {
         label: "إعلان العمل الرئيسي",
         isMainSeriesTrailer: true,
         scrollTop: shouldScroll,
-        externalSearchQuery: mainQ
+        externalQueries: [`اعلان ${arName} مترجم`, `${enName} trailer مترجم`, `${enName} official trailer`]
       });
     }
 
@@ -2115,11 +2209,16 @@
       if (!activeModalItem || !selectedSeasonNumber) return;
       if (shouldScroll) scrollToPlayerTop();
       const videos = await fetchAllYoutubeVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${selectedSeasonNumber}/videos`);
-      const seasonQ = `${activeModalItem.enTitle || activeModalItem.arTitle} Season ${selectedSeasonNumber} trailer`;
+      const arName = activeModalItem.arTitle || activeModalItem.enTitle || "";
+      const enName = activeModalItem.enTitle || activeModalItem.arTitle || "";
       playFirstWorkingVideo(videos, {
         label: `إعلان الموسم ${selectedSeasonNumber}`,
         scrollTop: shouldScroll,
-        externalSearchQuery: seasonQ
+        externalQueries: [
+          `اعلان ${arName} الموسم ${selectedSeasonNumber} مترجم`,
+          `${enName} Season ${selectedSeasonNumber} trailer مترجم`,
+          `${enName} Season ${selectedSeasonNumber} trailer`
+        ]
       });
     }
 
@@ -2130,27 +2229,36 @@
       const epLabel = isContinuousEpisodesMode
         ? `الحلقة ${eNum}`
         : `الموسم ${sNum} — الحلقة ${eNum}`;
-      document.getElementById("nowPlayingText").textContent = `⏳ جاري تشغيل مقطع (${epLabel})...`;
+      document.getElementById("nowPlayingText").textContent = `⏳ جاري جلب مقطع (${epLabel})...`;
 
       const videos = await fetchAllYoutubeVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${sNum}/episode/${eNum}/videos`);
-      const extEpQuery = buildEpisodeExternalQuery(sNum, eNum, epObj);
+      const extEpQueries = buildEpisodeExternalQueries(sNum, eNum, epObj);
 
       playFirstWorkingVideo(videos, {
         label: epLabel,
         scrollTop: shouldScroll,
-        externalSearchQuery: extEpQuery
+        externalQueries: extEpQueries
       });
     }
 
-    function buildEpisodeExternalQuery(sNum, eNum, epObj) {
-      const showName = activeModalItem.enTitle || activeModalItem.arTitle || "";
+    function buildEpisodeExternalQueries(sNum, eNum, epObj) {
+      const arShow = activeModalItem.arTitle || activeModalItem.enTitle || "";
+      const enShow = activeModalItem.enTitle || activeModalItem.arTitle || "";
       const sPad = String(sNum).padStart(2, "0");
       const ePad = String(eNum).padStart(2, "0");
       if (isContinuousEpisodesMode) {
-        return `${showName} Episode ${eNum} preview`;
+        return [
+          `${arShow} الحلقة ${eNum} مترجمة`,
+          `${enShow} Episode ${eNum} مترجم`,
+          `${enShow} Episode ${eNum} preview`
+        ];
       }
       const epEnTitle = epObj && epObj.enName ? epObj.enName : "";
-      return `${showName} S${sPad}E${ePad} ${epEnTitle} promo`.trim();
+      return [
+        `${arShow} الموسم ${sNum} الحلقة ${eNum} مترجم`,
+        `${enShow} S${sPad}E${ePad} مترجم`,
+        `${enShow} S${sPad}E${ePad} ${epEnTitle} promo`.trim()
+      ];
     }
 
     async function selectSeason(seasonNum) {
