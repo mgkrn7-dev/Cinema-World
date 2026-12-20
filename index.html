@@ -345,7 +345,6 @@
     </div>
   </div>
 
-  <!-- نافذة عرض وحفظ ومشاركة الصورة -->
   <div class="share-preview-overlay" id="sharePreviewOverlay" onclick="if(event.target===this) closeSharePreview()">
     <p style="color:#fff; font-weight:800; font-size:0.95rem;">📸 اضغط مطوّلاً على الصورة لحفظها في الاستوديو أو اضغط مشاركة:</p>
     <img id="sharePreviewImg" alt="صورة التقييم" />
@@ -378,6 +377,7 @@
     const translationCache = new Map();
     const liveImdbCache = new Map();
     const ytSearchCache = new Map();
+    const ytInFlightCache = new Map();
 
     const IMDB_SCORES = {
       "movie_278": 9.3, "movie_238": 9.2, "movie_155": 9.0, "movie_240": 9.0, "movie_389": 9.0,
@@ -445,8 +445,7 @@
     };
 
     function getTodayIsoDate() {
-      const d = new Date();
-      return d.toISOString().slice(0, 10);
+      return new Date().toISOString().slice(0, 10);
     }
 
     function isMainlyArabic(str) {
@@ -456,11 +455,177 @@
       return arMatches >= 4 && arMatches > latinMatches;
     }
 
+    function isArabicOrTurkishWork(item) {
+      if (!item) return false;
+      if (item.original_language === "ar" || item.original_language === "tr" || currentTab === "arabic") return true;
+      return /[\u0600-\u06FF]/.test(item.enTitle || item.original_title || item.original_name || "");
+    }
+
+    // استعلامات سريعة وشاملة (عربي، مصري، سوري، شامي، تركي، أجنبي)
+    function buildMainMediaQueries(item) {
+      const arName = item.arTitle || item.enTitle || "";
+      const enName = item.enTitle || item.arTitle || "";
+      const typeWordAr = item.mediaType === "tv" ? "مسلسل" : "فيلم";
+
+      if (isArabicOrTurkishWork(item)) {
+        const list = [
+          { q: `اعلان ${typeWordAr} ${arName}`, tag: "إعلان رسمي", maxSec: 240 },
+          { q: `برومو ${arName}`, tag: "إعلان رسمي", maxSec: 240 },
+          { q: `مشهد ${arName}`, tag: "لقطة قصيرة (أقل من دقيقتين)", maxSec: 150 }
+        ];
+        if (enName && enName !== arName) {
+          list.push({ q: `${enName} trailer`, tag: "إعلان رسمي", maxSec: 240 });
+        }
+        return list;
+      }
+
+      return [
+        { q: `اعلان ${arName} مترجم`, tag: "إعلان مترجم", maxSec: 240 },
+        { q: `${enName} official trailer`, tag: "إعلان رسمي", maxSec: 240 },
+        { q: `${enName} action scene clip`, tag: "لقطة قصيرة (أقل من دقيقتين)", maxSec: 150 }
+      ];
+    }
+
+    function buildSeasonMediaQueries(item, seasonNum) {
+      const arName = item.arTitle || item.enTitle || "";
+      const enName = item.enTitle || item.arTitle || "";
+
+      if (isArabicOrTurkishWork(item)) {
+        return [
+          { q: `اعلان مسلسل ${arName} الجزء ${seasonNum}`, tag: "إعلان الموسم", maxSec: 240 },
+          { q: `برومو ${arName} الموسم ${seasonNum}`, tag: "إعلان الموسم", maxSec: 240 },
+          { q: `مشهد ${arName} الجزء ${seasonNum}`, tag: "لقطة قصيرة", maxSec: 150 }
+        ];
+      }
+
+      return [
+        { q: `اعلان ${arName} الموسم ${seasonNum} مترجم`, tag: "إعلان مترجم", maxSec: 240 },
+        { q: `${enName} Season ${seasonNum} trailer`, tag: "إعلان الموسم", maxSec: 240 },
+        { q: `${enName} Season ${seasonNum} clip`, tag: "لقطة قصيرة", maxSec: 150 }
+      ];
+    }
+
+    function buildEpisodePriorityQueries(sNum, eNum, epObj) {
+      const arShow = activeModalItem.arTitle || activeModalItem.enTitle || "";
+      const enShow = activeModalItem.enTitle || activeModalItem.arTitle || "";
+      const sPad = String(sNum).padStart(2, "0");
+      const ePad = String(eNum).padStart(2, "0");
+      const epEnTitle = epObj && epObj.enName ? epObj.enName : "";
+
+      if (isArabicOrTurkishWork(activeModalItem)) {
+        const sTag = (isContinuousEpisodesMode || sNum === 1) ? "" : ` الجزء ${sNum}`;
+        return [
+          { q: `برومو مسلسل ${arShow}${sTag} الحلقة ${eNum}`, tag: "إعلان / برومو الحلقة", maxSec: 210 },
+          { q: `اعلان ${arShow}${sTag} الحلقة ${eNum}`, tag: "إعلان / برومو الحلقة", maxSec: 210 },
+          { q: `مشهد مسلسل ${arShow}${sTag} الحلقة ${eNum}`, tag: "لقطة قصيرة من الحلقة", maxSec: 150 },
+          { q: `مقطع ${arShow} الحلقة ${eNum}`, tag: "لقطة قصيرة من الحلقة", maxSec: 150 }
+        ];
+      }
+
+      if (isContinuousEpisodesMode) {
+        return [
+          { q: `اعلان ${arShow} الحلقة ${eNum} مترجم`, tag: "إعلان الحلقة مترجم", maxSec: 210 },
+          { q: `${enShow} Episode ${eNum} preview`, tag: "إعلان / برومو الحلقة", maxSec: 210 },
+          { q: `${enShow} Episode ${eNum} clip`, tag: "لقطة قصيرة من الحلقة", maxSec: 150 }
+        ];
+      }
+
+      return [
+        { q: `اعلان ${arShow} الموسم ${sNum} الحلقة ${eNum} مترجم`, tag: "إعلان الحلقة مترجم", maxSec: 210 },
+        { q: `${enShow} S${sPad}E${ePad} promo`, tag: "إعلان / برومو الحلقة", maxSec: 210 },
+        { q: `${enShow} S${sPad}E${ePad} ${epEnTitle} clip`.trim(), tag: "لقطة قصيرة من الحلقة", maxSec: 150 }
+      ];
+    }
+
+    // محرك بحث متوازي فائق السرعة (يرسل لكل السيرفرات في نفس اللحظة وأول رد يشتغل فوراً)
+    const FAST_SEARCH_NODES = [
+      { type: "inv", url: "https://inv.nadeko.net" },
+      { type: "inv", url: "https://invidious.nerdvpn.de" },
+      { type: "inv", url: "https://invidious.privacyredirect.com" },
+      { type: "inv", url: "https://iv.ggtyler.dev" },
+      { type: "inv", url: "https://invidious.jing.rocks" },
+      { type: "piped", url: "https://pipedapi.kavin.rocks" },
+      { type: "piped", url: "https://pipedapi.adminforge.de" }
+    ];
+
+    function querySingleNodeFast(node, queryText, tag, maxSec) {
+      return new Promise((resolve, reject) => {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => { ctrl.abort(); reject("timeout"); }, 1800);
+
+        const endpoint = node.type === "inv"
+          ? `${node.url}/api/v1/search?q=${encodeURIComponent(queryText)}&type=video`
+          : `${node.url}/search?q=${encodeURIComponent(queryText)}&filter=videos`;
+
+        fetch(endpoint, { signal: ctrl.signal })
+          .then(r => r.json())
+          .then(data => {
+            clearTimeout(timer);
+            const rawList = node.type === "inv"
+              ? (Array.isArray(data) ? data : [])
+              : (data && Array.isArray(data.items) ? data.items : []);
+
+            const valid = [];
+            for (const v of rawList.slice(0, 6)) {
+              const vid = node.type === "inv"
+                ? v.videoId
+                : ((v.url || "").match(/v=([a-zA-Z0-9_-]{11})/) || [])[1];
+              const dur = node.type === "inv" ? (v.lengthSeconds || 0) : (v.duration || 0);
+
+              if (vid && /^[a-zA-Z0-9_-]{11}$/.test(vid)) {
+                // استبعاد الحلقات الكاملة الطويلة (أكثر من 4 دقائق) للتركيز على الإعلانات واللقطات القصيرة
+                if (dur > 0 && dur > maxSec) continue;
+                valid.push({ key: vid, tag });
+              }
+            }
+            if (valid.length > 0) resolve(valid);
+            else reject("empty");
+          })
+          .catch(() => { clearTimeout(timer); reject("err"); });
+      });
+    }
+
+    async function searchSingleQueryRace(qItem) {
+      try {
+        return await Promise.any(
+          FAST_SEARCH_NODES.map(node => querySingleNodeFast(node, qItem.q, qItem.tag, qItem.maxSec || 240))
+        );
+      } catch {
+        return [];
+      }
+    }
+
+    async function fetchOrderedYoutubeClips(priorityQueries) {
+      const cacheKey = priorityQueries.map(p => p.q).join("|");
+      if (ytSearchCache.has(cacheKey)) return ytSearchCache.get(cacheKey);
+      if (ytInFlightCache.has(cacheKey)) return ytInFlightCache.get(cacheKey);
+
+      const taskPromise = (async () => {
+        // تنفيذ جميع الاستعلامات بالتوازي في نفس اللحظة لسرعة فورية
+        const allGroups = await Promise.all(priorityQueries.map(qItem => searchSingleQueryRace(qItem)));
+        const seen = new Set();
+        const merged = [];
+        for (const group of allGroups) {
+          for (const clip of group) {
+            if (!seen.has(clip.key)) {
+              seen.add(clip.key);
+              merged.push(clip);
+            }
+          }
+        }
+        ytInFlightCache.delete(cacheKey);
+        if (merged.length > 0) ytSearchCache.set(cacheKey, merged);
+        return merged;
+      })();
+
+      ytInFlightCache.set(cacheKey, taskPromise);
+      return taskPromise;
+    }
+
     // محرك ترجمة رباعي مضمون على Safari للآيفون لترجمة جميع الأعمال والحلقات للعربية
     async function translateChunkToArabic(chunk) {
       if (!chunk || isMainlyArabic(chunk)) return chunk;
 
-      // 1. Google GTX Direct
       try {
         const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=${encodeURIComponent(chunk)}`;
         const gRes = await fetch(gUrl).then(r => r.json());
@@ -470,7 +635,6 @@
         }
       } catch {}
 
-      // 2. MyMemory API
       try {
         const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=en|ar`;
         const mmRes = await fetch(mmUrl).then(r => r.json());
@@ -480,7 +644,6 @@
         }
       } catch {}
 
-      // 3. Lingva Instances
       const lingvaHosts = ["https://lingva.ml", "https://lingva.garudalinux.org", "https://translate.plausibility.cloud"];
       for (const host of lingvaHosts) {
         try {
@@ -491,7 +654,6 @@
         } catch {}
       }
 
-      // 4. CORS Proxy fallback
       try {
         const target = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=${encodeURIComponent(chunk)}`;
         const proxyRes = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(target)}`).then(r => r.json());
@@ -563,87 +725,6 @@
       return null;
     }
 
-    // محرك جلب مقاطع YouTube فقط بالترتيب:
-    // 1) إعلان/مقطع مترجم -> 2) إعلان/برومو عادي -> 3) لقطة أكشن/مشهد قصير أقل من دقيقة
-    async function fetchOrderedYoutubeClips(priorityQueries) {
-      const cacheKey = priorityQueries.map(p => p.q).join("|");
-      if (ytSearchCache.has(cacheKey)) return ytSearchCache.get(cacheKey);
-
-      const found = [];
-      const seen = new Set();
-
-      const invHosts = [
-        "https://inv.nadeko.net",
-        "https://invidious.nerdvpn.de",
-        "https://invidious.privacyredirect.com",
-        "https://iv.ggtyler.dev",
-        "https://invidious.jing.rocks"
-      ];
-
-      const pipedHosts = [
-        "https://pipedapi.kavin.rocks",
-        "https://pipedapi.adminforge.de"
-      ];
-
-      for (const item of priorityQueries) {
-        if (found.length >= 8) break;
-        let queryGotResults = false;
-
-        // المحاولة عبر Invidious API
-        for (const host of invHosts) {
-          try {
-            const ctrl = new AbortController();
-            const timer = setTimeout(() => ctrl.abort(), 2400);
-            const data = await fetch(`${host}/api/v1/search?q=${encodeURIComponent(item.q)}&type=video`, { signal: ctrl.signal }).then(r => r.json());
-            clearTimeout(timer);
-            if (Array.isArray(data) && data.length > 0) {
-              for (const v of data.slice(0, 4)) {
-                if (v.videoId && /^[a-zA-Z0-9_-]{11}$/.test(v.videoId) && !seen.has(v.videoId)) {
-                  // إذا كان البحث عن لقطة قصيرة نفضل المقاطع الأقل من 90 ثانية أولاً
-                  if (item.shortOnly && v.lengthSeconds && v.lengthSeconds > 110) continue;
-                  seen.add(v.videoId);
-                  found.push({ key: v.videoId, tag: item.tag });
-                  queryGotResults = true;
-                }
-              }
-              if (queryGotResults) break;
-            }
-          } catch {}
-        }
-
-        // المحاولة عبر Piped API إذا لم يرد الأول
-        if (!queryGotResults) {
-          for (const pHost of pipedHosts) {
-            try {
-              const ctrl = new AbortController();
-              const timer = setTimeout(() => ctrl.abort(), 2400);
-              const res = await fetch(`${pHost}/search?q=${encodeURIComponent(item.q)}&filter=videos`, { signal: ctrl.signal }).then(r => r.json());
-              clearTimeout(timer);
-              const arr = res && Array.isArray(res.items) ? res.items : [];
-              if (arr.length > 0) {
-                for (const v of arr.slice(0, 4)) {
-                  const vidMatch = (v.url || "").match(/v=([a-zA-Z0-9_-]{11})/);
-                  const vid = vidMatch ? vidMatch[1] : null;
-                  if (vid && !seen.has(vid)) {
-                    if (item.shortOnly && v.duration && v.duration > 110) continue;
-                    seen.add(vid);
-                    found.push({ key: vid, tag: item.tag });
-                    queryGotResults = true;
-                  }
-                }
-                if (queryGotResults) break;
-              }
-            } catch {}
-          }
-        }
-      }
-
-      if (found.length > 0) {
-        ytSearchCache.set(cacheKey, found);
-      }
-      return found;
-    }
-
     function scrollToPlayerTop() {
       const box = document.getElementById("modalBoxScroll");
       const banner = document.getElementById("nowPlayingBanner");
@@ -651,7 +732,7 @@
       if (banner && typeof banner.scrollIntoView === "function") {
         banner.scrollIntoView({ behavior: "smooth", block: "start" });
       }
-      setTimeout(() => { if (box) box.scrollTop = 0; }, 140);
+      setTimeout(() => { if (box) box.scrollTop = 0; }, 120);
     }
 
     function applyTableZoom() {
@@ -777,7 +858,7 @@
       else list.unshift({
         id: item.id, mediaType, arTitle: item.arTitle || "", enTitle: item.enTitle || "",
         arOverview: item.arOverview || "", poster_path: item.poster_path || "",
-        backdrop_path: item.backdrop_path || "",
+        backdrop_path: item.backdrop_path || "", original_language: item.original_language || "",
         release_date: item.release_date || item.first_air_date || "", vote_average: item.vote_average || 0
       });
       setSavedList(list);
@@ -1040,7 +1121,6 @@
           baseUrl = `${BASE_URL}/search/${mediaType}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(currentQuery)}&include_adult=false`;
           if (year) baseUrl += mediaType === "movie" ? `&primary_release_year=${year}` : `&first_air_date_year=${year}`;
         } else if (isNewActive) {
-          // جلب كل فيلم جديد نزل أو مسلسل/حلقة جديدة نزلت حتى تاريخ اليوم
           if (mediaType === "movie") {
             baseUrl = `${BASE_URL}/discover/movie?api_key=${TMDB_API_KEY}&sort_by=primary_release_date.desc&primary_release_date.lte=${todayIso}&vote_count.gte=${isArabicOnly ? 1 : 15}&include_adult=false`;
           } else {
@@ -1212,7 +1292,7 @@
 
     async function fetchAllYoutubeVideos(endpointBase) {
       try {
-        const res = await fetch(`${endpointBase}?api_key=${TMDB_API_KEY}&include_video_language=ar,en,ja,fr,af,null`).then(r => r.json());
+        const res = await fetch(`${endpointBase}?api_key=${TMDB_API_KEY}&include_video_language=ar,en,tr,ja,fr,af,null`).then(r => r.json());
         const all = (res.results || []).filter(v => v.site === "YouTube" && v.key && /^[a-zA-Z0-9_-]{11}$/.test(v.key));
         const score = v => (v.iso_639_1 === "ar" ? 200 : 0) + (v.type === "Trailer" ? 100 : v.type === "Teaser" ? 80 : v.type === "Clip" ? 60 : 40) + (v.iso_639_1 === "en" ? 15 : 10);
         const map = new Map();
@@ -1228,7 +1308,6 @@
       ytPlayerInstance = null;
     }
 
-    // تشغيل تلقائي صامت: يبدأ بأول مقطع ويكتشف أي خطأ تلقائياً وينتقل للي بعده فوراً بدون تدخل منك
     function startAutoYoutubeQueue(queue, idx, token, label, isMainSeriesTrailer) {
       if (token !== activePlaybackToken) return;
       const videoContainer = document.getElementById("videoContainer");
@@ -1236,18 +1315,21 @@
 
       if (idx >= queue.length) {
         rotateBtn.style.display = "none";
+        document.getElementById("nowPlayingText").textContent = `🎬 ${label}`;
         const bgUrl = activeModalItem && (activeModalItem.backdrop_path || activeModalItem.poster_path)
           ? `${BACKDROP_BASE}${activeModalItem.backdrop_path || activeModalItem.poster_path}`
           : "";
-        const enName = activeModalItem ? (activeModalItem.enTitle || activeModalItem.arTitle || label) : label;
-        const ytDirectUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(enName + " " + label)}`;
+        const searchName = activeModalItem
+          ? (isArabicOrTurkishWork(activeModalItem) ? (activeModalItem.arTitle || activeModalItem.enTitle) : (activeModalItem.enTitle || activeModalItem.arTitle))
+          : label;
+        const ytDirectUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(searchName + " " + label)}`;
         const hasMainSeriesTrailer = activeModalItem && activeModalItem.mediaType === "tv" && activeSeriesMainVideos.length > 0 && !isMainSeriesTrailer;
 
         videoContainer.innerHTML = `
           <div class="video-fallback" style="${bgUrl ? `background-image:url('${bgUrl}')` : ""}">
-            <p style="font-weight:800; font-size:0.95rem; color:#fff;">🎬 اضغط لفتح المقطع مباشرة (${escapeHtml(label)})</p>
+            <p style="font-weight:800; font-size:0.95rem; color:#fff;">🎬 شاهد (${escapeHtml(label)})</p>
             <div class="fallback-actions">
-              <a class="fallback-yt-btn" href="${ytDirectUrl}" target="_blank" rel="noopener">▶ مشاهدة على YouTube</a>
+              <a class="fallback-yt-btn" href="${ytDirectUrl}" target="_blank" rel="noopener">▶ فتح على YouTube</a>
               ${hasMainSeriesTrailer ? `<button type="button" class="fallback-season-btn" onclick="playSeriesMainTrailer(true)">▶ إعلان العمل الرئيسي</button>` : ""}
             </div>
           </div>`;
@@ -1317,27 +1399,29 @@
       const videoContainer = document.getElementById("videoContainer");
       const label = opts.label || "الإعلان";
 
-      document.getElementById("nowPlayingText").textContent = `⏳ جاري تشغيل (${label})...`;
-      destroyCurrentPlayer();
       if (opts.scrollTop) scrollToPlayerTop();
+
+      // إذا وُجد فيديو رسمي فوري من TMDB شغّله فوراً بدون أي تأخير
+      if (tmdbVideos && tmdbVideos.length > 0 && (!opts.priorityQueries || opts.isMainSeriesTrailer)) {
+        startAutoYoutubeQueue(tmdbVideos, 0, token, label, !!opts.isMainSeriesTrailer);
+        return;
+      }
+
+      document.getElementById("nowPlayingText").textContent = `⚡ جاري تشغيل (${label})...`;
+      destroyCurrentPlayer();
+      videoContainer.innerHTML = `<div class="video-fallback">⚡ جاري جلب الإعلان أو اللقطة فوراً...</div>`;
 
       let finalQueue = [];
       if (opts.priorityQueries && opts.priorityQueries.length > 0) {
-        if (!tmdbVideos || tmdbVideos.length === 0) {
-          videoContainer.innerHTML = `<div class="video-fallback">⏳ جاري تجهيز الإعلان أو لقطة من العمل...</div>`;
-        }
         const searchedClips = await fetchOrderedYoutubeClips(opts.priorityQueries);
         if (token !== activePlaybackToken) return;
 
-        // الترتيب التلقائي:
-        // 1. إعلان مترجم
-        // 2. إعلانات TMDB الرسمية + إعلان عادي
-        // 3. لقطة أكشن / مشهد قصير أقل من دقيقة
-        const arTrailers = searchedClips.filter(c => c.tag === "إعلان مترجم");
-        const normalTrailers = searchedClips.filter(c => c.tag === "إعلان رسمي");
-        const actionClips = searchedClips.filter(c => c.tag === "لقطة أكشن قصيرة");
+        // دمج النتائج مع إعلان العمل الرئيسي كخيار احتياطي أخير حتى يشتغل الفيديو دائماً
+        const fallbackMain = (!opts.isMainSeriesTrailer && activeSeriesMainVideos.length > 0)
+          ? activeSeriesMainVideos.map(v => ({ ...v, tag: "إعلان العمل الرئيسي" }))
+          : [];
 
-        const merged = [...arTrailers, ...(tmdbVideos || []), ...normalTrailers, ...actionClips];
+        const merged = [...searchedClips, ...(tmdbVideos || []), ...fallbackMain];
         const uniqueMap = new Map();
         merged.forEach(v => { if (!uniqueMap.has(v.key)) uniqueMap.set(v.key, v); });
         finalQueue = Array.from(uniqueMap.values());
@@ -1373,9 +1457,13 @@
       updateModalSaveButton();
       renderModalUserRating();
       destroyCurrentPlayer();
-      document.getElementById("videoContainer").innerHTML = '<div class="video-fallback">⏳ جاري تحميل الإعلان...</div>';
+      document.getElementById("videoContainer").innerHTML = '<div class="video-fallback">⚡ جاري تحميل الإعلان...</div>';
       document.getElementById("trailerModal").classList.add("open");
       scrollToPlayerTop();
+
+      // تشغيل البحث عن الإعلان بالتوازي مع TMDB في نفس اللحظة لأقصى سرعة
+      const mainQueries = buildMainMediaQueries(item);
+      const preloadMainSearch = fetchOrderedYoutubeClips(mainQueries);
 
       ensureArabicText(item.arOverview).then(arStory => {
         if (activeModalItem && activeModalItem.id === item.id) {
@@ -1391,22 +1479,19 @@
         }
       });
 
-      const videos = await fetchAllYoutubeVideos(`${BASE_URL}/${item.mediaType}/${item.id}/videos`);
-      activeSeriesMainVideos = videos;
+      const [videos, searchedMain] = await Promise.all([
+        fetchAllYoutubeVideos(`${BASE_URL}/${item.mediaType}/${item.id}/videos`),
+        preloadMainSearch
+      ]);
 
-      const arName = item.arTitle || item.enTitle || "";
-      const enName = item.enTitle || item.arTitle || "";
-      const priorityQueries = [
-        { q: `اعلان ${arName} مترجم`, tag: "إعلان مترجم", shortOnly: false },
-        { q: `${enName} official trailer مترجم`, tag: "إعلان مترجم", shortOnly: false },
-        { q: `${enName} official trailer`, tag: "إعلان رسمي", shortOnly: false },
-        { q: `${enName} best action scene clip`, tag: "لقطة أكشن قصيرة", shortOnly: true }
-      ];
+      const combinedMainMap = new Map();
+      [...searchedMain, ...videos].forEach(v => { if (!combinedMainMap.has(v.key)) combinedMainMap.set(v.key, v); });
+      const readyMainList = Array.from(combinedMainMap.values());
+      activeSeriesMainVideos = readyMainList;
 
-      playFirstWorkingVideo(videos, {
+      playFirstWorkingVideo(readyMainList, {
         label: item.mediaType === "tv" ? "إعلان العمل الرئيسي" : "إعلان الفيلم",
-        isMainSeriesTrailer: true,
-        priorityQueries
+        isMainSeriesTrailer: true
       });
 
       if (item.mediaType === "tv") {
@@ -2211,34 +2296,26 @@
 
     function playSeriesMainTrailer(shouldScroll = false) {
       if (!activeModalItem) return;
-      const arName = activeModalItem.arTitle || activeModalItem.enTitle || "";
-      const enName = activeModalItem.enTitle || activeModalItem.arTitle || "";
       playFirstWorkingVideo(activeSeriesMainVideos, {
         label: "إعلان العمل الرئيسي",
         isMainSeriesTrailer: true,
         scrollTop: shouldScroll,
-        priorityQueries: [
-          { q: `اعلان ${arName} مترجم`, tag: "إعلان مترجم", shortOnly: false },
-          { q: `${enName} official trailer`, tag: "إعلان رسمي", shortOnly: false },
-          { q: `${enName} best action scene clip`, tag: "لقطة أكشن قصيرة", shortOnly: true }
-        ]
+        priorityQueries: buildMainMediaQueries(activeModalItem)
       });
     }
 
     async function playSeasonTrailer(shouldScroll = false) {
       if (!activeModalItem || !selectedSeasonNumber) return;
       if (shouldScroll) scrollToPlayerTop();
-      const videos = await fetchAllYoutubeVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${selectedSeasonNumber}/videos`);
-      const arName = activeModalItem.arTitle || activeModalItem.enTitle || "";
-      const enName = activeModalItem.enTitle || activeModalItem.arTitle || "";
-      playFirstWorkingVideo(videos, {
+      const queries = buildSeasonMediaQueries(activeModalItem, selectedSeasonNumber);
+      const [videos, searched] = await Promise.all([
+        fetchAllYoutubeVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${selectedSeasonNumber}/videos`),
+        fetchOrderedYoutubeClips(queries)
+      ]);
+      const combined = [...searched, ...videos];
+      playFirstWorkingVideo(combined, {
         label: `إعلان الموسم ${selectedSeasonNumber}`,
-        scrollTop: shouldScroll,
-        priorityQueries: [
-          { q: `اعلان ${arName} الموسم ${selectedSeasonNumber} مترجم`, tag: "إعلان مترجم", shortOnly: false },
-          { q: `${enName} Season ${selectedSeasonNumber} trailer`, tag: "إعلان رسمي", shortOnly: false },
-          { q: `${enName} Season ${selectedSeasonNumber} action scene clip`, tag: "لقطة أكشن قصيرة", shortOnly: true }
-        ]
+        scrollTop: shouldScroll
       });
     }
 
@@ -2249,42 +2326,24 @@
       const epLabel = isContinuousEpisodesMode
         ? `الحلقة ${eNum}`
         : `الموسم ${sNum} — الحلقة ${eNum}`;
-      document.getElementById("nowPlayingText").textContent = `⏳ جاري جلب إعلان أو لقطة (${epLabel})...`;
 
-      const videos = await fetchAllYoutubeVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${sNum}/episode/${eNum}/videos`);
       const priorityQueries = buildEpisodePriorityQueries(sNum, eNum, epObj);
+      const [videos, searched] = await Promise.all([
+        fetchAllYoutubeVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${sNum}/episode/${eNum}/videos`),
+        fetchOrderedYoutubeClips(priorityQueries)
+      ]);
 
-      playFirstWorkingVideo(videos, {
+      const fallbackMain = activeSeriesMainVideos.length > 0
+        ? activeSeriesMainVideos.map(v => ({ ...v, tag: "إعلان العمل الرئيسي" }))
+        : [];
+      const merged = [...searched, ...videos, ...fallbackMain];
+      const uniqueMap = new Map();
+      merged.forEach(v => { if (!uniqueMap.has(v.key)) uniqueMap.set(v.key, v); });
+
+      playFirstWorkingVideo(Array.from(uniqueMap.values()), {
         label: epLabel,
-        scrollTop: shouldScroll,
-        priorityQueries
+        scrollTop: shouldScroll
       });
-    }
-
-    // الأولوية الصارمة للحلقات:
-    // 1. إعلان الحلقة مترجم -> 2. إعلان/برومو الحلقة العادي -> 3. لقطة أكشن / مشهد مثير قصير من الحلقة
-    function buildEpisodePriorityQueries(sNum, eNum, epObj) {
-      const arShow = activeModalItem.arTitle || activeModalItem.enTitle || "";
-      const enShow = activeModalItem.enTitle || activeModalItem.arTitle || "";
-      const sPad = String(sNum).padStart(2, "0");
-      const ePad = String(eNum).padStart(2, "0");
-      const epEnTitle = epObj && epObj.enName ? epObj.enName : "";
-
-      if (isContinuousEpisodesMode) {
-        return [
-          { q: `اعلان ${arShow} الحلقة ${eNum} مترجم`, tag: "إعلان مترجم", shortOnly: false },
-          { q: `${enShow} Episode ${eNum} preview مترجم`, tag: "إعلان مترجم", shortOnly: false },
-          { q: `${enShow} Episode ${eNum} preview trailer`, tag: "إعلان رسمي", shortOnly: false },
-          { q: `${enShow} Episode ${eNum} action scene clip`, tag: "لقطة أكشن قصيرة", shortOnly: true }
-        ];
-      }
-
-      return [
-        { q: `اعلان ${arShow} الموسم ${sNum} الحلقة ${eNum} مترجم`, tag: "إعلان مترجم", shortOnly: false },
-        { q: `${enShow} S${sPad}E${ePad} promo مترجم`, tag: "إعلان مترجم", shortOnly: false },
-        { q: `${enShow} S${sPad}E${ePad} ${epEnTitle} promo trailer`.trim(), tag: "إعلان رسمي", shortOnly: false },
-        { q: `${enShow} S${sPad}E${ePad} action scene clip`, tag: "لقطة أكشن قصيرة", shortOnly: true }
-      ];
     }
 
     async function selectSeason(seasonNum) {
@@ -2304,6 +2363,9 @@
       pills.innerHTML = '<div style="color:var(--muted);">⏳ جاري تحميل الحلقات...</div>';
       document.getElementById("activeEpisodePanel").innerHTML = "";
 
+      // تجهيز إعلان الموسم في الخلفية فوراً بمجرد اختيار الموسم
+      fetchOrderedYoutubeClips(buildSeasonMediaQueries(activeModalItem, seasonNum));
+
       try {
         const [arS, enS] = await Promise.all([
           fetch(`${BASE_URL}/tv/${activeModalItem.id}/season/${seasonNum}?api_key=${TMDB_API_KEY}&language=ar-SA`).then(r => r.json()),
@@ -2321,6 +2383,11 @@
           };
         });
         renderEpisodePills();
+
+        // تجهيز أول 3 حلقات في الخلفية لتشتغل بلمح البصر عند الضغط عليها
+        currentSeasonEpisodes.slice(0, 3).forEach(ep => {
+          fetchOrderedYoutubeClips(buildEpisodePriorityQueries(seasonNum, ep.episode_number, ep));
+        });
       } catch { pills.innerHTML = '<div style="color:var(--muted);">تعذر تحميل الحلقات.</div>'; }
     }
 
@@ -2349,6 +2416,12 @@
       }
 
       playEpisodeTrailer(selectedSeasonNumber, epNum, true);
+
+      // تجهيز الحلقة التالية في الخلفية تلقائياً
+      const nextEp = currentSeasonEpisodes.find(e => e.episode_number === epNum + 1);
+      if (nextEp) {
+        fetchOrderedYoutubeClips(buildEpisodePriorityQueries(selectedSeasonNumber, nextEp.episode_number, nextEp));
+      }
 
       const my = getEpisodeRating(activeModalItem.id, selectedSeasonNumber, epNum);
       const siteRateTxt = ep.vote_average > 0 ? `IMDb ★ ${ep.vote_average.toFixed(1)}/10` : "التقييم: جديد";
