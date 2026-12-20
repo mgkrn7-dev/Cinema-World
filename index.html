@@ -130,6 +130,14 @@
     .video-fallback > * { position: relative; z-index: 2; }
     .fallback-season-btn { background: var(--primary); border: none; color: #fff; padding: 9px 16px; border-radius: 9px; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
 
+    .full-watch-special-btn {
+      width: 100%; background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border: 1px solid #34d399; color: #fff; padding: 13px 16px; border-radius: 12px;
+      font-size: 0.95rem; font-weight: 900; cursor: pointer; margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35); display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .full-watch-special-btn:hover { filter: brightness(1.08); }
+
     .modal-details { padding: 14px; }
     .modal-top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .modal-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.9rem; color: var(--accent); font-weight: 700; }
@@ -332,6 +340,7 @@
           <div class="modal-meta" id="modalMeta"></div>
           <button type="button" class="modal-save-btn" id="modalSaveBtn" onclick="toggleSaveCurrent()">+ حفظ في قائمتي</button>
         </div>
+        <div id="specialFullWatchBox"></div>
         <div class="personal-rating-box">
           <div class="personal-rating-top">
             <div><strong>⭐ تقييمك الشخصي:</strong> <span id="userRatingLabel" style="color:var(--accent);">لم تقم بالتقييم بعد</span></div>
@@ -400,7 +409,6 @@
   <div class="toast-msg" id="toastMsg">✅ تم بنجاح</div>
 
   <script>
-    // تحميل مشغل يوتيوب الرسمي لاكتشاف أي فيديو محظور في بلدك تلقائياً والقفز للي بعده
     let ytApiReady = false;
     let activeYtPlayer = null;
     (function loadYoutubeIframeApi() {
@@ -422,6 +430,15 @@
     const STORAGE_LIST_KEY = "cinema_world_saved_list_v1";
     const STORAGE_RATINGS_KEY = "cinema_world_user_ratings_v1";
     const STORAGE_EP_RATINGS_KEY = "cinema_world_ep_ratings_v1";
+
+    // مقاطع المشاهدة الكاملة المضافة يدوياً للأعمال المحددة
+    const CUSTOM_FULL_WATCH_VIDEOS = {
+      "tv_63914": {
+        videoId: "DP0UWbzOSpY",
+        btnLabel: "▶ مشاهدة المسلسل كامل (3 حلقات في مقطع واحد)",
+        bannerLabel: "مشاهدة المسلسل كامل (3 حلقات في مقطع واحد)"
+      }
+    };
 
     let currentTab = "movie", arabicMediaType = "movie", isBestActive = false, isNewActive = false;
     let currentPage = 1, totalPages = 1, totalResults = 0;
@@ -546,7 +563,8 @@
       "tv_4607": 8.3, "tv_1402": 8.1, "tv_124364": 7.8, "tv_47892": 8.1, "tv_13916": 8.9,
       "tv_46298": 9.0, "tv_85937": 8.6, "tv_95479": 8.5, "tv_12971": 8.8, "tv_46260": 8.4,
       "tv_30983": 8.5, "tv_30984": 8.2, "tv_65930": 8.2, "tv_76479": 8.7, "tv_1412": 7.5,
-      "tv_60735": 7.5, "tv_71446": 8.2, "tv_63174": 8.1, "tv_44217": 8.5, "tv_1100": 8.3
+      "tv_60735": 7.5, "tv_71446": 8.2, "tv_63174": 8.1, "tv_44217": 8.5, "tv_1100": 8.3,
+      "tv_63914": 7.9
     };
 
     const PINNED_EXACT_WORK = {
@@ -634,12 +652,10 @@
         .trim();
     }
 
-    // مطابقة صارمة 100% لعنوان الفيديو تمنع أي مسلسل آخر أو كرتون (مثل Ben 10) وترتب: إعلان ثم برومو ثم لقطة
     function scoreVideoRelevance(rawTitle, meta) {
       const titleNorm = normalizeForStrictMatch(rawTitle);
       if (!titleNorm) return -999;
 
-      // استبعاد أي مراجعات أو تريلر مزيف أو ملخصات أو كرتون غير مرتبط
       const bannedWords = [
         "reaction", "review", "explained", "ending explained", "breakdown", "recap",
         "fan made", "fan-made", "concept trailer", "parody", "full episode", "full movie",
@@ -653,14 +669,11 @@
       const enShowNorm = normalizeForStrictMatch(meta.enShow);
       const arShowNorm = normalizeForStrictMatch(meta.arShow);
 
-      // التحقق الصارم من اسم المسلسل كاملاً
       let matchesShow = false;
       if (enShowNorm.length >= 2) {
-        // إذا كان اسم المسلسل أكثر من كلمة، لازم العبارة الكاملة تكون موجودة بالترتيب الصحيح!
         if (enShowNorm.includes(" ")) {
           matchesShow = titleNorm.includes(enShowNorm);
         } else {
-          // كلمة واحدة مثل Dexter أو From أو Lost: لازم تطابق ككلمة مستقلة
           const wordRegex = new RegExp(`(^|\\s)${enShowNorm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\s|$)`);
           matchesShow = wordRegex.test(titleNorm);
         }
@@ -669,12 +682,10 @@
         matchesShow = titleNorm.includes(arShowNorm);
       }
 
-      // رفض قاطع لأي فيديو لا يحتوي على اسم المسلسل الصحيح بالضبط
       if (!matchesShow) return -999;
 
       let score = 200;
 
-      // إذا كنا نبحث عن حلقة محددة: لازم يطابق رقم الحلقة أو اسم الحلقة الحقيقي
       if (meta.epNum) {
         const s = meta.sNum || 1;
         const e = meta.epNum;
@@ -706,16 +717,11 @@
           return -999;
         }
       } else {
-        // إعلان العمل العام: استبعاد مقاطع الحلقات الفردية
         if (/\bs\d{1,2}e\d{1,2}\b/.test(titleNorm) || /\bepisode\s+\d+\b/.test(titleNorm)) {
           score -= 150;
         }
       }
 
-      // ترتيب الأولوية الصارم الذي طلبته:
-      // 1. إعلان رسمي (Trailer) أولاً
-      // 2. برومو (Promo / Teaser / Preview) ثانياً
-      // 3. لقطة قصيرة (Clip / Scene) ثالثاً
       if (titleNorm.includes("official trailer") || titleNorm.includes("trailer") || titleNorm.includes("اعلان")) {
         score += 150;
       } else if (titleNorm.includes("promo") || titleNorm.includes("preview") || titleNorm.includes("teaser") || titleNorm.includes("برومو") || titleNorm.includes("تشويقي")) {
@@ -811,7 +817,6 @@
         ];
       }
 
-      // ترتيب صارم: إعلان ← برومو ← لقطة قصيرة
       const queries = [
         { q: `"${enShow}" S${sPad}E${ePad} trailer`, tag: `إعلان S${sNum} E${eNum}`, isClip: false, meta },
         { q: `اعلان ${arShow} الموسم ${sNum} الحلقة ${eNum} مترجم`, tag: `إعلان S${sNum} E${eNum} مترجم`, isClip: false, meta },
@@ -2064,12 +2069,40 @@
       activeYtPlayer = null;
     }
 
+    function playCustomFullWatchVideo(workKey) {
+      const cfg = CUSTOM_FULL_WATCH_VIDEOS[workKey];
+      if (!cfg) return;
+      activePlaybackToken++;
+      const token = activePlaybackToken;
+      scrollToPlayerTop();
+      const videoContainer = document.getElementById("videoContainer");
+      const rotateBtn = document.getElementById("rotateFsBtn");
+      document.getElementById("nowPlayingText").textContent = `🎬 ${cfg.bannerLabel}`;
+      rotateBtn.style.display = "inline-block";
+
+      destroyActiveYtPlayer();
+      if (window.YT && window.YT.Player) {
+        videoContainer.innerHTML = `<div id="ytPlayerTarget"></div>`;
+        activeYtPlayer = new window.YT.Player("ytPlayerTarget", {
+          videoId: cfg.videoId,
+          playerVars: { autoplay: 1, rel: 0, playsinline: 1, fs: 1, hl: "ar" },
+          events: {
+            onReady: (e) => {
+              if (token !== activePlaybackToken) return;
+              try { e.target.playVideo(); } catch {}
+            }
+          }
+        });
+      } else {
+        videoContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${cfg.videoId}?autoplay=1&rel=0&playsinline=1&fs=1&hl=ar" title="${escapeHtml(cfg.bannerLabel)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      }
+    }
+
     function startAutoMultiSourceQueue(queue, idx, token, label, isMainSeriesTrailer, allowMainFallback = true) {
       if (token !== activePlaybackToken) return;
       const videoContainer = document.getElementById("videoContainer");
       const rotateBtn = document.getElementById("rotateFsBtn");
 
-      // تخطي أي فيديو سبق وثبت أنه مقفول جغرافياً في بلدك
       while (idx < queue.length && blockedVideoKeys.has(`${queue[idx].site}_${queue[idx].key}`)) {
         idx++;
       }
@@ -2112,7 +2145,6 @@
         return;
       }
 
-      // تشغيل يوتيوب عبر YT.Player الرسمي لاكتشاف الحظر الجغرافي (Geo-block) فوراً والانتقال للتالي تلقائياً!
       destroyActiveYtPlayer();
       videoContainer.innerHTML = `<div id="ytPlayerTarget"></div>`;
 
@@ -2149,14 +2181,12 @@
                 try { e.target.playVideo(); } catch {}
               },
               onStateChange: (e) => {
-                // 1 = PLAYING, 3 = BUFFERING -> الفيديو شغال وغير مقفول في بلدك
                 if (e.data === 1 || e.data === 3) {
                   settled = true;
                   clearTimeout(fallbackTimer);
                 }
               },
               onError: () => {
-                // يلتقط أي حظر جغرافي في بلدك (101/150) أو حذف (100) ويقفز فوراً للتريلر التالي
                 if (token !== activePlaybackToken) return;
                 settled = true;
                 clearTimeout(fallbackTimer);
@@ -2166,7 +2196,6 @@
             }
           });
         } else {
-          // في حال لم يكتمل تحميل سكربت YT بعد نستخدم iframe مؤقتاً مع محاولة بعد 400ms
           const extra = `${item.start ? `&start=${item.start}` : ""}${item.end ? `&end=${item.end}` : ""}`;
           videoContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.key}?autoplay=1&rel=0&playsinline=1&fs=1&hl=ar${extra}" title="${escapeHtml(label)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
         }
@@ -2244,6 +2273,15 @@
       document.getElementById("playSelectedSeasonBtn").style.display = "none";
       document.getElementById("btnGraphGlobal").classList.add("active");
       document.getElementById("btnGraphPersonal").classList.remove("active");
+
+      const workKey = `${item.mediaType}_${item.id}`;
+      const specialBox = document.getElementById("specialFullWatchBox");
+      if (CUSTOM_FULL_WATCH_VIDEOS[workKey]) {
+        const cfg = CUSTOM_FULL_WATCH_VIDEOS[workKey];
+        specialBox.innerHTML = `<button type="button" class="full-watch-special-btn" onclick="playCustomFullWatchVideo('${workKey}')">${escapeHtml(cfg.btnLabel)}</button>`;
+      } else {
+        specialBox.innerHTML = "";
+      }
 
       updateModalSaveButton();
       renderModalUserRating();
