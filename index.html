@@ -77,7 +77,6 @@
     .media-grid { max-width: 1380px; margin: 0 auto; padding: 8px 16px 36px; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
     .media-grid.rated-showcase-grid { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 18px; }
 
-    /* بطاقة التقييم الفخمة المطابقة لصورة النشر */
     .rated-showcase-card {
       background: linear-gradient(135deg, #0b0d13 0%, #161b29 100%);
       border: 1.5px solid #262d40;
@@ -186,6 +185,17 @@
       font-size: 0.88rem;
       font-weight: 800;
     }
+    .rated-showcase-global.cwd-global {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(229, 9, 20, 0.22);
+      color: #ff4d57;
+      border: 1.5px solid #e50914;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-weight: 900;
+      direction: ltr;
+    }
     .rated-showcase-footer {
       border-top: 1px solid rgba(255,255,255,0.06);
       padding-top: 8px;
@@ -204,7 +214,6 @@
     .new-release-badge { position: absolute; bottom: 10px; right: 10px; background: linear-gradient(135deg, #e50914, #b91c1c); color: #ffffff; padding: 3px 9px; border-radius: 8px; font-size: 0.76rem; font-weight: 900; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,0.6); }
     .media-type-pill { position: absolute; bottom: 10px; right: 10px; background: rgba(29, 78, 216, 0.94); color: #fff; padding: 3px 8px; border-radius: 7px; font-size: 0.74rem; font-weight: 800; z-index: 2; }
     .rating-badge { position: absolute; top: 10px; right: 10px; background: rgba(11,13,19,0.94); color: var(--accent); padding: 4px 8px; border-radius: 8px; font-size: 0.74rem; font-weight: 900; border: 1px solid rgba(245,197,24,0.55); z-index: 2; max-width: 72%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .rating-badge.cw-badge { background: linear-gradient(135deg, rgba(229,9,20,0.95), rgba(153,27,27,0.95)); color: #fff; border-color: #f5c518; }
     .rating-badge.no-rate { color: var(--muted); border-color: var(--border); font-size: 0.74rem; }
     .user-rating-pill { position: absolute; bottom: 40px; right: 10px; background: rgba(16,185,129,0.95); color: #fff; padding: 3px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; z-index: 2; }
     .year-badge { position: absolute; top: 10px; left: 10px; background: rgba(229,9,20,0.92); color: #fff; padding: 3px 8px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; z-index: 2; }
@@ -270,7 +279,17 @@
     .modal-top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .modal-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.9rem; color: var(--accent); font-weight: 700; align-items: center; }
     .imdb-pill { background: #f5c518; color: #000; padding: 3px 9px; border-radius: 6px; font-weight: 900; font-size: 0.85rem; }
-    .cw-pill { background: linear-gradient(135deg, #e50914, #b91c1c); color: #fff; border: 1px solid #f5c518; padding: 3px 10px; border-radius: 6px; font-weight: 900; font-size: 0.85rem; }
+    .cwd-pill {
+      background: rgba(229, 9, 20, 0.22);
+      color: #ff4d57;
+      border: 1.5px solid #e50914;
+      padding: 3px 10px;
+      border-radius: 7px;
+      font-weight: 900;
+      font-size: 0.86rem;
+      direction: ltr;
+      letter-spacing: 0.3px;
+    }
     .modal-save-btn { background: var(--bg); border: 1px solid var(--border); color: #fff; padding: 8px 15px; border-radius: 10px; font-weight: 700; cursor: pointer; }
     .modal-save-btn.saved { background: var(--primary); border-color: var(--primary); }
     .personal-rating-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
@@ -594,7 +613,7 @@
         vote_average: 7.6,
         vote_count: 99999,
         popularity: 9999,
-        cwCustomRating: "7.6/10",
+        cwCustomRating: "7.6",
         fullMovieVideoId: "97qV42lUZVc",
         customTweetTrailer: {
           user: "ccnewss",
@@ -1491,7 +1510,7 @@
     }
 
     function getDisplayScore(item, mediaType) {
-      if (item && item.isCustomMovie) return item.cwCustomRating || "7.6/10";
+      if (item && item.isCustomMovie) return item.cwCustomRating || "7.6";
       const val = getEffectiveNumericScore(item, mediaType);
       return val > 0 ? val.toFixed(1) : "لا يوجد";
     }
@@ -2106,7 +2125,7 @@
         const verdictText = getArabicRatingVerdict(myScoreVal);
 
         const globalLine = isCwCustom
-          ? `تقييم عالم السينما ${mergedItem.cwCustomRating || "7.6/10"}`
+          ? `CWD ★ ${mergedItem.cwCustomRating || "7.6"}`
           : (isEp
             ? `IMDb ★ ${entry.episodeGlobalScore > 0 ? Number(entry.episodeGlobalScore).toFixed(1) + " / 10" : "لا يوجد"}`
             : `IMDb ★ ${getDisplayScore(mergedItem, entry.mediaType) === "لا يوجد" ? "لا يوجد" : getDisplayScore(mergedItem, entry.mediaType) + " / 10"}`);
@@ -2133,7 +2152,7 @@
                 <div class="rated-showcase-verdict">${verdictText}</div>
               </div>
 
-              <div class="rated-showcase-global" data-rated-global="${entry.uid}">${escapeHtml(globalLine)}</div>
+              <div class="rated-showcase-global ${isCwCustom ? "cwd-global" : ""}" data-rated-global="${entry.uid}">${escapeHtml(globalLine)}</div>
             </div>
           </div>
           <div class="rated-showcase-footer">عالم السينما • Cinema World</div>
@@ -2479,9 +2498,9 @@
         const saved = isItemSaved(item.id, mediaType);
         const posterUrl = getItemPosterUrl(item, title || "No Poster");
 
-        const badgeText = isCwCustom
-          ? `تقييم عالم السينما ${siteRating}`
-          : (hasRealScore ? `IMDb ★ ${siteRating}` : "جديد");
+        const topRightBadgeHtml = isCwCustom
+          ? ""
+          : `<span class="rating-badge ${hasRealScore ? "" : "no-rate"}" data-imdb-badge="${mediaType}_${item.id}">${hasRealScore ? `IMDb ★ ${siteRating}` : "جديد"}</span>`;
 
         const card = document.createElement("div");
         card.className = "card";
@@ -2490,7 +2509,7 @@
           <div class="poster-wrap">
             <img src="${posterUrl}" class="${isCwCustom ? "hd-enhanced" : ""}" alt="${escapeHtml(title)}" loading="lazy" />
             <span class="year-badge">${year}</span>
-            <span class="rating-badge ${isCwCustom ? "cw-badge" : (hasRealScore ? "" : "no-rate")}" data-imdb-badge="${mediaType}_${item.id}">${badgeText}</span>
+            ${topRightBadgeHtml}
             ${showRank ? `<span class="rank-badge">#${startRank + idx + 1}</span>` : ""}
             ${showNewBadge ? `<span class="new-release-badge">جديد 🔥</span>` : ""}
             ${showMediaTypeBadge ? `<span class="media-type-pill">${mediaType === "tv" ? "مسلسل" : "فيلم"}</span>` : ""}
@@ -2787,7 +2806,7 @@
 
       document.getElementById("modalTitle").textContent = displayTitle;
       document.getElementById("modalMeta").innerHTML = isCwCustom
-        ? `<span>📅 الإصدار: ${dateStr}</span> • <span class="cw-pill">تقييم عالم السينما ${item.cwCustomRating || "7.6/10"}</span>`
+        ? `<span>📅 الإصدار: ${dateStr}</span> • <span class="cwd-pill">CWD ★ ${item.cwCustomRating || "7.6"}</span>`
         : `<span>📅 الإصدار: ${dateStr}</span> • <span class="imdb-pill">IMDb ★ ${ratingText}</span>`;
 
       document.getElementById("modalOverview").textContent = isCwCustom ? item.arOverview : "⏳ جاري ترجمة القصة للعربية...";
@@ -3353,13 +3372,26 @@
       ctx.font = "bold 18px Tahoma, Arial";
       ctx.fillText(getArabicRatingVerdict(myScore), boxX + 18, boxY + 78);
 
-      ctx.textAlign = "right";
-      ctx.fillStyle = "#facc15";
-      ctx.font = "bold 15px Tahoma, Arial";
-      const footerScoreLine = isCwCustom
-        ? `تقييم عالم السينما ${activeModalItem.cwCustomRating || "7.6/10"}`
-        : `IMDb ★ ${globalScore === "لا يوجد" ? "لا يوجد" : globalScore + " / 10"}`;
-      ctx.fillText(footerScoreLine, textRightX, 312);
+      if (isCwCustom) {
+        const cwdText = `CWD ★ ${activeModalItem.cwCustomRating || "7.6"}`;
+        const badgeW = 136, badgeH = 30;
+        const badgeX = textRightX - badgeW, badgeY = 290;
+        fillRoundRect(ctx, badgeX, badgeY, badgeW, badgeH, 8, "rgba(229, 9, 20, 0.25)");
+        ctx.strokeStyle = "#e50914";
+        ctx.lineWidth = 1.5;
+        drawRoundRect(ctx, badgeX, badgeY, badgeW, badgeH, 8);
+        ctx.stroke();
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#ff4d57";
+        ctx.font = "bold 15px Tahoma, Arial";
+        ctx.fillText(cwdText, badgeX + badgeW / 2, badgeY + 21);
+      } else {
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#facc15";
+        ctx.font = "bold 15px Tahoma, Arial";
+        ctx.fillText(`IMDb ★ ${globalScore === "لا يوجد" ? "لا يوجد" : globalScore + " / 10"}`, textRightX, 312);
+      }
 
       ctx.fillStyle = "#6b7280";
       ctx.font = "bold 13px Tahoma, Arial";
