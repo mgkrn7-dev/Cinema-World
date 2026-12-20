@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>سينما وورلد | مكتبة الأفلام والمسلسلات والممثلين والأنمي (1970 - 2026)</title>
-  <meta name="description" content="استكشف وقيّم آلاف الأفلام والمسلسلات العالمية والعربية والممثلين والأنمي بتقييمات IMDb وجدول الحلقات والمواسم." />
+  <title>عالم السينما | Cinema World - مكتبة الأفلام والمسلسلات والممثلين والأنمي (1970 - 2026)</title>
+  <meta name="description" content="عالم السينما (Cinema World) - استكشف وقيّم آلاف الأفلام والمسلسلات العالمية والعربية والممثلين والأنمي بتقييمات IMDb وجدول الحلقات والمواسم." />
   <meta name="google-site-verification" content="44l26ogbKjO5-W_XaSzMSNGSese-FUbwCMXSPp1_L8g" />
   <style>
     :root {
@@ -236,7 +236,7 @@
 <body>
   <header>
     <div class="nav-container">
-      <div class="logo" onclick="resetAll()"><span>▶</span> سينما وورلد</div>
+      <div class="logo" onclick="resetAll()"><span>▶</span> عالم السينما</div>
       <div class="type-tabs">
         <button type="button" class="tab-btn active" id="tab-movie" onclick="switchType('movie')">🎬 الأفلام</button>
         <button type="button" class="tab-btn" id="tab-tv" onclick="switchType('tv')">📺 المسلسلات</button>
@@ -2316,7 +2316,6 @@
         }
       });
 
-      // إذا كان المسلسل له مقطع كامل مخصص، شغّله فوراً في المشغل عند الفتح!
       if (customFullCfg) {
         playCustomFullWatchVideo(customFullCfg, false);
       } else {
@@ -2670,7 +2669,7 @@
       ctx.fillStyle = "#ffffff";
       ctx.font = "bold 20px Tahoma, Arial";
       ctx.textAlign = "center";
-      const shortT = (title || "سينما").slice(0, 18);
+      const shortT = (title || "عالم السينما").slice(0, 18);
       ctx.fillText(shortT, x + w / 2, y + h / 2 - 10, w - 20);
       if (year) {
         ctx.fillStyle = "#facc15";
@@ -2823,7 +2822,7 @@
       ctx.fillStyle = "#6b7280";
       ctx.font = "bold 13px Tahoma, Arial";
       ctx.textAlign = "center";
-      ctx.fillText("سينما وورلد • mgkrn7-dev.github.io/Cinema-World", canvasW / 2, canvasH - 30);
+      ctx.fillText("عالم السينما • Cinema World", canvasW / 2, canvasH - 30);
 
       shareCanvasImage(canvas, "movie-rating.png", `تقييمي لـ ${arTitle}: ${myScore}/10`);
     }
@@ -2895,9 +2894,9 @@
       ctx.fillStyle = "#6b7280";
       ctx.font = "bold 12px Tahoma, Arial";
       ctx.textAlign = "center";
-      ctx.fillText("سينما وورلد • mgkrn7-dev.github.io/Cinema-World", canvasW / 2, canvasH - 16);
+      ctx.fillText("عالم السينما • Cinema World", canvasW / 2, canvasH - 16);
 
-      shareCanvasImage(canvas, "my-cinema-ratings.png", "قائمتي وتقييماتي في سينما وورلد");
+      shareCanvasImage(canvas, "my-cinema-ratings.png", "قائمتي وتقييماتي في عالم السينما");
     }
 
     async function publishCurrentRatings() {
@@ -2970,7 +2969,7 @@
         const gridStartX = pad + sideW + 20;
         ctx.fillStyle = "#9ca3af";
         ctx.font = "bold 12px Tahoma, Arial";
-        ctx.fillText(graphMode === "personal" ? "Custom ratings • سينما وورلد" : "IMDb ratings • سينما وورلد", gridStartX, 34);
+        ctx.fillText(graphMode === "personal" ? "Custom ratings • عالم السينما" : "IMDb ratings • عالم السينما", gridStartX, 34);
 
         const legendItems = [
           { c: "#1d9bf0", t: "9.5+" }, { c: "#10b981", t: "8.8+" }, { c: "#4ade80", t: "8.0+" },
@@ -3068,7 +3067,7 @@
       const gridStartX = pad + sideW + 18;
       ctx.fillStyle = "#9ca3af";
       ctx.font = "bold 12px Tahoma, Arial";
-      ctx.fillText(graphMode === "personal" ? "Custom ratings • سينما وورلد" : "IMDb ratings • سينما وورلد", gridStartX, 34);
+      ctx.fillText(graphMode === "personal" ? "Custom ratings • عالم السينما" : "IMDb ratings • عالم السينما", gridStartX, 34);
 
       const legendItems = [
         { c: "#1d9bf0", t: "9.5+" }, { c: "#10b981", t: "8.8+" }, { c: "#4ade80", t: "8.0+" },
