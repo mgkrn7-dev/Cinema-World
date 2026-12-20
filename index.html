@@ -433,12 +433,27 @@
 
     // مقاطع المشاهدة الكاملة المضافة يدوياً للأعمال المحددة
     const CUSTOM_FULL_WATCH_VIDEOS = {
-      "tv_63914": {
+      "and_then_there_were_none": {
         videoId: "DP0UWbzOSpY",
         btnLabel: "▶ مشاهدة المسلسل كامل (3 حلقات في مقطع واحد)",
         bannerLabel: "مشاهدة المسلسل كامل (3 حلقات في مقطع واحد)"
       }
     };
+
+    function getCustomFullWatchConfig(item) {
+      if (!item) return null;
+      const en = (item.enTitle || item.original_title || item.original_name || "").toLowerCase().trim();
+      const ar = (item.arTitle || "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").trim();
+      if (
+        item.id === 63914 ||
+        en.includes("and then there were none") ||
+        ar.includes("ثم لم يبق احد") ||
+        ar.includes("ثم لم يبقي احد")
+      ) {
+        return CUSTOM_FULL_WATCH_VIDEOS["and_then_there_were_none"];
+      }
+      return null;
+    }
 
     let currentTab = "movie", arabicMediaType = "movie", isBestActive = false, isNewActive = false;
     let currentPage = 1, totalPages = 1, totalResults = 0;
@@ -2069,12 +2084,11 @@
       activeYtPlayer = null;
     }
 
-    function playCustomFullWatchVideo(workKey) {
-      const cfg = CUSTOM_FULL_WATCH_VIDEOS[workKey];
+    function playCustomFullWatchVideo(cfg, shouldScroll = true) {
       if (!cfg) return;
       activePlaybackToken++;
       const token = activePlaybackToken;
-      scrollToPlayerTop();
+      if (shouldScroll) scrollToPlayerTop();
       const videoContainer = document.getElementById("videoContainer");
       const rotateBtn = document.getElementById("rotateFsBtn");
       document.getElementById("nowPlayingText").textContent = `🎬 ${cfg.bannerLabel}`;
@@ -2274,23 +2288,19 @@
       document.getElementById("btnGraphGlobal").classList.add("active");
       document.getElementById("btnGraphPersonal").classList.remove("active");
 
-      const workKey = `${item.mediaType}_${item.id}`;
+      const customFullCfg = getCustomFullWatchConfig(item);
       const specialBox = document.getElementById("specialFullWatchBox");
-      if (CUSTOM_FULL_WATCH_VIDEOS[workKey]) {
-        const cfg = CUSTOM_FULL_WATCH_VIDEOS[workKey];
-        specialBox.innerHTML = `<button type="button" class="full-watch-special-btn" onclick="playCustomFullWatchVideo('${workKey}')">${escapeHtml(cfg.btnLabel)}</button>`;
+      if (customFullCfg) {
+        specialBox.innerHTML = `<button type="button" class="full-watch-special-btn" id="triggerFullWatchBtn">${escapeHtml(customFullCfg.btnLabel)}</button>`;
+        document.getElementById("triggerFullWatchBtn").onclick = () => playCustomFullWatchVideo(customFullCfg, true);
       } else {
         specialBox.innerHTML = "";
       }
 
       updateModalSaveButton();
       renderModalUserRating();
-      document.getElementById("videoContainer").innerHTML = '<div class="video-fallback">⚡ جاري تحميل الإعلان من جميع المصادر...</div>';
       document.getElementById("trailerModal").classList.add("open");
       scrollToPlayerTop();
-
-      const mainQueries = buildMainMediaQueries(item);
-      const preloadMainSearch = fetchOrderedMultiSourceClips(mainQueries);
 
       ensureArabicText(item.arOverview).then(arStory => {
         if (activeModalItem && activeModalItem.id === item.id) {
@@ -2306,9 +2316,17 @@
         }
       });
 
+      // إذا كان المسلسل له مقطع كامل مخصص، شغّله فوراً في المشغل عند الفتح!
+      if (customFullCfg) {
+        playCustomFullWatchVideo(customFullCfg, false);
+      } else {
+        document.getElementById("videoContainer").innerHTML = '<div class="video-fallback">⚡ جاري تحميل الإعلان من جميع المصادر...</div>';
+      }
+
+      const mainQueries = buildMainMediaQueries(item);
       const [tmdbVideos, searchedMain] = await Promise.all([
         fetchAllTmdbVideos(`${BASE_URL}/${item.mediaType}/${item.id}/videos`),
-        preloadMainSearch
+        fetchOrderedMultiSourceClips(mainQueries)
       ]);
 
       const combinedMainMap = new Map();
@@ -2321,10 +2339,12 @@
       const readyMainList = Array.from(combinedMainMap.values());
       activeSeriesMainVideos = readyMainList;
 
-      playFirstWorkingVideo(readyMainList, {
-        label: item.mediaType === "tv" ? "إعلان العمل الرئيسي" : "إعلان الفيلم",
-        isMainSeriesTrailer: true
-      });
+      if (!customFullCfg) {
+        playFirstWorkingVideo(readyMainList, {
+          label: item.mediaType === "tv" ? "إعلان العمل الرئيسي" : "إعلان الفيلم",
+          isMainSeriesTrailer: true
+        });
+      }
 
       if (item.mediaType === "tv") {
         try {
