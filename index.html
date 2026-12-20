@@ -426,11 +426,18 @@
     let selectedActor = null;
     let actorAllCredits = [];
     let actorCreditFilter = "all";
+    let actorsSavedState = {
+      actorsList: [],
+      page: 1,
+      totalPages: 1,
+      query: "",
+      scrollY: 0
+    };
 
     const translationCache = new Map();
     const liveImdbCache = new Map();
-    const ytSearchCache = new Map();
-    const ytInFlightCache = new Map();
+    const multiVideoSearchCache = new Map();
+    const multiVideoInFlightCache = new Map();
 
     const ACTOR_ARABIC_NAMES = {
       "Leonardo DiCaprio": "ليوناردو دي كابريو",
@@ -606,39 +613,45 @@
       const arName = item.arTitle || item.enTitle || "";
       const enName = item.enTitle || item.arTitle || "";
       const typeWordAr = item.mediaType === "tv" ? "مسلسل" : "فيلم";
+      const netName = (item.networks && item.networks[0] && item.networks[0].name) ? item.networks[0].name : "";
 
       if (isArabicOrTurkishWork(item)) {
         return [
-          { q: `اعلان ${typeWordAr} ${arName}`, tag: "إعلان رسمي", allowClipFallback: true },
-          { q: `برومو ${typeWordAr} ${arName}`, tag: "برومو رسمي", allowClipFallback: true },
-          { q: `تتر ${typeWordAr} ${arName}`, tag: "تتر / مقدمة العمل", allowClipFallback: true },
-          { q: `مشهد من ${typeWordAr} ${arName}`, tag: "لقطة قصيرة", allowClipFallback: true }
+          { q: `اعلان ${typeWordAr} ${arName}`, tag: "إعلان رسمي", isClip: false, allowShortCut: true },
+          { q: `برومو ${typeWordAr} ${arName}`, tag: "برومو رسمي", isClip: false, allowShortCut: true },
+          { q: `مشهد من ${typeWordAr} ${arName}`, tag: "لقطة قصيرة", isClip: true, allowShortCut: true }
         ];
       }
 
-      return [
-        { q: `اعلان ${arName} مترجم`, tag: "إعلان مترجم", allowClipFallback: true },
-        { q: `${enName} official trailer`, tag: "إعلان رسمي", allowClipFallback: true },
-        { q: `${enName} scene clip`, tag: "لقطة قصيرة", allowClipFallback: true }
+      const list = [
+        { q: `اعلان ${arName} مترجم`, tag: "إعلان مترجم", isClip: false, allowShortCut: true },
+        { q: `${enName} ${netName} official trailer`.trim(), tag: netName ? `إعلان (${netName})` : "إعلان رسمي", isClip: false, allowShortCut: true },
+        { q: `${enName} official trailer`, tag: "إعلان رسمي", isClip: false, allowShortCut: true },
+        { q: `${enName} teaser promo`, tag: "برومو رسمي", isClip: false, allowShortCut: true },
+        { q: `${enName} scene clip`, tag: "لقطة قصيرة (< 60 ثانية)", isClip: true, allowShortCut: true }
       ];
+      return list;
     }
 
     function buildSeasonMediaQueries(item, seasonNum) {
       const arName = item.arTitle || item.enTitle || "";
       const enName = item.enTitle || item.arTitle || "";
       const ord = ARABIC_ORDINALS[seasonNum] || `${seasonNum}`;
+      const netName = (item.networks && item.networks[0] && item.networks[0].name) ? item.networks[0].name : "";
 
       if (isArabicOrTurkishWork(item)) {
         return [
-          { q: `اعلان مسلسل ${arName} الجزء ${seasonNum}`, tag: `إعلان الموسم ${seasonNum}`, allowClipFallback: true },
-          { q: `برومو مسلسل ${arName} الجزء ${ord}`, tag: `برومو الموسم ${seasonNum}`, allowClipFallback: true },
-          { q: `مشهد مسلسل ${arName} الجزء ${seasonNum}`, tag: `لقطة من الموسم ${seasonNum}`, allowClipFallback: true }
+          { q: `اعلان مسلسل ${arName} الجزء ${seasonNum}`, tag: `إعلان الموسم ${seasonNum}`, isClip: false, allowShortCut: true },
+          { q: `برومو مسلسل ${arName} الجزء ${ord}`, tag: `برومو الموسم ${seasonNum}`, isClip: false, allowShortCut: true },
+          { q: `مشهد مسلسل ${arName} الجزء ${seasonNum}`, tag: `لقطة قصيرة من الموسم ${seasonNum}`, isClip: true, allowShortCut: true }
         ];
       }
 
       return [
-        { q: `اعلان ${arName} الموسم ${seasonNum} مترجم`, tag: `إعلان الموسم ${seasonNum}`, allowClipFallback: true },
-        { q: `${enName} Season ${seasonNum} trailer`, tag: `إعلان الموسم ${seasonNum}`, allowClipFallback: true }
+        { q: `اعلان ${arName} الموسم ${seasonNum} مترجم`, tag: `إعلان الموسم ${seasonNum} مترجم`, isClip: false, allowShortCut: true },
+        { q: `${enName} ${netName} Season ${seasonNum} trailer`.trim(), tag: `إعلان الموسم ${seasonNum}`, isClip: false, allowShortCut: true },
+        { q: `${enName} Season ${seasonNum} promo`, tag: `برومو الموسم ${seasonNum}`, isClip: false, allowShortCut: true },
+        { q: `${enName} Season ${seasonNum} clip scene`, tag: `لقطة قصيرة من الموسم ${seasonNum}`, isClip: true, allowShortCut: true }
       ];
     }
 
@@ -649,60 +662,133 @@
       const ePad = String(eNum).padStart(2, "0");
       const epEnTitle = epObj && epObj.enName ? epObj.enName : "";
       const ord = ARABIC_ORDINALS[sNum] || `${sNum}`;
+      const netName = (activeModalItem.networks && activeModalItem.networks[0] && activeModalItem.networks[0].name) ? activeModalItem.networks[0].name : "";
 
       if (isArabicOrTurkishWork(activeModalItem)) {
         if (isContinuousEpisodesMode || sNum === 1) {
           return [
-            { q: `برومو مسلسل ${arShow} الحلقة ${eNum}`, tag: `برومو الحلقة ${eNum}`, allowClipFallback: true },
-            { q: `اعلان مسلسل ${arShow} الحلقة ${eNum}`, tag: `إعلان الحلقة ${eNum}`, allowClipFallback: true },
-            { q: `مشهد من مسلسل ${arShow} الحلقة ${eNum}`, tag: `لقطة من الحلقة ${eNum}`, allowClipFallback: true },
-            { q: `مسلسل ${arShow} الحلقة ${eNum}`, tag: `مقتطف من الحلقة ${eNum}`, allowClipFallback: true }
+            { q: `برومو مسلسل ${arShow} الحلقة ${eNum}`, tag: `برومو الحلقة ${eNum}`, isClip: false, allowShortCut: true },
+            { q: `اعلان مسلسل ${arShow} الحلقة ${eNum}`, tag: `إعلان الحلقة ${eNum}`, isClip: false, allowShortCut: true },
+            { q: `مشهد من مسلسل ${arShow} الحلقة ${eNum}`, tag: `لقطة قصيرة من الحلقة ${eNum}`, isClip: true, allowShortCut: true }
           ];
         }
         return [
-          { q: `برومو مسلسل ${arShow} الجزء ${sNum} الحلقة ${eNum}`, tag: `برومو ج${sNum} ح${eNum}`, allowClipFallback: true },
-          { q: `اعلان مسلسل ${arShow} الجزء ${ord} الحلقة ${eNum}`, tag: `إعلان ج${sNum} ح${eNum}`, allowClipFallback: true },
-          { q: `مشهد مسلسل ${arShow} الجزء ${sNum} الحلقة ${eNum}`, tag: `لقطة من ج${sNum} ح${eNum}`, allowClipFallback: true },
-          { q: `مسلسل ${arShow} الجزء ${sNum} الحلقة ${eNum}`, tag: `مقتطف من ج${sNum} ح${eNum}`, allowClipFallback: true }
+          { q: `برومو مسلسل ${arShow} الجزء ${sNum} الحلقة ${eNum}`, tag: `برومو ج${sNum} ح${eNum}`, isClip: false, allowShortCut: true },
+          { q: `اعلان مسلسل ${arShow} الجزء ${ord} الحلقة ${eNum}`, tag: `إعلان ج${sNum} ح${eNum}`, isClip: false, allowShortCut: true },
+          { q: `مشهد مسلسل ${arShow} الجزء ${sNum} الحلقة ${eNum}`, tag: `لقطة قصيرة من ج${sNum} ح${eNum}`, isClip: true, allowShortCut: true }
         ];
       }
 
       if (isContinuousEpisodesMode) {
         return [
-          { q: `اعلان ${arShow} الحلقة ${eNum} مترجم`, tag: `إعلان الحلقة ${eNum}`, allowClipFallback: true },
-          { q: `${enShow} Episode ${eNum} promo preview`, tag: `برومو الحلقة ${eNum}`, allowClipFallback: true },
-          { q: `${enShow} Episode ${eNum} clip`, tag: `لقطة من الحلقة ${eNum}`, allowClipFallback: true }
+          { q: `اعلان ${arShow} الحلقة ${eNum} مترجم`, tag: `إعلان الحلقة ${eNum} مترجم`, isClip: false, allowShortCut: true },
+          { q: `${enShow} Episode ${eNum} promo preview`, tag: `برومو الحلقة ${eNum}`, isClip: false, allowShortCut: true },
+          { q: `${enShow} Episode ${eNum} clip scene`, tag: `لقطة قصيرة من الحلقة ${eNum}`, isClip: true, allowShortCut: true }
         ];
       }
 
       return [
-        { q: `اعلان ${arShow} الموسم ${sNum} الحلقة ${eNum} مترجم`, tag: `إعلان S${sNum} E${eNum}`, allowClipFallback: true },
-        { q: `${enShow} S${sPad}E${ePad} promo`, tag: `برومو S${sNum} E${eNum}`, allowClipFallback: true },
-        { q: `${enShow} S${sPad}E${ePad} ${epEnTitle} clip`.trim(), tag: `لقطة S${sNum} E${eNum}`, allowClipFallback: true }
+        { q: `اعلان ${arShow} الموسم ${sNum} الحلقة ${eNum} مترجم`, tag: `إعلان S${sNum} E${eNum} مترجم`, isClip: false, allowShortCut: true },
+        { q: `${enShow} ${netName} S${sPad}E${ePad} promo trailer`.trim(), tag: `إعلان S${sNum} E${eNum}`, isClip: false, allowShortCut: true },
+        { q: `${enShow} Season ${sNum} Episode ${eNum} preview`, tag: `برومو S${sNum} E${eNum}`, isClip: false, allowShortCut: true },
+        { q: `${enShow} S${sPad}E${ePad} ${epEnTitle} clip`.trim(), tag: `لقطة قصيرة (< 60 ثانية)`, isClip: true, allowShortCut: true }
       ];
     }
 
-    function parseVideoItemsFromResponse(rawList, nodeType, tag, allowClipFallback) {
-      const valid = [];
-      for (const v of (rawList || []).slice(0, 7)) {
-        const vid = nodeType === "inv"
-          ? v.videoId
-          : ((v.url || "").match(/v=([a-zA-Z0-9_-]{11})/) || [])[1];
-        const dur = nodeType === "inv" ? (v.lengthSeconds || 0) : (v.duration || 0);
-
-        if (!vid || !/^[a-zA-Z0-9_-]{11}$/.test(vid)) continue;
-
-        if (dur === 0 || dur <= 220) {
-          valid.push({ key: vid, tag, start: 0, end: 0 });
-        } else if (allowClipFallback) {
-          const clipStart = Math.min(240, Math.floor(dur * 0.15));
-          valid.push({ key: vid, tag: `${tag} (لقطة 90 ثانية)`, start: clipStart, end: clipStart + 90 });
-        }
+    function buildEmbedUrlForClip(clip) {
+      if (clip.site === "Vimeo") {
+        return `https://player.vimeo.com/video/${clip.key}?autoplay=1`;
       }
-      return valid;
+      if (clip.site === "Dailymotion") {
+        return `https://www.dailymotion.com/embed/video/${clip.key}?autoplay=1`;
+      }
+      const extraParams = `${clip.start ? `&start=${clip.start}` : ""}${clip.end ? `&end=${clip.end}` : ""}`;
+      return `https://www.youtube-nocookie.com/embed/${clip.key}?autoplay=1&rel=0&playsinline=1&fs=1&hl=ar&cc_lang_pref=ar&cc_load_policy=1${extraParams}`;
     }
 
-    function fetchYoutubeInternalApi(queryText, tag, allowClipFallback) {
+    function extractAllSiteVideosFromHtml(html, tag, isClip) {
+      const found = [];
+      const seen = new Set();
+
+      const ytMatches = [...html.matchAll(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|"videoId":")([a-zA-Z0-9_-]{11})/g)];
+      for (const m of ytMatches) {
+        const id = m[1];
+        const uid = `YouTube_${id}`;
+        if (!seen.has(uid)) {
+          seen.add(uid);
+          found.push({ site: "YouTube", key: id, tag, start: isClip ? 15 : 0, end: isClip ? 70 : 0 });
+        }
+      }
+
+      const vimeoMatches = [...html.matchAll(/(?:vimeo\.com\/|player\.vimeo\.com\/video\/)(\d{6,11})/g)];
+      for (const m of vimeoMatches) {
+        const id = m[1];
+        const uid = `Vimeo_${id}`;
+        if (!seen.has(uid)) {
+          seen.add(uid);
+          found.push({ site: "Vimeo", key: id, tag: `${tag} • Vimeo`, start: 0, end: 0 });
+        }
+      }
+
+      const dmMatches = [...html.matchAll(/(?:dailymotion\.com\/video\/|dai\.ly\/)([a-zA-Z0-9]{5,10})/g)];
+      for (const m of dmMatches) {
+        const id = m[1];
+        const uid = `Dailymotion_${id}`;
+        if (!seen.has(uid)) {
+          seen.add(uid);
+          found.push({ site: "Dailymotion", key: id, tag: `${tag} • Dailymotion`, start: 0, end: 0 });
+        }
+      }
+
+      return found.slice(0, 8);
+    }
+
+    function fetchDailymotionApi(queryText, tag) {
+      return new Promise((resolve, reject) => {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => { ctrl.abort(); reject("timeout"); }, 3000);
+        const url = `https://api.dailymotion.com/videos?search=${encodeURIComponent(queryText)}&fields=id,title,duration&limit=6`;
+
+        fetch(url, { signal: ctrl.signal })
+          .then(r => r.json())
+          .then(data => {
+            clearTimeout(timer);
+            const list = (data && Array.isArray(data.list)) ? data.list : [];
+            const valid = list
+              .filter(v => v.id && (!v.duration || v.duration <= 240))
+              .map(v => ({ site: "Dailymotion", key: v.id, tag: `${tag} • Dailymotion`, start: 0, end: 0 }));
+            if (valid.length > 0) resolve(valid);
+            else reject("empty");
+          })
+          .catch(() => { clearTimeout(timer); reject("err"); });
+      });
+    }
+
+    function fetchWebEnginesMultiSite(queryText, tag, isClip) {
+      const engines = [
+        `https://html.duckduckgo.com/html/?q=${encodeURIComponent(queryText + " video trailer clip")}`,
+        `https://www.google.com/search?q=${encodeURIComponent(queryText + " trailer clip")}&hl=en`,
+        `https://www.youtube.com/results?search_query=${encodeURIComponent(queryText)}`
+      ];
+
+      return Promise.any(engines.map(targetUrl => new Promise((resolve, reject) => {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => { ctrl.abort(); reject("timeout"); }, 3500);
+        const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
+
+        fetch(proxyUrl, { signal: ctrl.signal })
+          .then(r => r.text())
+          .then(html => {
+            clearTimeout(timer);
+            const parsed = extractAllSiteVideosFromHtml(html, tag, isClip);
+            if (parsed.length > 0) resolve(parsed);
+            else reject("empty");
+          })
+          .catch(() => { clearTimeout(timer); reject("err"); });
+      })));
+    }
+
+    function fetchYoutubeInternalApi(queryText, tag, isClip) {
       return new Promise((resolve, reject) => {
         const ctrl = new AbortController();
         const timer = setTimeout(() => { ctrl.abort(); reject("timeout"); }, 3500);
@@ -735,7 +821,13 @@
               const id = m[1];
               if (!seen.has(id)) {
                 seen.add(id);
-                found.push({ key: id, tag, start: 0, end: 0 });
+                found.push({
+                  site: "YouTube",
+                  key: id,
+                  tag,
+                  start: isClip ? 15 : 0,
+                  end: isClip ? 70 : 0
+                });
                 if (found.length >= 6) break;
               }
             }
@@ -746,70 +838,11 @@
       });
     }
 
-    function fetchYoutubeSearchHtmlViaCorsProxy(queryText, tag) {
-      return new Promise((resolve, reject) => {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => { ctrl.abort(); reject("timeout"); }, 3500);
-        const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(queryText)}`;
-        const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(ytSearchUrl)}`;
-
-        fetch(proxyUrl, { signal: ctrl.signal })
-          .then(r => r.text())
-          .then(html => {
-            clearTimeout(timer);
-            const matches = [...html.matchAll(/"videoId":"([a-zA-Z0-9_-]{11})"/g)];
-            const seen = new Set();
-            const found = [];
-            for (const m of matches) {
-              const id = m[1];
-              if (!seen.has(id)) {
-                seen.add(id);
-                found.push({ key: id, tag, start: 0, end: 0 });
-                if (found.length >= 6) break;
-              }
-            }
-            if (found.length > 0) resolve(found);
-            else reject("empty");
-          })
-          .catch(() => { clearTimeout(timer); reject("err"); });
-      });
-    }
-
-    const DIRECT_YT_NODES = [
-      { type: "inv", url: "https://inv.nadeko.net" },
-      { type: "inv", url: "https://invidious.nerdvpn.de" },
-      { type: "inv", url: "https://invidious.privacyredirect.com" },
-      { type: "inv", url: "https://iv.ggtyler.dev" },
-      { type: "piped", url: "https://pipedapi.kavin.rocks" },
-      { type: "piped", url: "https://pipedapi.adminforge.de" }
-    ];
-
-    function fetchFromNodeDirect(node, queryText, tag, allowClipFallback) {
-      return new Promise((resolve, reject) => {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => { ctrl.abort(); reject("timeout"); }, 2500);
-        const endpoint = node.type === "inv"
-          ? `${node.url}/api/v1/search?q=${encodeURIComponent(queryText)}&type=video`
-          : `${node.url}/search?q=${encodeURIComponent(queryText)}&filter=videos`;
-
-        fetch(endpoint, { signal: ctrl.signal })
-          .then(r => r.json())
-          .then(data => {
-            clearTimeout(timer);
-            const rawList = node.type === "inv" ? (Array.isArray(data) ? data : []) : (data && Array.isArray(data.items) ? data.items : []);
-            const parsed = parseVideoItemsFromResponse(rawList, node.type, tag, allowClipFallback);
-            if (parsed.length > 0) resolve(parsed);
-            else reject("empty");
-          })
-          .catch(() => { clearTimeout(timer); reject("err"); });
-      });
-    }
-
-    async function searchSingleQueryRace(qItem) {
+    async function searchSingleQueryMultiSource(qItem) {
       const racers = [
-        fetchYoutubeInternalApi(qItem.q, qItem.tag, qItem.allowClipFallback),
-        fetchYoutubeSearchHtmlViaCorsProxy(qItem.q, qItem.tag),
-        ...DIRECT_YT_NODES.map(node => fetchFromNodeDirect(node, qItem.q, qItem.tag, qItem.allowClipFallback))
+        fetchYoutubeInternalApi(qItem.q, qItem.tag, qItem.isClip),
+        fetchWebEnginesMultiSite(qItem.q, qItem.tag, qItem.isClip),
+        fetchDailymotionApi(qItem.q, qItem.tag)
       ];
       try {
         return await Promise.any(racers);
@@ -818,29 +851,30 @@
       }
     }
 
-    async function fetchOrderedYoutubeClips(priorityQueries) {
+    async function fetchOrderedMultiSourceClips(priorityQueries) {
       const cacheKey = priorityQueries.map(p => p.q).join("|");
-      if (ytSearchCache.has(cacheKey)) return ytSearchCache.get(cacheKey);
-      if (ytInFlightCache.has(cacheKey)) return ytInFlightCache.get(cacheKey);
+      if (multiVideoSearchCache.has(cacheKey)) return multiVideoSearchCache.get(cacheKey);
+      if (multiVideoInFlightCache.has(cacheKey)) return multiVideoInFlightCache.get(cacheKey);
 
       const taskPromise = (async () => {
-        const allGroups = await Promise.all(priorityQueries.map(qItem => searchSingleQueryRace(qItem)));
+        const allGroups = await Promise.all(priorityQueries.map(qItem => searchSingleQueryMultiSource(qItem)));
         const seen = new Set();
         const merged = [];
         for (const group of allGroups) {
           for (const clip of group) {
-            if (!seen.has(clip.key)) {
-              seen.add(clip.key);
+            const uid = `${clip.site}_${clip.key}`;
+            if (!seen.has(uid)) {
+              seen.add(uid);
               merged.push(clip);
             }
           }
         }
-        ytInFlightCache.delete(cacheKey);
-        if (merged.length > 0) ytSearchCache.set(cacheKey, merged);
+        multiVideoInFlightCache.delete(cacheKey);
+        if (merged.length > 0) multiVideoSearchCache.set(cacheKey, merged);
         return merged;
       })();
 
-      ytInFlightCache.set(cacheKey, taskPromise);
+      multiVideoInFlightCache.set(cacheKey, taskPromise);
       return taskPromise;
     }
 
@@ -1181,10 +1215,14 @@
         arabicSubTabs.style.display = "none";
         filtersBox.style.display = "none";
         searchInput.placeholder = "ابحث عن ممثل أجنبي بالعربي أو الإنجليزي (مثل: ليوناردو دي كابريو، Tom Cruise)...";
-        currentQuery = "";
-        searchInput.value = "";
-        currentMode = "discover";
-        fetchForeignActors(true);
+        if (actorsSavedState.actorsList.length > 0 && !searchInput.value.trim()) {
+          restoreActorsViewFromState();
+        } else {
+          currentQuery = "";
+          searchInput.value = "";
+          currentMode = "discover";
+          fetchForeignActors(true);
+        }
         return;
       }
 
@@ -1218,9 +1256,14 @@
       const grid = document.getElementById("mediaGrid");
       const loadMoreBtn = document.getElementById("loadMoreBtn");
       const info = document.getElementById("resultsInfo");
+      const rawSearch = document.getElementById("searchInput").value.trim();
 
       if (reset) {
         currentPage = 1;
+        actorsSavedState.actorsList = [];
+        actorsSavedState.page = 1;
+        actorsSavedState.query = rawSearch;
+        actorsSavedState.scrollY = 0;
         grid.innerHTML = '<div class="loader">🎭 جاري تحميل أشهر الممثلين العالميين...</div>';
         loadMoreBtn.style.display = "none";
       } else {
@@ -1229,7 +1272,6 @@
       }
 
       try {
-        const rawSearch = document.getElementById("searchInput").value.trim();
         let endpoint = "";
         if (rawSearch) {
           endpoint = `${BASE_URL}/search/person?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(rawSearch)}&include_adult=false&page=${currentPage}`;
@@ -1248,8 +1290,10 @@
         const arMap = new Map();
         (arRes.results || []).forEach(p => arMap.set(p.id, p));
 
+        const existingIds = new Set(actorsSavedState.actorsList.map(a => a.id));
         const foreignActors = (enRes.results || [])
           .filter(isForeignActor)
+          .filter(enP => !existingIds.has(enP.id))
           .map(enP => {
             const arP = arMap.get(enP.id) || {};
             return {
@@ -1266,6 +1310,11 @@
           info.textContent = "0 ممثل";
           return;
         }
+
+        actorsSavedState.actorsList.push(...foreignActors);
+        actorsSavedState.page = currentPage;
+        actorsSavedState.totalPages = totalPages;
+        actorsSavedState.query = rawSearch;
 
         renderActorCards(foreignActors);
         info.textContent = rawSearch
@@ -1287,9 +1336,11 @@
     function renderActorCards(actors) {
       const grid = document.getElementById("mediaGrid");
       actors.forEach(actor => {
-        const initialAr = (actor.tmdbArName && containsArabicChars(actor.tmdbArName))
-          ? actor.tmdbArName
-          : (ACTOR_ARABIC_NAMES[actor.enName] || actor.enName);
+        const initialAr = actor.resolvedArName
+          ? actor.resolvedArName
+          : ((actor.tmdbArName && containsArabicChars(actor.tmdbArName))
+            ? actor.tmdbArName
+            : (ACTOR_ARABIC_NAMES[actor.enName] || actor.enName));
 
         const knownTitles = (actor.known_for || [])
           .map(k => k.title || k.name || "")
@@ -1318,12 +1369,19 @@
           </div>
         `;
 
-        card.onclick = () => openActorFilmography(actor, card.querySelector(`[data-actor-ar="${actor.id}"]`)?.textContent || initialAr);
+        card.onclick = () => {
+          actorsSavedState.scrollY = window.scrollY || window.pageYOffset || 0;
+          const currentNameText = card.querySelector(`[data-actor-ar="${actor.id}"]`)?.textContent || initialAr;
+          openActorFilmography(actor, currentNameText);
+        };
         grid.appendChild(card);
 
         getActorArabicName(actor.enName, actor.tmdbArName).then(arName => {
-          const el = card.querySelector(`[data-actor-ar="${actor.id}"]`);
-          if (el && arName) el.textContent = arName;
+          if (arName) {
+            actor.resolvedArName = arName;
+            const el = card.querySelector(`[data-actor-ar="${actor.id}"]`);
+            if (el) el.textContent = arName;
+          }
         });
       });
     }
@@ -1424,12 +1482,51 @@
       renderCards(list, false, 0, false, true);
     }
 
-    function backToActorsList() {
+    function restoreActorsViewFromState() {
       selectedActor = null;
       document.getElementById("actorProfileBanner").classList.remove("show");
       document.getElementById("controlsSection").style.display = "block";
       document.getElementById("filtersBox").style.display = "none";
-      fetchForeignActors(true);
+
+      const grid = document.getElementById("mediaGrid");
+      const loadMoreBtn = document.getElementById("loadMoreBtn");
+      const info = document.getElementById("resultsInfo");
+
+      grid.innerHTML = "";
+      currentPage = actorsSavedState.page || 1;
+      totalPages = actorsSavedState.totalPages || 1;
+      document.getElementById("searchInput").value = actorsSavedState.query || "";
+
+      renderActorCards(actorsSavedState.actorsList);
+      info.textContent = actorsSavedState.query
+        ? `نتائج البحث في الممثلين الأجانب (صفحة ${currentPage} من ${totalPages})`
+        : `أشهر الممثلين العالميين • اضغط على أي ممثل لعرض جميع أفلامه ومسلسلاته`;
+
+      if (currentPage < totalPages) {
+        loadMoreBtn.style.display = "inline-block";
+        loadMoreBtn.disabled = false;
+        loadMoreBtn.textContent = "عرض المزيد من الممثلين ⬇";
+      } else {
+        loadMoreBtn.style.display = "none";
+      }
+
+      const targetY = actorsSavedState.scrollY || 0;
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: targetY, behavior: "instant" });
+        setTimeout(() => window.scrollTo({ top: targetY, behavior: "instant" }), 60);
+      });
+    }
+
+    function backToActorsList() {
+      if (actorsSavedState.actorsList.length > 0) {
+        restoreActorsViewFromState();
+      } else {
+        selectedActor = null;
+        document.getElementById("actorProfileBanner").classList.remove("show");
+        document.getElementById("controlsSection").style.display = "block";
+        document.getElementById("filtersBox").style.display = "none";
+        fetchForeignActors(true);
+      }
     }
 
     function renderSavedList() {
@@ -1775,14 +1872,37 @@
       }
     }
 
-    async function fetchAllYoutubeVideos(endpointBase) {
+    async function fetchAllTmdbVideos(endpointBase) {
       try {
-        const res = await fetch(`${endpointBase}?api_key=${TMDB_API_KEY}&include_video_language=ar,en,tr,ja,fr,af,null`).then(r => r.json());
-        const all = (res.results || []).filter(v => v.site === "YouTube" && v.key && /^[a-zA-Z0-9_-]{11}$/.test(v.key));
-        const score = v => (v.iso_639_1 === "ar" ? 200 : 0) + (v.type === "Trailer" ? 100 : v.type === "Teaser" ? 80 : v.type === "Clip" ? 60 : 40) + (v.iso_639_1 === "en" ? 15 : 10);
+        const res = await fetch(`${endpointBase}?api_key=${TMDB_API_KEY}&include_video_language=ar,en,tr,ja,fr,es,de,null`).then(r => r.json());
+        const all = (res.results || []).filter(v => (v.site === "YouTube" || v.site === "Vimeo") && v.key);
+        const score = v => {
+          let s = 0;
+          if (v.iso_639_1 === "ar") s += 300;
+          else if (v.iso_639_1 === "en") s += 150;
+          else s += 80;
+          if (v.type === "Trailer") s += 100;
+          else if (v.type === "Teaser") s += 85;
+          else if (v.type === "Clip") s += 65;
+          else s += 40;
+          return s;
+        };
         const map = new Map();
         all.sort((a, b) => score(b) - score(a)).forEach(v => {
-          if (!map.has(v.key)) map.set(v.key, { key: v.key, tag: v.iso_639_1 === "ar" ? "إعلان مترجم" : "إعلان رسمي", start: 0, end: 0 });
+          const uid = `${v.site}_${v.key}`;
+          if (!map.has(uid)) {
+            const isClip = v.type === "Clip" || v.type === "Featurette";
+            const label = v.iso_639_1 === "ar"
+              ? "إعلان مترجم"
+              : (isClip ? "لقطة قصيرة رسمية" : "إعلان رسمي");
+            map.set(uid, {
+              site: v.site,
+              key: v.key,
+              tag: `${label}${v.site !== "YouTube" ? ` • ${v.site}` : ""}`,
+              start: isClip ? 10 : 0,
+              end: isClip ? 65 : 0
+            });
+          }
         });
         return Array.from(map.values());
       } catch { return []; }
@@ -1791,7 +1911,7 @@
     function playNextInCurrentQueue() {
       if (!currentQueueState.queue || currentQueueState.queue.length <= 1) return;
       const nextIdx = (currentQueueState.idx + 1) % currentQueueState.queue.length;
-      startAutoYoutubeQueue(
+      startAutoMultiSourceQueue(
         currentQueueState.queue,
         nextIdx,
         currentQueueState.token,
@@ -1800,7 +1920,7 @@
       );
     }
 
-    function startAutoYoutubeQueue(queue, idx, token, label, isMainSeriesTrailer) {
+    function startAutoMultiSourceQueue(queue, idx, token, label, isMainSeriesTrailer) {
       if (token !== activePlaybackToken) return;
       const videoContainer = document.getElementById("videoContainer");
       const rotateBtn = document.getElementById("rotateFsBtn");
@@ -1810,6 +1930,11 @@
       nextBtn.style.display = queue.length > 1 ? "inline-block" : "none";
 
       if (!queue || idx >= queue.length) {
+        if (!isMainSeriesTrailer && activeSeriesMainVideos && activeSeriesMainVideos.length > 0) {
+          startAutoMultiSourceQueue(activeSeriesMainVideos, 0, token, `${label} • إعلان العمل الرئيسي`, true);
+          return;
+        }
+
         rotateBtn.style.display = "none";
         nextBtn.style.display = "none";
         document.getElementById("nowPlayingText").textContent = `🎬 ${label}`;
@@ -1819,15 +1944,13 @@
         const searchName = activeModalItem
           ? (isArabicOrTurkishWork(activeModalItem) ? (activeModalItem.arTitle || activeModalItem.enTitle) : (activeModalItem.enTitle || activeModalItem.arTitle))
           : label;
-        const ytDirectUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(searchName + " " + label)}`;
-        const hasMainSeriesTrailer = activeModalItem && activeModalItem.mediaType === "tv" && activeSeriesMainVideos.length > 0 && !isMainSeriesTrailer;
+        const googleSearchUrl = `https://www.google.com/search?tbm=vid&q=${encodeURIComponent(searchName + " " + label)}`;
 
         videoContainer.innerHTML = `
           <div class="video-fallback" style="${bgUrl ? `background-image:url('${bgUrl}')` : ""}">
             <p style="font-weight:800; font-size:0.95rem; color:#fff;">🎬 شاهد (${escapeHtml(label)})</p>
             <div class="fallback-actions">
-              <a class="fallback-yt-btn" href="${ytDirectUrl}" target="_blank" rel="noopener">▶ فتح على YouTube</a>
-              ${hasMainSeriesTrailer ? `<button type="button" class="fallback-season-btn" onclick="playSeriesMainTrailer(true)">▶ إعلان العمل الرئيسي</button>` : ""}
+              <a class="fallback-yt-btn" href="${googleSearchUrl}" target="_blank" rel="noopener">🔍 بحث في جميع المواقع</a>
             </div>
           </div>`;
         return;
@@ -1837,9 +1960,7 @@
       document.getElementById("nowPlayingText").textContent = `🎬 ${label} • ${item.tag}`;
       rotateBtn.style.display = "inline-block";
 
-      const extraParams = `${item.start ? `&start=${item.start}` : ""}${item.end ? `&end=${item.end}` : ""}`;
-      const embedUrl = `https://www.youtube-nocookie.com/embed/${item.key}?autoplay=1&rel=0&playsinline=1&fs=1&hl=ar&cc_lang_pref=ar&cc_load_policy=1${extraParams}`;
-
+      const embedUrl = buildEmbedUrlForClip(item);
       videoContainer.innerHTML = `<iframe src="${embedUrl}" title="${escapeHtml(label)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
     }
 
@@ -1852,30 +1973,38 @@
       if (opts.scrollTop) scrollToPlayerTop();
 
       if (tmdbVideos && tmdbVideos.length > 0 && (!opts.priorityQueries || opts.isMainSeriesTrailer)) {
-        startAutoYoutubeQueue(tmdbVideos, 0, token, label, !!opts.isMainSeriesTrailer);
+        startAutoMultiSourceQueue(tmdbVideos, 0, token, label, !!opts.isMainSeriesTrailer);
         return;
       }
 
-      document.getElementById("nowPlayingText").textContent = `⚡ جاري جلب (${label})...`;
-      videoContainer.innerHTML = `<div class="video-fallback">⚡ جاري جلب الإعلان أو اللقطة الخاصة...</div>`;
+      document.getElementById("nowPlayingText").textContent = `⚡ جاري البحث في جميع المواقع عن (${label})...`;
+      videoContainer.innerHTML = `<div class="video-fallback">⚡ جاري جلب الإعلان أو اللقطة من جميع المصادر...</div>`;
 
       let finalQueue = [];
       if (opts.priorityQueries && opts.priorityQueries.length > 0) {
-        const searchedClips = await fetchOrderedYoutubeClips(opts.priorityQueries);
+        const searchedClips = await fetchOrderedMultiSourceClips(opts.priorityQueries);
         if (token !== activePlaybackToken) return;
 
-        const merged = searchedClips.length > 0
-          ? [...searchedClips, ...(tmdbVideos || [])]
-          : [...(tmdbVideos || [])];
+        const merged = [
+          ...(tmdbVideos || []),
+          ...searchedClips,
+          ...(!opts.isMainSeriesTrailer ? (activeSeriesMainVideos || []) : [])
+        ];
 
         const uniqueMap = new Map();
-        merged.forEach(v => { if (!uniqueMap.has(v.key)) uniqueMap.set(v.key, v); });
+        merged.forEach(v => {
+          const uid = `${v.site}_${v.key}`;
+          if (!uniqueMap.has(uid)) uniqueMap.set(uid, v);
+        });
         finalQueue = Array.from(uniqueMap.values());
       } else {
-        finalQueue = [...(tmdbVideos || [])];
+        finalQueue = [
+          ...(tmdbVideos || []),
+          ...(!opts.isMainSeriesTrailer ? (activeSeriesMainVideos || []) : [])
+        ];
       }
 
-      startAutoYoutubeQueue(finalQueue, 0, token, label, !!opts.isMainSeriesTrailer);
+      startAutoMultiSourceQueue(finalQueue, 0, token, label, !!opts.isMainSeriesTrailer);
     }
 
     async function openDetailsModal(item) {
@@ -1903,12 +2032,12 @@
 
       updateModalSaveButton();
       renderModalUserRating();
-      document.getElementById("videoContainer").innerHTML = '<div class="video-fallback">⚡ جاري تحميل الإعلان...</div>';
+      document.getElementById("videoContainer").innerHTML = '<div class="video-fallback">⚡ جاري تحميل الإعلان من جميع المصادر...</div>';
       document.getElementById("trailerModal").classList.add("open");
       scrollToPlayerTop();
 
       const mainQueries = buildMainMediaQueries(item);
-      const preloadMainSearch = fetchOrderedYoutubeClips(mainQueries);
+      const preloadMainSearch = fetchOrderedMultiSourceClips(mainQueries);
 
       ensureArabicText(item.arOverview).then(arStory => {
         if (activeModalItem && activeModalItem.id === item.id) {
@@ -1924,13 +2053,16 @@
         }
       });
 
-      const [videos, searchedMain] = await Promise.all([
-        fetchAllYoutubeVideos(`${BASE_URL}/${item.mediaType}/${item.id}/videos`),
+      const [tmdbVideos, searchedMain] = await Promise.all([
+        fetchAllTmdbVideos(`${BASE_URL}/${item.mediaType}/${item.id}/videos`),
         preloadMainSearch
       ]);
 
       const combinedMainMap = new Map();
-      [...searchedMain, ...videos].forEach(v => { if (!combinedMainMap.has(v.key)) combinedMainMap.set(v.key, v); });
+      [...tmdbVideos, ...searchedMain].forEach(v => {
+        const uid = `${v.site}_${v.key}`;
+        if (!combinedMainMap.has(uid)) combinedMainMap.set(uid, v);
+      });
       const readyMainList = Array.from(combinedMainMap.values());
       activeSeriesMainVideos = readyMainList;
 
@@ -1942,6 +2074,9 @@
       if (item.mediaType === "tv") {
         try {
           const tvDetails = await fetch(`${BASE_URL}/tv/${item.id}?api_key=${TMDB_API_KEY}&language=ar-SA`).then(r => r.json());
+          if (tvDetails && tvDetails.networks) {
+            item.networks = tvDetails.networks;
+          }
           const seasons = (tvDetails.seasons || []).filter(s => s.season_number > 0);
           const curRatingPill = document.querySelector("#modalMeta .imdb-pill")?.textContent || `IMDb ★ ${ratingText}`;
 
@@ -2753,12 +2888,17 @@
       if (!activeModalItem || !selectedSeasonNumber) return;
       if (shouldScroll) scrollToPlayerTop();
       const queries = buildSeasonMediaQueries(activeModalItem, selectedSeasonNumber);
-      const [videos, searched] = await Promise.all([
-        fetchAllYoutubeVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${selectedSeasonNumber}/videos`),
-        fetchOrderedYoutubeClips(queries)
+      const [tmdbVideos, searched] = await Promise.all([
+        fetchAllTmdbVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${selectedSeasonNumber}/videos`),
+        fetchOrderedMultiSourceClips(queries)
       ]);
-      const combined = [...searched, ...videos];
-      playFirstWorkingVideo(combined, {
+      const combined = [...tmdbVideos, ...searched, ...activeSeriesMainVideos];
+      const uniqueMap = new Map();
+      combined.forEach(v => {
+        const uid = `${v.site}_${v.key}`;
+        if (!uniqueMap.has(uid)) uniqueMap.set(uid, v);
+      });
+      playFirstWorkingVideo(Array.from(uniqueMap.values()), {
         label: `إعلان الموسم ${selectedSeasonNumber}`,
         scrollTop: shouldScroll
       });
@@ -2773,14 +2913,17 @@
         : `الموسم ${sNum} — الحلقة ${eNum}`;
 
       const priorityQueries = buildEpisodePriorityQueries(sNum, eNum, epObj);
-      const [videos, searched] = await Promise.all([
-        fetchAllYoutubeVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${sNum}/episode/${eNum}/videos`),
-        fetchOrderedYoutubeClips(priorityQueries)
+      const [tmdbVideos, searched] = await Promise.all([
+        fetchAllTmdbVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${sNum}/episode/${eNum}/videos`),
+        fetchOrderedMultiSourceClips(priorityQueries)
       ]);
 
-      const merged = [...searched, ...videos];
+      const merged = [...tmdbVideos, ...searched, ...activeSeriesMainVideos];
       const uniqueMap = new Map();
-      merged.forEach(v => { if (!uniqueMap.has(v.key)) uniqueMap.set(v.key, v); });
+      merged.forEach(v => {
+        const uid = `${v.site}_${v.key}`;
+        if (!uniqueMap.has(uid)) uniqueMap.set(uid, v);
+      });
 
       playFirstWorkingVideo(Array.from(uniqueMap.values()), {
         label: epLabel,
@@ -2805,7 +2948,7 @@
       pills.innerHTML = '<div style="color:var(--muted);">⏳ جاري تحميل الحلقات...</div>';
       document.getElementById("activeEpisodePanel").innerHTML = "";
 
-      fetchOrderedYoutubeClips(buildSeasonMediaQueries(activeModalItem, seasonNum));
+      fetchOrderedMultiSourceClips(buildSeasonMediaQueries(activeModalItem, seasonNum));
 
       try {
         const [arS, enS] = await Promise.all([
@@ -2826,7 +2969,7 @@
         renderEpisodePills();
 
         currentSeasonEpisodes.slice(0, 3).forEach(ep => {
-          fetchOrderedYoutubeClips(buildEpisodePriorityQueries(seasonNum, ep.episode_number, ep));
+          fetchOrderedMultiSourceClips(buildEpisodePriorityQueries(seasonNum, ep.episode_number, ep));
         });
       } catch { pills.innerHTML = '<div style="color:var(--muted);">تعذر تحميل الحلقات.</div>'; }
     }
@@ -2859,7 +3002,7 @@
 
       const nextEp = currentSeasonEpisodes.find(e => e.episode_number === epNum + 1);
       if (nextEp) {
-        fetchOrderedYoutubeClips(buildEpisodePriorityQueries(selectedSeasonNumber, nextEp.episode_number, nextEp));
+        fetchOrderedMultiSourceClips(buildEpisodePriorityQueries(selectedSeasonNumber, nextEp.episode_number, nextEp));
       }
 
       const my = getEpisodeRating(activeModalItem.id, selectedSeasonNumber, epNum);
