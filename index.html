@@ -79,7 +79,7 @@
     .card:hover { transform: translateY(-5px); border-color: var(--primary); }
     .poster-wrap { position: relative; aspect-ratio: 2 / 3; background: #1a2030; overflow: hidden; }
     .poster-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .poster-wrap img.hd-enhanced { filter: contrast(1.07) saturate(1.12) brightness(1.02); image-rendering: -webkit-optimize-contrast; }
+    .poster-wrap img.hd-enhanced { filter: contrast(1.06) saturate(1.08) brightness(1.02); image-rendering: -webkit-optimize-contrast; }
     .rank-badge { position: absolute; bottom: 10px; right: 10px; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; padding: 3px 9px; border-radius: 8px; font-size: 0.82rem; font-weight: 900; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,0.6); }
     .new-release-badge { position: absolute; bottom: 10px; right: 10px; background: linear-gradient(135deg, #e50914, #b91c1c); color: #ffffff; padding: 3px 9px; border-radius: 8px; font-size: 0.76rem; font-weight: 900; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,0.6); }
     .media-type-pill { position: absolute; bottom: 10px; right: 10px; background: rgba(29, 78, 216, 0.94); color: #fff; padding: 3px 8px; border-radius: 7px; font-size: 0.74rem; font-weight: 800; z-index: 2; }
@@ -111,7 +111,7 @@
     .banner-actions { display: flex; align-items: center; gap: 6px; }
     .rotate-fs-btn { background: var(--primary); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
     .video-container { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; scroll-margin-top: 65px; }
-    .video-container iframe, .video-container > div#ytPlayerTarget { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .video-container iframe, .video-container video, .video-container > div#ytPlayerTarget { position: absolute; inset: 0; width: 100%; height: 100%; border: none; background: #000; }
 
     .video-container.landscape-fs {
       position: fixed !important; top: 50% !important; left: 50% !important;
@@ -451,167 +451,7 @@
     const STORAGE_EP_RATINGS_KEY = "cinema_world_ep_ratings_v1";
     const STORAGE_RATED_META_KEY = "cinema_world_rated_meta_v1";
 
-    // بوستر فيلم "عودة المحامي" مرسوم بدقة فائقة ومتكاملة (Canvas HD)
-    function generateLawyerReturnPosterDataUrl() {
-      const c = document.createElement("canvas");
-      c.width = 600;
-      c.height = 900;
-      const ctx = c.getContext("2d");
-
-      // خلفية سينمائية دافئة مع إضاءة سقفية
-      const bg = ctx.createLinearGradient(0, 0, 600, 900);
-      bg.addColorStop(0, "#5c4a3e");
-      bg.addColorStop(0.45, "#3a2e28");
-      bg.addColorStop(1, "#120f0e");
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, 600, 900);
-
-      // إضاءة هندسية في السقف
-      ctx.save();
-      ctx.fillStyle = "rgba(255, 244, 224, 0.22)";
-      ctx.beginPath();
-      ctx.moveTo(290, 0); ctx.lineTo(560, 0); ctx.lineTo(490, 210); ctx.lineTo(240, 140);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.fillStyle = "rgba(255, 244, 224, 0.14)";
-      ctx.beginPath();
-      ctx.moveTo(480, 180); ctx.lineTo(600, 120); ctx.lineTo(600, 340); ctx.lineTo(430, 290);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-
-      // بدلة المحامي العنابية والقميص الأزرق وربطة العنق الصفراء
-      ctx.save();
-      // البدلة العنابية
-      const suitGrad = ctx.createLinearGradient(0, 320, 420, 820);
-      suitGrad.addColorStop(0, "#5a2832");
-      suitGrad.addColorStop(1, "#2a1217");
-      ctx.fillStyle = suitGrad;
-      ctx.beginPath();
-      ctx.moveTo(0, 420);
-      ctx.quadraticCurveTo(140, 320, 290, 350);
-      ctx.quadraticCurveTo(420, 410, 445, 830);
-      ctx.lineTo(0, 830);
-      ctx.closePath();
-      ctx.fill();
-
-      // القميص الأزرق
-      const shirtGrad = ctx.createLinearGradient(110, 350, 280, 750);
-      shirtGrad.addColorStop(0, "#2389b8");
-      shirtGrad.addColorStop(1, "#104c6b");
-      ctx.fillStyle = shirtGrad;
-      ctx.beginPath();
-      ctx.moveTo(145, 355);
-      ctx.lineTo(265, 365);
-      ctx.lineTo(255, 760);
-      ctx.lineTo(130, 760);
-      ctx.closePath();
-      ctx.fill();
-
-      // ربطة العنق الصفراء الذهبية
-      const tieGrad = ctx.createLinearGradient(165, 365, 225, 700);
-      tieGrad.addColorStop(0, "#e7c349");
-      tieGrad.addColorStop(1, "#a88620");
-      ctx.fillStyle = tieGrad;
-      ctx.beginPath();
-      ctx.moveTo(175, 368);
-      ctx.lineTo(212, 368);
-      ctx.lineTo(228, 630);
-      ctx.lineTo(194, 675);
-      ctx.lineTo(160, 630);
-      ctx.closePath();
-      ctx.fill();
-
-      // منديل الجيب الأصفر
-      ctx.fillStyle = "#d9b43b";
-      ctx.beginPath();
-      ctx.moveTo(315, 495);
-      ctx.lineTo(368, 480);
-      ctx.lineTo(372, 515);
-      ctx.lineTo(320, 520);
-      ctx.closePath();
-      ctx.fill();
-
-      // الرأس والنظارة
-      const skinGrad = ctx.createRadialGradient(185, 225, 20, 195, 235, 130);
-      skinGrad.addColorStop(0, "#d8a382");
-      skinGrad.addColorStop(1, "#8c583c");
-      ctx.fillStyle = skinGrad;
-      ctx.beginPath();
-      ctx.ellipse(190, 235, 88, 118, -0.14, 0, Math.PI * 2);
-      ctx.fill();
-
-      // الشعر
-      ctx.fillStyle = "#241813";
-      ctx.beginPath();
-      ctx.ellipse(175, 132, 86, 46, -0.18, 0, Math.PI * 2);
-      ctx.fill();
-
-      // الشارب
-      ctx.fillStyle = "#2b1b14";
-      ctx.beginPath();
-      ctx.ellipse(216, 258, 36, 13, -0.08, 0, Math.PI * 2);
-      ctx.fill();
-
-      // النظارة
-      ctx.strokeStyle = "#141414";
-      ctx.lineWidth = 7;
-      ctx.fillStyle = "rgba(255,255,255,0.16)";
-      ctx.beginPath();
-      ctx.roundRect(164, 188, 48, 34, 8);
-      ctx.fill(); ctx.stroke();
-      ctx.beginPath();
-      ctx.roundRect(222, 182, 42, 32, 8);
-      ctx.fill(); ctx.stroke();
-      ctx.restore();
-
-      // تظليل سفلي لإبراز العنوان والنصوص
-      const botFade = ctx.createLinearGradient(0, 440, 0, 900);
-      botFade.addColorStop(0, "rgba(10,10,12,0)");
-      botFade.addColorStop(0.42, "rgba(10,10,12,0.78)");
-      botFade.addColorStop(1, "rgba(6,6,8,0.97)");
-      ctx.fillStyle = botFade;
-      ctx.fillRect(0, 440, 600, 460);
-
-      // عنوان الفيلم الكبير باللون الأصفر الفاقع
-      ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,0.85)";
-      ctx.shadowBlur = 18;
-      ctx.fillStyle = "#e6e82e";
-      ctx.textAlign = "right";
-      ctx.font = "900 92px Tahoma, Arial";
-      ctx.fillText("عودة", 505, 558);
-      ctx.font = "900 96px Tahoma, Arial";
-      ctx.fillText("المحامي", 555, 646);
-      ctx.restore();
-
-      // شريط المخرجين
-      ctx.fillStyle = "#ffffff";
-      ctx.textAlign = "center";
-      ctx.font = "bold 18px Tahoma, Arial";
-      ctx.fillText("فيلم لـ عبدالإله الصقعبي  ×  عبدالله الهاجري", 405, 678);
-
-      // طاقم العمل
-      ctx.fillStyle = "#d1d5db";
-      ctx.font = "bold 12px Tahoma, Arial";
-      ctx.fillText("إنتاج تركي بن عبيد  •  فكرة وكتابة محمد خالد الوهيبي", 300, 725);
-      ctx.fillText("مدير التصوير عمرو العماري  •  مصمم الإنتاج محمد نبهان  •  مدير فني عهد موسى", 300, 747);
-      ctx.fillText("مساعد مخرج معتز طارق  •  تحرير إبراهيم جلال  •  المؤثرات البصرية زياد المسعود", 300, 769);
-      ctx.fillText("الصوت والموسيقى أحمد شبانه", 300, 791);
-
-      // خط فاصل وشعارات الرعاة
-      ctx.strokeStyle = "rgba(255,255,255,0.2)";
-      ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(40, 814); ctx.lineTo(560, 814); ctx.stroke();
-
-      ctx.fillStyle = "#9ca3af";
-      ctx.font = "bold 14px Tahoma, Arial";
-      ctx.fillText("Specter   •   Team Falcons   •   Jahez   •   مذهلة   •   AIIIX   •   cine crew", 300, 852);
-
-      return c.toDataURL("image/jpeg", 0.94);
-    }
-
+    // قائمة الأفلام المخصصة (تستخدم ملف البوستر الحقيقي IMG_4755.jpeg وإعلان X المباشر)
     const CUSTOM_MOVIES_CATALOG = [
       {
         id: 990001,
@@ -620,7 +460,7 @@
         arTitle: "عودة المحامي",
         enTitle: "",
         arOverview: "فيلم كوميدي درامي سعودي من إخراج وبطولة عبدالإله الصقعبي وعبدالله الهاجري، يعود فيه المحامي في مغامرة جديدة مليئة بالمواقف الساخرة والقضايا غير المتوقعة.",
-        customPosterUrl: null,
+        customPosterUrl: "IMG_4755.jpeg",
         poster_path: "",
         backdrop_path: "",
         original_language: "ar",
@@ -631,11 +471,11 @@
         popularity: 9999,
         cwCustomRating: "7.6/10",
         fullMovieVideoId: "97qV42lUZVc",
-        trailerSearchQueries: [
-          "اعلان فيلم عودة المحامي",
-          "برومو فيلم عودة المحامي عبدالإله الصقعبي",
-          "تريلر عودة المحامي"
-        ]
+        customTweetTrailer: {
+          user: "ccnewss",
+          tweetId: "2106720232916062242",
+          url: "https://x.com/ccnewss/status/2106720232916062242"
+        }
       }
     ];
 
@@ -643,17 +483,9 @@
       return CUSTOM_MOVIES_CATALOG.find(m => Number(m.id) === Number(id)) || null;
     }
 
-    function ensureCustomPosterReady(item) {
-      if (!item || !item.isCustomMovie) return "";
-      if (!item.customPosterUrl) {
-        item.customPosterUrl = generateLawyerReturnPosterDataUrl();
-      }
-      return item.customPosterUrl;
-    }
-
     function getItemPosterUrl(item, fallbackTitle = "No Poster") {
       if (item && item.isCustomMovie) {
-        return ensureCustomPosterReady(item);
+        return item.customPosterUrl || "IMG_4755.jpeg";
       }
       if (item && item.customPosterUrl) return item.customPosterUrl;
       if (item && item.poster_path) return `${IMG_BASE}${item.poster_path}`;
@@ -689,6 +521,85 @@
         return CUSTOM_FULL_WATCH_VIDEOS["and_then_there_were_none"];
       }
       return null;
+    }
+
+    // جلب وتشغيل فيديو تغريدة X / تويتر مباشرة داخل مشغل الموقع بدون أي انتقال خارجي
+    const resolvedTweetVideoCache = new Map();
+
+    async function fetchDirectTwitterVideoUrl(user, tweetId) {
+      const cacheKey = `${user}_${tweetId}`;
+      if (resolvedTweetVideoCache.has(cacheKey)) {
+        return resolvedTweetVideoCache.get(cacheKey);
+      }
+
+      const apiUrls = [
+        `https://api.fxtwitter.com/${user}/status/${tweetId}`,
+        `https://api.vxtwitter.com/${user}/status/${tweetId}`
+      ];
+
+      for (const apiUrl of apiUrls) {
+        try {
+          const res = await fetch(apiUrl).then(r => r.json());
+          const fxVideos = res?.tweet?.media?.videos;
+          if (Array.isArray(fxVideos) && fxVideos.length > 0 && fxVideos[0].url) {
+            resolvedTweetVideoCache.set(cacheKey, fxVideos[0].url);
+            return fxVideos[0].url;
+          }
+          const vxExtended = res?.media_extended;
+          if (Array.isArray(vxExtended)) {
+            const vidObj = vxExtended.find(m => m.type === "video" && m.url);
+            if (vidObj) {
+              resolvedTweetVideoCache.set(cacheKey, vidObj.url);
+              return vidObj.url;
+            }
+          }
+          if (Array.isArray(res?.mediaURLs) && res.mediaURLs.length > 0) {
+            const mp4 = res.mediaURLs.find(u => u.includes(".mp4"));
+            if (mp4) {
+              resolvedTweetVideoCache.set(cacheKey, mp4);
+              return mp4;
+            }
+          }
+        } catch {}
+      }
+
+      return `https://d.fxtwitter.com/${user}/status/${tweetId}.mp4`;
+    }
+
+    async function playCustomTweetTrailerInline(item, shouldScroll = true) {
+      if (!item || !item.customTweetTrailer) return;
+      activePlaybackToken++;
+      const token = activePlaybackToken;
+      if (shouldScroll) scrollToPlayerTop();
+
+      const videoContainer = document.getElementById("videoContainer");
+      const rotateBtn = document.getElementById("rotateFsBtn");
+      const bannerLabel = `إعلان فيلم ${item.arTitle}`;
+      document.getElementById("nowPlayingText").textContent = `⚡ جاري تشغيل ${bannerLabel}...`;
+      rotateBtn.style.display = "inline-block";
+      destroyActiveYtPlayer();
+
+      videoContainer.innerHTML = `<div class="video-fallback">⚡ جاري تحميل ${escapeHtml(bannerLabel)} داخل المشغل...</div>`;
+
+      const { user, tweetId } = item.customTweetTrailer;
+      const directMp4Url = await fetchDirectTwitterVideoUrl(user, tweetId);
+      if (token !== activePlaybackToken) return;
+
+      document.getElementById("nowPlayingText").textContent = `🎬 ${bannerLabel}`;
+      const posterAttr = item.customPosterUrl ? `poster="${escapeHtml(item.customPosterUrl)}"` : "";
+
+      videoContainer.innerHTML = `
+        <video id="inlineTweetVideoPlayer" controls autoplay playsinline webkit-playsinline preload="auto" ${posterAttr}>
+          <source src="${escapeHtml(directMp4Url)}" type="video/mp4" />
+          <source src="https://d.fxtwitter.com/${user}/status/${tweetId}.mp4" type="video/mp4" />
+          <source src="https://d.vxtwitter.com/${user}/status/${tweetId}.mp4" type="video/mp4" />
+        </video>
+      `;
+
+      const vidEl = document.getElementById("inlineTweetVideoPlayer");
+      if (vidEl) {
+        vidEl.play().catch(() => {});
+      }
     }
 
     let currentTab = "movie", arabicMediaType = "movie", isBestActive = false, isNewActive = false;
@@ -1002,10 +913,6 @@
       const typeWordAr = item.mediaType === "tv" ? "مسلسل" : "فيلم";
       const netName = (item.networks && item.networks[0] && item.networks[0].name) ? item.networks[0].name : "";
       const meta = { enShow: enName, arShow: arName, year };
-
-      if (item.trailerSearchQueries && item.trailerSearchQueries.length > 0) {
-        return item.trailerSearchQueries.map(q => ({ q, tag: "إعلان رسمي", isClip: false, meta }));
-      }
 
       if (isArabicOrTurkishWork(item)) {
         return [
@@ -1536,13 +1443,14 @@
         backdrop_path: item.backdrop_path || "", original_language: item.original_language || "",
         release_date: item.release_date || item.first_air_date || "", vote_average: item.vote_average || 0,
         isCustomMovie: !!item.isCustomMovie, cwCustomRating: item.cwCustomRating || "",
-        fullMovieVideoId: item.fullMovieVideoId || ""
+        fullMovieVideoId: item.fullMovieVideoId || "",
+        customPosterUrl: item.customPosterUrl || "",
+        customTweetTrailer: item.customTweetTrailer || null
       });
       setSavedList(list);
       if (currentTab === "saved") renderSavedList();
     }
 
-    // حفظ بيانات الأعمال والحلقات المقيّمة لعرضها في تبويب "تقييماتي"
     function getRatedMetaList() {
       try { return JSON.parse(localStorage.getItem(STORAGE_RATED_META_KEY) || "[]"); } catch { return []; }
     }
@@ -1576,6 +1484,8 @@
         isCustomMovie: !!item.isCustomMovie,
         cwCustomRating: item.cwCustomRating || "",
         fullMovieVideoId: item.fullMovieVideoId || "",
+        customPosterUrl: item.customPosterUrl || "",
+        customTweetTrailer: item.customTweetTrailer || null,
         userScore: score,
         updatedAt: Date.now()
       });
@@ -2031,7 +1941,6 @@
       }
     }
 
-    // عرض قائمة الأعمال والحلقات المقيّمة في خانة "تقييماتي"
     function renderRatedWorksList() {
       const grid = document.getElementById("mediaGrid");
       const info = document.getElementById("resultsInfo");
@@ -2146,7 +2055,6 @@
     async function fetchSingleItemBilingual(id, mediaType) {
       const custom = getCustomMovieById(id);
       if (custom) {
-        ensureCustomPosterReady(custom);
         return { ...custom };
       }
       try {
@@ -2257,7 +2165,6 @@
       if (mediaType !== "movie") return [];
       const normQ = normalizeArabic(queryText || "");
       return CUSTOM_MOVIES_CATALOG.filter(m => {
-        ensureCustomPosterReady(m);
         if (genre && !(m.genre_ids || []).includes(Number(genre))) return false;
         if (year && !(m.release_date || "").startsWith(String(year))) return false;
         if (normQ) {
@@ -2374,7 +2281,6 @@
           }
         }
 
-        // إدراج فيلم "عودة المحامي" في الصفحة الأولى عند تطابق الشروط
         if (reset && mediaType === "movie") {
           const customMatches = getMatchingCustomMovies(mediaType, genre, year, currentMode === "search" ? rawSearchInput : "");
           if (customMatches.length > 0) {
@@ -2758,7 +2664,7 @@
             <button type="button" class="full-watch-special-btn trailer-alt" id="triggerCustomTrailerBtn">▶ مشاهدة الإعلان</button>
           </div>`;
         document.getElementById("triggerFullWatchBtn").onclick = () => playCustomFullWatchVideo(customFullCfg, true);
-        document.getElementById("triggerCustomTrailerBtn").onclick = () => playSeriesMainTrailer(true);
+        document.getElementById("triggerCustomTrailerBtn").onclick = () => playCustomTweetTrailerInline(item, true);
       } else if (customFullCfg) {
         specialBox.innerHTML = `<button type="button" class="full-watch-special-btn" id="triggerFullWatchBtn">${escapeHtml(customFullCfg.btnLabel)}</button>`;
         document.getElementById("triggerFullWatchBtn").onclick = () => playCustomFullWatchVideo(customFullCfg, true);
@@ -2771,21 +2677,28 @@
       document.getElementById("trailerModal").classList.add("open");
       scrollToPlayerTop();
 
-      if (!isCwCustom) {
-        ensureArabicText(item.arOverview).then(arStory => {
-          if (activeModalItem && activeModalItem.id === item.id) {
-            item.arOverview = arStory;
-            document.getElementById("modalOverview").textContent = arStory;
-          }
-        });
-
-        fetchRealImdbScore(item.id, item.mediaType).then(realImdb => {
-          if (realImdb && activeModalItem && activeModalItem.id === item.id) {
-            const pill = document.querySelector("#modalMeta .imdb-pill");
-            if (pill) pill.textContent = `IMDb ★ ${realImdb.toFixed(1)}/10`;
-          }
-        });
+      if (isCwCustom) {
+        if (customFullCfg) {
+          playCustomFullWatchVideo(customFullCfg, false);
+        } else if (item.customTweetTrailer) {
+          playCustomTweetTrailerInline(item, false);
+        }
+        return;
       }
+
+      ensureArabicText(item.arOverview).then(arStory => {
+        if (activeModalItem && activeModalItem.id === item.id) {
+          item.arOverview = arStory;
+          document.getElementById("modalOverview").textContent = arStory;
+        }
+      });
+
+      fetchRealImdbScore(item.id, item.mediaType).then(realImdb => {
+        if (realImdb && activeModalItem && activeModalItem.id === item.id) {
+          const pill = document.querySelector("#modalMeta .imdb-pill");
+          if (pill) pill.textContent = `IMDb ★ ${realImdb.toFixed(1)}/10`;
+        }
+      });
 
       if (customFullCfg) {
         playCustomFullWatchVideo(customFullCfg, false);
@@ -2795,7 +2708,7 @@
 
       const mainQueries = buildMainMediaQueries(item);
       const [tmdbVideos, searchedMain] = await Promise.all([
-        isCwCustom ? Promise.resolve([]) : fetchAllTmdbVideos(`${BASE_URL}/${item.mediaType}/${item.id}/videos`),
+        fetchAllTmdbVideos(`${BASE_URL}/${item.mediaType}/${item.id}/videos`),
         fetchOrderedMultiSourceClips(mainQueries)
       ]);
 
@@ -2816,7 +2729,7 @@
         });
       }
 
-      if (item.mediaType === "tv" && !isCwCustom) {
+      if (item.mediaType === "tv") {
         try {
           const tvDetails = await fetch(`${BASE_URL}/tv/${item.id}?api_key=${TMDB_API_KEY}&language=ar-SA`).then(r => r.json());
           if (tvDetails && tvDetails.networks) {
@@ -3110,12 +3023,13 @@
 
     async function loadPosterForCanvas(itemOrPath) {
       if (itemOrPath && typeof itemOrPath === "object" && itemOrPath.isCustomMovie) {
-        const dataUrl = ensureCustomPosterReady(itemOrPath);
+        const localUrl = itemOrPath.customPosterUrl || "IMG_4755.jpeg";
         return await new Promise(resolve => {
           const im = new Image();
+          im.crossOrigin = "anonymous";
           im.onload = () => resolve(im);
           im.onerror = () => resolve(null);
-          im.src = dataUrl;
+          im.src = localUrl;
         });
       }
       const posterPath = typeof itemOrPath === "string" ? itemOrPath : (itemOrPath && itemOrPath.poster_path);
@@ -3635,6 +3549,10 @@
 
     function playSeriesMainTrailer(shouldScroll = false) {
       if (!activeModalItem) return;
+      if (activeModalItem.customTweetTrailer) {
+        playCustomTweetTrailerInline(activeModalItem, shouldScroll);
+        return;
+      }
       playFirstWorkingVideo(activeSeriesMainVideos, {
         label: activeModalItem.mediaType === "tv" ? "إعلان العمل الرئيسي" : "إعلان الفيلم",
         isMainSeriesTrailer: true,
@@ -3858,7 +3776,6 @@
     }
     function toggleSaveCurrent() { if (activeModalItem) { toggleSaveItem(activeModalItem); updateModalSaveButton(); } }
 
-    // تقييم العمل الشخصي مع اختيار الفاصلة العشرية من 0.1 إلى 0.9
     function renderModalUserRating() {
       if (!activeModalItem) return;
       const sc = Number(getUserRating(activeModalItem.id, activeModalItem.mediaType) || 0);
