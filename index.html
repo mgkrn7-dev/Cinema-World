@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>سينما وورلد | مكتبة الأفلام والمسلسلات والأنمي (1970 - 2026)</title>
-  <meta name="description" content="استكشف وقيّم آلاف الأفلام والمسلسلات العالمية والعربية والأنمي بتقييمات IMDb وجدول الحلقات والمواسم." />
+  <title>سينما وورلد | مكتبة الأفلام والمسلسلات والممثلين والأنمي (1970 - 2026)</title>
+  <meta name="description" content="استكشف وقيّم آلاف الأفلام والمسلسلات العالمية والعربية والممثلين والأنمي بتقييمات IMDb وجدول الحلقات والمواسم." />
   <meta name="google-site-verification" content="44l26ogbKjO5-W_XaSzMSNGSese-FUbwCMXSPp1_L8g" />
   <style>
     :root {
@@ -20,7 +20,7 @@
     .logo { display: flex; align-items: center; gap: 8px; font-size: 1.35rem; font-weight: 800; color: #fff; text-decoration: none; cursor: pointer; }
     .logo span { background: var(--primary); padding: 3px 9px; border-radius: 8px; font-size: 1rem; }
     .type-tabs { display: flex; flex-wrap: wrap; background: var(--bg); padding: 4px; border-radius: 12px; border: 1px solid var(--border); gap: 4px; }
-    .tab-btn { background: transparent; border: none; color: var(--muted); padding: 8px 13px; border-radius: 9px; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .tab-btn { background: transparent; border: none; color: var(--muted); padding: 8px 12px; border-radius: 9px; font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
     .tab-btn.active { background: var(--primary); color: #fff; }
     .saved-count-badge { background: rgba(255,255,255,0.2); padding: 1px 7px; border-radius: 10px; font-size: 0.78rem; margin-right: 4px; }
     .controls-section { max-width: 1380px; margin: 16px auto 10px; padding: 0 16px; }
@@ -53,6 +53,26 @@
       border-color: #f87171; color: #ffffff; box-shadow: 0 0 18px rgba(229, 9, 20, 0.45);
     }
 
+    /* شريط ملف الممثل المفتوح */
+    .actor-profile-banner {
+      max-width: 1380px; margin: 14px auto 10px; padding: 16px;
+      background: linear-gradient(135deg, #141824 0%, #1b2236 100%);
+      border: 1px solid var(--border); border-radius: 16px;
+      display: none; flex-direction: column; gap: 14px;
+    }
+    .actor-profile-banner.show { display: flex; }
+    .actor-banner-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .actor-bio-side { display: flex; align-items: center; gap: 14px; }
+    .actor-avatar-lg { width: 78px; height: 78px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); background: #0b0d13; flex-shrink: 0; }
+    .actor-names-box h2 { font-size: 1.2rem; font-weight: 900; color: #fff; }
+    .actor-names-box p { font-size: 0.92rem; color: var(--accent); font-weight: 700; }
+    .actor-names-box small { color: var(--muted); font-size: 0.82rem; display: block; margin-top: 2px; }
+    .back-actors-btn { background: var(--bg); border: 1px solid var(--border); color: #fff; padding: 9px 15px; border-radius: 10px; font-weight: 800; font-size: 0.86rem; cursor: pointer; }
+    .back-actors-btn:hover { border-color: var(--primary); background: var(--primary); }
+    .actor-credits-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .actor-credit-tab { background: var(--bg); border: 1px solid var(--border); color: var(--muted); padding: 10px; border-radius: 10px; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
+    .actor-credit-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
     .status-bar { max-width: 1380px; margin: 14px auto 10px; padding: 0 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 0.92rem; }
     .badge-live { background: rgba(245, 197, 24, 0.15); color: #f5c518; border: 1px solid rgba(245, 197, 24, 0.45); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 800; }
     .media-grid { max-width: 1380px; margin: 0 auto; padding: 8px 16px 36px; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
@@ -62,6 +82,7 @@
     .poster-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .rank-badge { position: absolute; bottom: 10px; right: 10px; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; padding: 3px 9px; border-radius: 8px; font-size: 0.82rem; font-weight: 900; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,0.6); }
     .new-release-badge { position: absolute; bottom: 10px; right: 10px; background: linear-gradient(135deg, #e50914, #b91c1c); color: #ffffff; padding: 3px 9px; border-radius: 8px; font-size: 0.76rem; font-weight: 900; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+    .media-type-pill { position: absolute; bottom: 10px; right: 10px; background: rgba(29, 78, 216, 0.94); color: #fff; padding: 3px 8px; border-radius: 7px; font-size: 0.74rem; font-weight: 800; z-index: 2; }
     .rating-badge { position: absolute; top: 10px; right: 10px; background: rgba(11,13,19,0.94); color: var(--accent); padding: 4px 8px; border-radius: 8px; font-size: 0.78rem; font-weight: 900; border: 1px solid rgba(245,197,24,0.55); z-index: 2; }
     .rating-badge.no-rate { color: var(--muted); border-color: var(--border); font-size: 0.74rem; }
     .user-rating-pill { position: absolute; bottom: 40px; right: 10px; background: rgba(16,185,129,0.94); color: #fff; padding: 3px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; z-index: 2; }
@@ -69,8 +90,9 @@
     .fav-icon-btn { position: absolute; bottom: 10px; left: 10px; background: rgba(11,13,19,0.88); border: 1px solid var(--border); color: #fff; width: 35px; height: 35px; border-radius: 50%; font-size: 1rem; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 3; }
     .fav-icon-btn.saved { background: var(--primary); border-color: var(--primary); }
     .card-body { padding: 11px 13px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 7px; }
-    .card-title { font-size: 0.96rem; font-weight: 700; color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .card-sub { font-size: 0.8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-title { font-size: 0.96rem; font-weight: 800; color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-sub { font-size: 0.82rem; color: var(--accent); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-known { font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .trailer-btn { width: 100%; background: rgba(229,9,20,0.14); border: 1px solid rgba(229,9,20,0.45); color: #fff; padding: 8px; border-radius: 9px; font-size: 0.83rem; font-weight: 700; cursor: pointer; }
     .card:hover .trailer-btn { background: var(--primary); border-color: var(--primary); }
     .load-more-wrap { text-align: center; padding: 8px 16px 50px; }
@@ -213,6 +235,7 @@
       <div class="type-tabs">
         <button type="button" class="tab-btn active" id="tab-movie" onclick="switchType('movie')">🎬 الأفلام</button>
         <button type="button" class="tab-btn" id="tab-tv" onclick="switchType('tv')">📺 المسلسلات</button>
+        <button type="button" class="tab-btn" id="tab-actors" onclick="switchType('actors')">🎭 الممثلون</button>
         <button type="button" class="tab-btn" id="tab-arabic" onclick="switchType('arabic')">🇸🇦 الأعمال العربية</button>
         <button type="button" class="tab-btn" id="tab-saved" onclick="switchType('saved')">❤️ قائمتي <span class="saved-count-badge" id="savedCountBadge">0</span></button>
       </div>
@@ -225,12 +248,12 @@
       <button type="button" class="arabic-sub-btn" id="arSub-tv" onclick="switchArabicMediaType('tv')">📺 مسلسلات عربية</button>
     </div>
 
-    <div class="search-bar">
+    <div class="search-bar" id="mainSearchBar">
       <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن فيلم أو مسلسل أو أنمي بالعربي أو الإنجليزي..." onkeydown="if(event.key==='Enter') handleSearch()" />
       <button type="button" class="search-btn" onclick="handleSearch()">بحث</button>
     </div>
 
-    <div class="filters-box">
+    <div class="filters-box" id="filtersBox">
       <div class="filters-row">
         <div class="filter-group">
           <label>التصنيف / النوع</label>
@@ -255,6 +278,26 @@
           <span>🔥 نزل حديثاً</span>
         </button>
       </div>
+    </div>
+  </section>
+
+  <!-- شريط أعمال الممثل المختار -->
+  <section class="actor-profile-banner" id="actorProfileBanner">
+    <div class="actor-banner-top">
+      <div class="actor-bio-side">
+        <img id="actorBannerImg" class="actor-avatar-lg" alt="صورة الممثل" />
+        <div class="actor-names-box">
+          <h2 id="actorBannerArName">اسم الممثل</h2>
+          <p id="actorBannerEnName">Actor Name</p>
+          <small id="actorBannerMeta">أشهر الأعمال السينمائية والتلفزيونية</small>
+        </div>
+      </div>
+      <button type="button" class="back-actors-btn" onclick="backToActorsList()">⬅ العودة لقائمة الممثلين</button>
+    </div>
+    <div class="actor-credits-tabs">
+      <button type="button" class="actor-credit-tab active" id="acTab-all" onclick="filterActorCredits('all')">🎬📺 الكل (أفلام ومسلسلات)</button>
+      <button type="button" class="actor-credit-tab" id="acTab-movie" onclick="filterActorCredits('movie')">🎬 الأفلام فقط</button>
+      <button type="button" class="actor-credit-tab" id="acTab-tv" onclick="filterActorCredits('tv')">📺 المسلسلات فقط</button>
     </div>
   </section>
 
@@ -380,10 +423,93 @@
     let tableZoomScale = 1, pinchStartDist = 0, pinchStartScale = 1;
     let currentQueueState = { queue: [], idx: 0, token: 0, label: "", isMain: false };
 
+    let selectedActor = null;
+    let actorAllCredits = [];
+    let actorCreditFilter = "all";
+
     const translationCache = new Map();
     const liveImdbCache = new Map();
     const ytSearchCache = new Map();
     const ytInFlightCache = new Map();
+
+    const ACTOR_ARABIC_NAMES = {
+      "Leonardo DiCaprio": "ليوناردو دي كابريو",
+      "Tom Cruise": "توم كروز",
+      "Brad Pitt": "براد بيت",
+      "Johnny Depp": "جوني ديب",
+      "Robert Downey Jr.": "روبرت داوني جونيور",
+      "Al Pacino": "آل باتشينو",
+      "Robert De Niro": "روبرت دي نيرو",
+      "Morgan Freeman": "مورغان فريمان",
+      "Denzel Washington": "دنزل واشنطن",
+      "Tom Hanks": "توم هانكس",
+      "Christian Bale": "كريستيان بيل",
+      "Matthew McConaughey": "ماثيو ماكونهي",
+      "Cillian Murphy": "كيليان مورفي",
+      "Bryan Cranston": "براين كرانستون",
+      "Aaron Paul": "آرون بول",
+      "Keanu Reeves": "كيانو ريفز",
+      "Will Smith": "ويل سميث",
+      "Dwayne Johnson": "دوين جونسون",
+      "Jason Statham": "جيسون ستاثام",
+      "Vin Diesel": "فين ديزل",
+      "Scarlett Johansson": "سكارليت جوهانسون",
+      "Margot Robbie": "مارغوت روبي",
+      "Emma Stone": "إيما ستون",
+      "Jennifer Lawrence": "جينيفر لورنس",
+      "Anne Hathaway": "آن هاثاواي",
+      "Natalie Portman": "ناتالي بورتمان",
+      "Angelina Jolie": "أنجلينا جولي",
+      "Joaquin Phoenix": "خواكين فينيكس",
+      "Heath Ledger": "هيث ليدجر",
+      "Ryan Gosling": "رايان غوسلينغ",
+      "Ryan Reynolds": "رايان رينولدز",
+      "Hugh Jackman": "هيو جاكمان",
+      "Chris Hemsworth": "كريس هيمسوورث",
+      "Chris Evans": "كريس إيفانز",
+      "Tom Holland": "توم هولاند",
+      "Zendaya": "زيندايا",
+      "Timothée Chalamet": "تيموثي شالاميه",
+      "Pedro Pascal": "بيدرو باسكال",
+      "Henry Cavill": "هنري كافيل",
+      "Ben Affleck": "بن أفليك",
+      "Matt Damon": "مات ديمون",
+      "Samuel L. Jackson": "صامويل إل جاكسون",
+      "Anthony Hopkins": "أنتوني هوبكنز",
+      "Clint Eastwood": "كلينت إيستوود",
+      "Arnold Schwarzenegger": "أرنولد شوارزنيغر",
+      "Sylvester Stallone": "سيلفستر ستالون",
+      "Jackie Chan": "جاكي شان",
+      "Liam Neeson": "ليام نيسون",
+      "Mel Gibson": "ميل غيبسون",
+      "Russell Crowe": "راسل كرو",
+      "Nicolas Cage": "نيكولاس كيج",
+      "Jim Carrey": "جيم كاري",
+      "Adam Sandler": "آدم ساندلر",
+      "Jake Gyllenhaal": "جيك جيلنهال",
+      "Mark Ruffalo": "مارك رافالو",
+      "Benedict Cumberbatch": "بنديكت كومبرباتش",
+      "Daniel Craig": "دانيال كريغ",
+      "Daniel Radcliffe": "دانيال رادكليف",
+      "Emma Watson": "إيما واتسون",
+      "Millie Bobby Brown": "ميلي بوبي براون",
+      "Jenna Ortega": "جينا أورتيغا",
+      "Sydney Sweeney": "سيدني سويني",
+      "Ana de Armas": "آنا دي أرماس",
+      "Gal Gadot": "غال غادوت",
+      "Mads Mikkelsen": "مادس ميكلسن",
+      "Giancarlo Esposito": "جيانكارلو إسبوزيتو",
+      "Bob Odenkirk": "بوب أودينكيرك",
+      "Rami Malek": "رامي مالك",
+      "Oscar Isaac": "أوسكار إسحاق",
+      "Willem Dafoe": "ويليم دافو",
+      "Gary Oldman": "غاري أولدمان",
+      "Edward Norton": "إدوارد نورتون",
+      "Kevin Spacey": "كيفن سبيسي",
+      "Kit Harington": "كيت هارينغتون",
+      "Emilia Clarke": "إميليا كلارك",
+      "Peter Dinklage": "بيتر دينكلاج"
+    };
 
     const IMDB_SCORES = {
       "movie_278": 9.3, "movie_238": 9.2, "movie_155": 9.0, "movie_240": 9.0, "movie_389": 9.0,
@@ -463,7 +589,11 @@
       if (!str) return false;
       const arMatches = (str.match(/[\u0600-\u06FF]/g) || []).length;
       const latinMatches = (str.match(/[a-zA-Z]/g) || []).length;
-      return arMatches >= 4 && arMatches > latinMatches;
+      return arMatches >= 3 && arMatches > latinMatches;
+    }
+
+    function containsArabicChars(str) {
+      return /[\u0600-\u06FF]/.test(str || "");
     }
 
     function isArabicOrTurkishWork(item) {
@@ -552,7 +682,6 @@
       ];
     }
 
-    // استخراج معرفات فيديوهات يوتيوب الحقيقية من 6 مسارات متوازية سريعة تعمل في السعودية
     function parseVideoItemsFromResponse(rawList, nodeType, tag, allowClipFallback) {
       const valid = [];
       for (const v of (rawList || []).slice(0, 7)) {
@@ -573,7 +702,6 @@
       return valid;
     }
 
-    // المسار 1: استدعاء واجهة YouTube الداخلية مباشرة عبر corsproxy السريع
     function fetchYoutubeInternalApi(queryText, tag, allowClipFallback) {
       return new Promise((resolve, reject) => {
         const ctrl = new AbortController();
@@ -618,7 +746,6 @@
       });
     }
 
-    // المسار 2: سحب صفحة نتائج يوتيوب عبر corsproxy.io
     function fetchYoutubeSearchHtmlViaCorsProxy(queryText, tag) {
       return new Promise((resolve, reject) => {
         const ctrl = new AbortController();
@@ -648,7 +775,6 @@
       });
     }
 
-    // المسار 3: سيرفرات Invidious / Piped المباشرة
     const DIRECT_YT_NODES = [
       { type: "inv", url: "https://inv.nadeko.net" },
       { type: "inv", url: "https://invidious.nerdvpn.de" },
@@ -782,6 +908,19 @@
         translationCache.set(text, finalArabic);
       }
       return finalArabic || text;
+    }
+
+    async function getActorArabicName(enName, tmdbArName) {
+      if (tmdbArName && containsArabicChars(tmdbArName)) return tmdbArName;
+      if (ACTOR_ARABIC_NAMES[enName]) return ACTOR_ARABIC_NAMES[enName];
+      const cacheKey = `actor_${enName}`;
+      if (translationCache.has(cacheKey)) return translationCache.get(cacheKey);
+      const tr = await translateChunkToArabic(enName);
+      if (tr && containsArabicChars(tr)) {
+        translationCache.set(cacheKey, tr);
+        return tr;
+      }
+      return enName;
     }
 
     async function fetchRealImdbScore(tmdbId, mediaType) {
@@ -1012,14 +1151,20 @@
 
     function switchType(tab) {
       currentTab = tab;
-      ["movie", "tv", "arabic", "saved"].forEach(t => {
+      selectedActor = null;
+      document.getElementById("actorProfileBanner").classList.remove("show");
+
+      ["movie", "tv", "actors", "arabic", "saved"].forEach(t => {
         const btn = document.getElementById(`tab-${t}`);
         if (btn) btn.classList.toggle("active", t === tab);
       });
+
       const controls = document.getElementById("controlsSection");
+      const filtersBox = document.getElementById("filtersBox");
       const arabicSubTabs = document.getElementById("arabicSubTabs");
       const loadMoreBtn = document.getElementById("loadMoreBtn");
       const savedShareWrap = document.getElementById("savedShareWrap");
+      const searchInput = document.getElementById("searchInput");
 
       if (tab === "saved") {
         controls.style.display = "none";
@@ -1028,8 +1173,23 @@
         renderSavedList();
         return;
       }
+
       savedShareWrap.style.display = "none";
       controls.style.display = "block";
+
+      if (tab === "actors") {
+        arabicSubTabs.style.display = "none";
+        filtersBox.style.display = "none";
+        searchInput.placeholder = "ابحث عن ممثل أجنبي بالعربي أو الإنجليزي (مثل: ليوناردو دي كابريو، Tom Cruise)...";
+        currentQuery = "";
+        searchInput.value = "";
+        currentMode = "discover";
+        fetchForeignActors(true);
+        return;
+      }
+
+      filtersBox.style.display = "flex";
+      searchInput.placeholder = "ابحث عن فيلم أو مسلسل أو أنمي بالعربي أو الإنجليزي...";
       arabicSubTabs.style.display = tab === "arabic" ? "flex" : "none";
       populateGenres();
       currentMode = (currentMode === "search" && currentQuery && !isBestActive && !isNewActive) ? "search" : "discover";
@@ -1043,6 +1203,233 @@
       populateGenres();
       currentMode = "discover";
       fetchMedia(true);
+    }
+
+    function isForeignActor(person) {
+      if (!person || person.known_for_department !== "Acting") return false;
+      const origName = person.original_name || person.name || "";
+      if (containsArabicChars(origName)) return false;
+      const known = person.known_for || [];
+      if (known.length > 0 && known.every(k => k.original_language === "ar")) return false;
+      return true;
+    }
+
+    async function fetchForeignActors(reset = false) {
+      const grid = document.getElementById("mediaGrid");
+      const loadMoreBtn = document.getElementById("loadMoreBtn");
+      const info = document.getElementById("resultsInfo");
+
+      if (reset) {
+        currentPage = 1;
+        grid.innerHTML = '<div class="loader">🎭 جاري تحميل أشهر الممثلين العالميين...</div>';
+        loadMoreBtn.style.display = "none";
+      } else {
+        loadMoreBtn.disabled = true;
+        loadMoreBtn.textContent = "جاري التحميل...";
+      }
+
+      try {
+        const rawSearch = document.getElementById("searchInput").value.trim();
+        let endpoint = "";
+        if (rawSearch) {
+          endpoint = `${BASE_URL}/search/person?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(rawSearch)}&include_adult=false&page=${currentPage}`;
+        } else {
+          endpoint = `${BASE_URL}/person/popular?api_key=${TMDB_API_KEY}&page=${currentPage}`;
+        }
+
+        const [arRes, enRes] = await Promise.all([
+          fetch(`${endpoint}&language=ar-SA`).then(r => r.json()),
+          fetch(`${endpoint}&language=en-US`).then(r => r.json())
+        ]);
+
+        totalPages = enRes.total_pages || 1;
+        totalResults = enRes.total_results || 0;
+
+        const arMap = new Map();
+        (arRes.results || []).forEach(p => arMap.set(p.id, p));
+
+        const foreignActors = (enRes.results || [])
+          .filter(isForeignActor)
+          .map(enP => {
+            const arP = arMap.get(enP.id) || {};
+            return {
+              ...enP,
+              enName: enP.name || enP.original_name || "",
+              tmdbArName: arP.name || ""
+            };
+          });
+
+        if (reset) grid.innerHTML = "";
+
+        if (foreignActors.length === 0 && reset) {
+          grid.innerHTML = '<div class="loader">❌ لم يتم العثور على ممثل أجنبي بهذا الاسم.</div>';
+          info.textContent = "0 ممثل";
+          return;
+        }
+
+        renderActorCards(foreignActors);
+        info.textContent = rawSearch
+          ? `نتائج البحث في الممثلين الأجانب (صفحة ${currentPage} من ${totalPages})`
+          : `أشهر الممثلين العالميين • اضغط على أي ممثل لعرض جميع أفلامه ومسلسلاته`;
+
+        if (currentPage < totalPages) {
+          loadMoreBtn.style.display = "inline-block";
+          loadMoreBtn.disabled = false;
+          loadMoreBtn.textContent = "عرض المزيد من الممثلين ⬇";
+        } else {
+          loadMoreBtn.style.display = "none";
+        }
+      } catch {
+        if (reset) grid.innerHTML = '<div class="loader">⚠️ تعذر تحميل قائمة الممثلين، تأكد من الاتصال.</div>';
+      }
+    }
+
+    function renderActorCards(actors) {
+      const grid = document.getElementById("mediaGrid");
+      actors.forEach(actor => {
+        const initialAr = (actor.tmdbArName && containsArabicChars(actor.tmdbArName))
+          ? actor.tmdbArName
+          : (ACTOR_ARABIC_NAMES[actor.enName] || actor.enName);
+
+        const knownTitles = (actor.known_for || [])
+          .map(k => k.title || k.name || "")
+          .filter(Boolean)
+          .slice(0, 2)
+          .join(" • ");
+
+        const photoUrl = actor.profile_path
+          ? `${IMG_BASE}${actor.profile_path}`
+          : `https://placehold.co/500x750/141824/ffffff?text=${encodeURIComponent(actor.enName)}`;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="poster-wrap">
+            <img src="${photoUrl}" alt="${escapeHtml(actor.enName)}" loading="lazy" />
+            <span class="year-badge">🎭 ممثل</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-title" data-actor-ar="${actor.id}">${escapeHtml(initialAr)}</div>
+              <div class="card-sub">${escapeHtml(actor.enName)}</div>
+              ${knownTitles ? `<div class="card-known">أشهر أعماله: ${escapeHtml(knownTitles)}</div>` : ""}
+            </div>
+            <button type="button" class="trailer-btn">🎬 عرض جميع أفلامه ومسلسلاته</button>
+          </div>
+        `;
+
+        card.onclick = () => openActorFilmography(actor, card.querySelector(`[data-actor-ar="${actor.id}"]`)?.textContent || initialAr);
+        grid.appendChild(card);
+
+        getActorArabicName(actor.enName, actor.tmdbArName).then(arName => {
+          const el = card.querySelector(`[data-actor-ar="${actor.id}"]`);
+          if (el && arName) el.textContent = arName;
+        });
+      });
+    }
+
+    async function openActorFilmography(actor, resolvedArName) {
+      selectedActor = { ...actor, arName: resolvedArName || actor.enName };
+      actorCreditFilter = "all";
+
+      document.getElementById("controlsSection").style.display = "none";
+      document.getElementById("loadMoreBtn").style.display = "none";
+
+      const banner = document.getElementById("actorProfileBanner");
+      banner.classList.add("show");
+      document.getElementById("actorBannerImg").src = actor.profile_path
+        ? `${IMG_BASE}${actor.profile_path}`
+        : `https://placehold.co/200x200/141824/ffffff?text=Actor`;
+      document.getElementById("actorBannerArName").textContent = selectedActor.arName;
+      document.getElementById("actorBannerEnName").textContent = actor.enName;
+      document.getElementById("actorBannerMeta").textContent = "⏳ جاري جلب جميع الأفلام والمسلسلات...";
+
+      ["all", "movie", "tv"].forEach(k => {
+        document.getElementById(`acTab-${k}`).classList.toggle("active", k === "all");
+      });
+
+      const grid = document.getElementById("mediaGrid");
+      grid.innerHTML = '<div class="loader">🎬 جاري تحميل جميع أفلام ومسلسلات الممثل...</div>';
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      try {
+        const [arCredits, enCredits] = await Promise.all([
+          fetch(`${BASE_URL}/person/${actor.id}/combined_credits?api_key=${TMDB_API_KEY}&language=ar-SA`).then(r => r.json()),
+          fetch(`${BASE_URL}/person/${actor.id}/combined_credits?api_key=${TMDB_API_KEY}&language=en-US`).then(r => r.json())
+        ]);
+
+        const arMap = new Map();
+        (arCredits.cast || []).forEach(c => arMap.set(`${c.media_type}_${c.id}`, c));
+
+        const seen = new Set();
+        const combined = [];
+
+        (enCredits.cast || []).forEach(enItem => {
+          if (enItem.media_type !== "movie" && enItem.media_type !== "tv") return;
+          const gIds = enItem.genre_ids || [];
+          if (gIds.includes(10767) || gIds.includes(10763)) return;
+
+          const uniqueKey = `${enItem.media_type}_${enItem.id}`;
+          if (seen.has(uniqueKey)) return;
+          seen.add(uniqueKey);
+
+          const arItem = arMap.get(uniqueKey) || {};
+          combined.push({
+            ...enItem,
+            mediaType: enItem.media_type,
+            arTitle: arItem.title || arItem.name || "",
+            enTitle: enItem.title || enItem.name || "",
+            arOverview: arItem.overview || enItem.overview || "لا يوجد وصف متاح حالياً."
+          });
+        });
+
+        combined.sort((a, b) => ((b.vote_count || 0) * 1.5 + (b.popularity || 0)) - ((a.vote_count || 0) * 1.5 + (a.popularity || 0)));
+        actorAllCredits = combined;
+
+        const moviesCount = combined.filter(x => x.mediaType === "movie").length;
+        const tvCount = combined.filter(x => x.mediaType === "tv").length;
+        document.getElementById("actorBannerMeta").textContent = `إجمالي الأعمال: ${combined.length} (${moviesCount} فيلم • ${tvCount} مسلسل)`;
+
+        renderActorFilteredCredits();
+      } catch {
+        grid.innerHTML = '<div class="loader">⚠️ تعذر تحميل أعمال الممثل.</div>';
+      }
+    }
+
+    function filterActorCredits(type) {
+      actorCreditFilter = type;
+      ["all", "movie", "tv"].forEach(k => {
+        document.getElementById(`acTab-${k}`).classList.toggle("active", k === type);
+      });
+      renderActorFilteredCredits();
+    }
+
+    function renderActorFilteredCredits() {
+      const grid = document.getElementById("mediaGrid");
+      const info = document.getElementById("resultsInfo");
+      grid.innerHTML = "";
+
+      const list = actorCreditFilter === "all"
+        ? actorAllCredits
+        : actorAllCredits.filter(x => x.mediaType === actorCreditFilter);
+
+      const labelTxt = actorCreditFilter === "movie" ? "فيلم" : actorCreditFilter === "tv" ? "مسلسل" : "عمل (أفلام ومسلسلات)";
+      info.textContent = `أعمال ${selectedActor.arName} (${selectedActor.enName}): ${list.length} ${labelTxt}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '<div class="loader">لا توجد أعمال في هذا التصنيف لهذا الممثل.</div>';
+        return;
+      }
+
+      renderCards(list, false, 0, false, true);
+    }
+
+    function backToActorsList() {
+      selectedActor = null;
+      document.getElementById("actorProfileBanner").classList.remove("show");
+      document.getElementById("controlsSection").style.display = "block";
+      document.getElementById("filtersBox").style.display = "none";
+      fetchForeignActors(true);
     }
 
     function renderSavedList() {
@@ -1095,6 +1482,11 @@
     }
 
     function handleSearch() {
+      if (currentTab === "actors") {
+        fetchForeignActors(true);
+        return;
+      }
+
       const raw = document.getElementById("searchInput").value.trim();
       if (!raw) {
         currentQuery = "";
@@ -1111,7 +1503,7 @@
       const pinned = findPinnedWork(raw);
       if (pinned && currentTab !== pinned.mediaType) {
         currentTab = pinned.mediaType;
-        ["movie", "tv", "arabic", "saved"].forEach(t => {
+        ["movie", "tv", "actors", "arabic", "saved"].forEach(t => {
           const btn = document.getElementById(`tab-${t}`);
           if (btn) btn.classList.toggle("active", t === currentTab);
         });
@@ -1129,7 +1521,7 @@
     }
 
     function resetAll() {
-      if (currentTab === "saved") switchType("movie");
+      if (currentTab === "saved" || currentTab === "actors") switchType("movie");
       isBestActive = false;
       isNewActive = false;
       document.getElementById("bestFilterBtn").classList.remove("active");
@@ -1314,7 +1706,7 @@
       }
     }
 
-    function renderCards(items, showRank = false, startRank = 0, showNewBadge = false) {
+    function renderCards(items, showRank = false, startRank = 0, showNewBadge = false, showMediaTypeBadge = false) {
       const grid = document.getElementById("mediaGrid");
       items.forEach((item, idx) => {
         const mediaType = item.mediaType || getActiveMediaType();
@@ -1338,6 +1730,7 @@
             <span class="rating-badge ${hasRealScore ? "" : "no-rate"}" data-imdb-badge="${mediaType}_${item.id}">${hasRealScore ? `IMDb ★ ${siteRating}` : "جديد"}</span>
             ${showRank ? `<span class="rank-badge">#${startRank + idx + 1}</span>` : ""}
             ${showNewBadge ? `<span class="new-release-badge">جديد 🔥</span>` : ""}
+            ${showMediaTypeBadge ? `<span class="media-type-pill">${mediaType === "tv" ? "مسلسل" : "فيلم"}</span>` : ""}
             ${userRating ? `<span class="user-rating-pill">لك: ${userRating}/10</span>` : ""}
             <button type="button" class="fav-icon-btn ${saved ? "saved" : ""}">${saved ? "❤️" : "🤍"}</button>
           </div>
@@ -1371,7 +1764,16 @@
       });
     }
 
-    function loadMore() { if (currentPage < totalPages) { currentPage++; fetchMedia(false); } }
+    function loadMore() {
+      if (currentPage < totalPages) {
+        currentPage++;
+        if (currentTab === "actors" && !selectedActor) {
+          fetchForeignActors(false);
+        } else {
+          fetchMedia(false);
+        }
+      }
+    }
 
     async function fetchAllYoutubeVideos(endpointBase) {
       try {
@@ -1398,7 +1800,6 @@
       );
     }
 
-    // مشغل iframe قياسي نظيف (بدون origin الذي كان يسبب رفض يوتيوب للفيديوهات العربية!)
     function startAutoYoutubeQueue(queue, idx, token, label, isMainSeriesTrailer) {
       if (token !== activePlaybackToken) return;
       const videoContainer = document.getElementById("videoContainer");
@@ -1463,7 +1864,6 @@
         const searchedClips = await fetchOrderedYoutubeClips(opts.priorityQueries);
         if (token !== activePlaybackToken) return;
 
-        // لا يكرر إعلان المسلسل الأصلي إذا تم اختيار حلقة أو موسم
         const merged = searchedClips.length > 0
           ? [...searchedClips, ...(tmdbVideos || [])]
           : [...(tmdbVideos || [])];
@@ -2378,7 +2778,6 @@
         fetchOrderedYoutubeClips(priorityQueries)
       ]);
 
-      // لا يكرر إعلان المسلسل العام عند اختيار حلقة
       const merged = [...searched, ...videos];
       const uniqueMap = new Map();
       merged.forEach(v => { if (!uniqueMap.has(v.key)) uniqueMap.set(v.key, v); });
