@@ -75,6 +75,126 @@
     .status-bar { max-width: 1380px; margin: 14px auto 10px; padding: 0 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 0.92rem; }
     .badge-live { background: rgba(245, 197, 24, 0.15); color: #f5c518; border: 1px solid rgba(245, 197, 24, 0.45); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 800; }
     .media-grid { max-width: 1380px; margin: 0 auto; padding: 8px 16px 36px; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
+    .media-grid.rated-showcase-grid { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 18px; }
+
+    /* بطاقة التقييم الفخمة المطابقة لصورة النشر */
+    .rated-showcase-card {
+      background: linear-gradient(135deg, #0b0d13 0%, #161b29 100%);
+      border: 1.5px solid #262d40;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    .rated-showcase-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: 0 14px 32px rgba(229, 9, 20, 0.18);
+    }
+    .rated-showcase-main {
+      display: flex;
+      align-items: stretch;
+      gap: 16px;
+    }
+    .rated-showcase-poster {
+      width: 132px;
+      min-width: 132px;
+      aspect-ratio: 2 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #1a2030;
+      border: 1px solid rgba(255,255,255,0.08);
+      flex-shrink: 0;
+    }
+    .rated-showcase-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rated-showcase-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: right;
+    }
+    .rated-showcase-meta {
+      color: #e50914;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    .rated-showcase-title {
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1.3;
+      display: -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .rated-showcase-sub {
+      color: #9ca3af;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rated-showcase-scorebox {
+      background: #0e121b;
+      border: 2px solid #1d9bf0;
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 2px 0;
+    }
+    .rated-showcase-score-right {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .rated-showcase-score-lbl {
+      color: #d1d5db;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .rated-showcase-score-num {
+      font-size: 1.75rem;
+      font-weight: 900;
+      line-height: 1.15;
+      direction: ltr;
+      text-align: right;
+    }
+    .rated-showcase-verdict {
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .rated-showcase-global {
+      color: #facc15;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+    .rated-showcase-footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 8px;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: 0.25s; display: flex; flex-direction: column; cursor: pointer; position: relative; }
     .card:hover { transform: translateY(-5px); border-color: var(--primary); }
     .poster-wrap { position: relative; aspect-ratio: 2 / 3; background: #1a2030; overflow: hidden; }
@@ -94,8 +214,6 @@
     .card-title { font-size: 0.96rem; font-weight: 800; color: #fff; display: -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .card-sub { font-size: 0.82rem; color: var(--accent); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-known { font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .rated-summary-box { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 9px; padding: 6px 8px; display: flex; flex-direction: column; gap: 3px; font-size: 0.76rem; }
-    .rated-summary-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
     .trailer-btn { width: 100%; background: rgba(229,9,20,0.14); border: 1px solid rgba(229,9,20,0.45); color: #fff; padding: 8px; border-radius: 9px; font-size: 0.83rem; font-weight: 700; cursor: pointer; }
     .card:hover .trailer-btn { background: var(--primary); border-color: var(--primary); }
     .load-more-wrap { text-align: center; padding: 8px 16px 50px; }
@@ -246,6 +364,14 @@
     .loader { text-align: center; padding: 40px; color: var(--muted); font-size: 1.05rem; grid-column: 1 / -1; }
     @media (max-width: 600px) {
       .media-grid { grid-template-columns: repeat(2, 1fr); gap: 11px; padding: 8px 12px 28px; }
+      .media-grid.rated-showcase-grid { grid-template-columns: 1fr; gap: 14px; padding: 8px 12px 28px; }
+      .rated-showcase-card { padding: 13px; border-radius: 18px; }
+      .rated-showcase-main { gap: 12px; }
+      .rated-showcase-poster { width: 104px; min-width: 104px; border-radius: 12px; }
+      .rated-showcase-title { font-size: 1.08rem; }
+      .rated-showcase-scorebox { padding: 8px 11px; border-radius: 12px; }
+      .rated-showcase-score-num { font-size: 1.45rem; }
+      .rated-showcase-verdict { font-size: 0.86rem; }
       .episodes-grid-pills { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
@@ -451,7 +577,6 @@
     const STORAGE_EP_RATINGS_KEY = "cinema_world_ep_ratings_v1";
     const STORAGE_RATED_META_KEY = "cinema_world_rated_meta_v1";
 
-    // قائمة الأفلام المخصصة (تستخدم ملف البوستر الحقيقي IMG_4755.jpeg وإعلان X المباشر)
     const CUSTOM_MOVIES_CATALOG = [
       {
         id: 990001,
@@ -492,7 +617,6 @@
       return `https://placehold.co/500x750/141824/ffffff?text=${encodeURIComponent(fallbackTitle)}`;
     }
 
-    // مقاطع المشاهدة الكاملة المضافة يدوياً للأعمال المحددة
     const CUSTOM_FULL_WATCH_VIDEOS = {
       "and_then_there_were_none": {
         videoId: "DP0UWbzOSpY",
@@ -523,7 +647,6 @@
       return null;
     }
 
-    // جلب وتشغيل فيديو تغريدة X / تويتر مباشرة داخل مشغل الموقع بدون أي انتقال خارجي
     const resolvedTweetVideoCache = new Map();
 
     async function fetchDirectTwitterVideoUrl(user, tweetId) {
@@ -1603,14 +1726,18 @@
       const loadMoreBtn = document.getElementById("loadMoreBtn");
       const savedShareWrap = document.getElementById("savedShareWrap");
       const searchInput = document.getElementById("searchInput");
+      const grid = document.getElementById("mediaGrid");
 
       if (tab === "rated") {
         controls.style.display = "none";
         loadMoreBtn.style.display = "none";
         savedShareWrap.style.display = "none";
+        grid.classList.add("rated-showcase-grid");
         renderRatedWorksList();
         return;
       }
+
+      grid.classList.remove("rated-showcase-grid");
 
       if (tab === "saved") {
         controls.style.display = "none";
@@ -1956,54 +2083,70 @@
       ratedList.forEach(entry => {
         const customDef = getCustomMovieById(entry.id);
         const mergedItem = customDef ? { ...customDef, ...entry } : entry;
+        const isCwCustom = !!mergedItem.isCustomMovie;
         const posterUrl = getItemPosterUrl(mergedItem, entry.arTitle || entry.enTitle || "Poster");
-        const mainTitle = entry.arTitle || entry.enTitle || "عمل";
+        const mainTitle = entry.arTitle || entry.enTitle || "عمل سينمائي";
         const isEp = entry.entryType === "episode";
+        const year = (entry.release_date || "").slice(0, 4);
+
+        const metaTopLine = isEp
+          ? `مسلسل • الموسم ${entry.seasonNumber} • الحلقة ${entry.episodeNumber}`
+          : `${entry.mediaType === "tv" ? "مسلسل / أنمي" : "فيلم"}${year ? ` • ${year}` : ""}`;
+
         const subTitle = isEp
-          ? (isContinuousEpisodesMode
-            ? `الحلقة ${entry.episodeNumber}: ${entry.episodeName}`
-            : `الموسم ${entry.seasonNumber} • الحلقة ${entry.episodeNumber}`)
-          : (entry.enTitle && entry.enTitle !== mainTitle ? entry.enTitle : "");
+          ? (entry.episodeName && entry.episodeName !== `الحلقة ${entry.episodeNumber}` ? entry.episodeName : (entry.enTitle || ""))
+          : (!isCwCustom && entry.enTitle && entry.enTitle !== mainTitle ? entry.enTitle : "");
 
-        const myScoreVal = isEp
-          ? getEpisodeRating(entry.id, entry.seasonNumber, entry.episodeNumber) || entry.userScore
-          : getUserRating(entry.id, entry.mediaType) || entry.userScore;
+        const myScoreVal = Number(
+          isEp
+            ? (getEpisodeRating(entry.id, entry.seasonNumber, entry.episodeNumber) || entry.userScore)
+            : (getUserRating(entry.id, entry.mediaType) || entry.userScore)
+        );
+        const tier = getTierHex(myScoreVal);
+        const verdictText = getArabicRatingVerdict(myScoreVal);
 
-        const globalTxt = mergedItem.isCustomMovie
+        const globalLine = isCwCustom
           ? `تقييم عالم السينما ${mergedItem.cwCustomRating || "7.6/10"}`
           : (isEp
-            ? (entry.episodeGlobalScore > 0 ? `IMDb ★ ${Number(entry.episodeGlobalScore).toFixed(1)}/10` : "لا يوجد")
-            : (getDisplayScore(mergedItem, entry.mediaType) === "لا يوجد"
-              ? "لا يوجد"
-              : `IMDb ★ ${getDisplayScore(mergedItem, entry.mediaType)}/10`));
+            ? `IMDb ★ ${entry.episodeGlobalScore > 0 ? Number(entry.episodeGlobalScore).toFixed(1) + " / 10" : "لا يوجد"}`
+            : `IMDb ★ ${getDisplayScore(mergedItem, entry.mediaType) === "لا يوجد" ? "لا يوجد" : getDisplayScore(mergedItem, entry.mediaType) + " / 10"}`);
 
         const card = document.createElement("div");
-        card.className = "card";
+        card.className = "rated-showcase-card";
         card.innerHTML = `
-          <div class="poster-wrap">
-            <img src="${posterUrl}" class="${mergedItem.isCustomMovie ? "hd-enhanced" : ""}" alt="${escapeHtml(mainTitle)}" loading="lazy" />
-            <span class="year-badge">${isEp ? `🎞️ حلقة` : (entry.mediaType === "tv" ? "📺 مسلسل" : "🎬 فيلم")}</span>
-            <span class="rating-badge ${mergedItem.isCustomMovie ? "cw-badge" : ""}">${escapeHtml(globalTxt)}</span>
-            <span class="user-rating-pill">تقييمك: ${formatScoreValue(myScoreVal)}/10</span>
-          </div>
-          <div class="card-body">
-            <div>
-              <div class="card-title">${escapeHtml(mainTitle)}</div>
-              ${subTitle ? `<div class="card-sub">${escapeHtml(subTitle)}</div>` : ""}
-              <div class="rated-summary-box" style="margin-top:6px;">
-                <div class="rated-summary-row">
-                  <span style="color:var(--muted);">⭐ تقييمك الشخصي:</span>
-                  <strong style="color:#34d399;">${formatScoreValue(myScoreVal)} / 10</strong>
-                </div>
-                <div class="rated-summary-row">
-                  <span style="color:var(--muted);">${mergedItem.isCustomMovie ? "🏆 تقييم الموقع:" : "🌍 التقييم العالمي:"}</span>
-                  <strong style="color:var(--accent);">${escapeHtml(globalTxt)}</strong>
-                </div>
-              </div>
+          <div class="rated-showcase-main">
+            <div class="rated-showcase-poster">
+              <img src="${posterUrl}" class="${isCwCustom ? "hd-enhanced" : ""}" alt="${escapeHtml(mainTitle)}" loading="lazy" />
             </div>
-            <button type="button" class="trailer-btn">⭐ عرض وتعديل التقييم</button>
+            <div class="rated-showcase-info">
+              <div>
+                <div class="rated-showcase-meta">${escapeHtml(metaTopLine)}</div>
+                <div class="rated-showcase-title">${escapeHtml(mainTitle)}</div>
+                ${subTitle ? `<div class="rated-showcase-sub">${escapeHtml(subTitle)}</div>` : ""}
+              </div>
+
+              <div class="rated-showcase-scorebox" style="border-color:${tier.bg};">
+                <div class="rated-showcase-score-right">
+                  <div class="rated-showcase-score-lbl">⭐ تقييمي الشخصي</div>
+                  <div class="rated-showcase-score-num" style="color:${tier.bg};">${formatScoreValue(myScoreVal)} / 10</div>
+                </div>
+                <div class="rated-showcase-verdict">${verdictText}</div>
+              </div>
+
+              <div class="rated-showcase-global" data-rated-global="${entry.uid}">${escapeHtml(globalLine)}</div>
+            </div>
           </div>
+          <div class="rated-showcase-footer">عالم السينما • Cinema World</div>
         `;
+
+        if (!isCwCustom && !isEp) {
+          fetchRealImdbScore(entry.id, entry.mediaType).then(realScore => {
+            if (realScore) {
+              const gEl = card.querySelector(`[data-rated-global="${entry.uid}"]`);
+              if (gEl) gEl.textContent = `IMDb ★ ${realScore.toFixed(1)} / 10`;
+            }
+          });
+        }
 
         card.onclick = async () => {
           await openDetailsModal({ ...mergedItem, mediaType: entry.mediaType });
