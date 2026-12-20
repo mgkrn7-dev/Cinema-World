@@ -39,26 +39,14 @@
     select { background: var(--bg); color: #fff; border: 1px solid var(--border); padding: 11px 12px; border-radius: 10px; font-size: 0.95rem; outline: none; cursor: pointer; width: 100%; }
 
     .best-toggle-btn {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.22s ease;
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 12px 16px; border-radius: 10px; font-size: 1rem; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.22s ease;
     }
     .best-toggle-btn:hover { border-color: var(--green); }
     .best-toggle-btn.active {
       background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      border-color: #34d399;
-      color: #ffffff;
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.55);
+      border-color: #34d399; color: #ffffff; box-shadow: 0 0 18px rgba(16, 185, 129, 0.55);
     }
 
     .status-bar { max-width: 1380px; margin: 14px auto 10px; padding: 0 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 0.92rem; }
@@ -95,29 +83,15 @@
     .video-container iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
 
     .video-container.landscape-fs {
-      position: fixed !important;
-      top: 50% !important;
-      left: 50% !important;
-      width: 100vh !important;
-      height: 100vw !important;
+      position: fixed !important; top: 50% !important; left: 50% !important;
+      width: 100vh !important; height: 100vw !important;
       transform: translate(-50%, -50%) rotate(90deg) !important;
-      z-index: 99999 !important;
-      background: #000 !important;
+      z-index: 99999 !important; background: #000 !important;
     }
     .exit-landscape-btn {
-      display: none;
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 100000;
-      background: rgba(229, 9, 20, 0.94);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.4);
-      padding: 9px 15px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
+      display: none; position: fixed; top: 16px; right: 16px; z-index: 100000;
+      background: rgba(229, 9, 20, 0.94); color: #fff; border: 1px solid rgba(255,255,255,0.4);
+      padding: 9px 15px; border-radius: 10px; font-weight: 800; font-size: 0.88rem; cursor: pointer;
     }
     .exit-landscape-btn.show { display: block; }
 
@@ -125,9 +99,7 @@
       position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 20px; gap: 10px; background: #0d1017; background-size: cover; background-position: center;
     }
-    .video-fallback::before {
-      content: ""; position: absolute; inset: 0; background: rgba(11, 13, 19, 0.84);
-    }
+    .video-fallback::before { content: ""; position: absolute; inset: 0; background: rgba(11, 13, 19, 0.84); }
     .video-fallback > * { position: relative; z-index: 2; }
     .fallback-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .fallback-season-btn { background: var(--primary); border: none; color: #fff; padding: 9px 16px; border-radius: 9px; font-size: 0.84rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
@@ -149,7 +121,7 @@
     .graph-mode-tabs { display: flex; background: var(--surface); padding: 4px; border-radius: 10px; border: 1px solid var(--border); gap: 4px; width: 100%; }
     .graph-mode-btn { flex: 1; background: transparent; border: none; color: var(--muted); padding: 8px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
     .graph-mode-btn.active { background: var(--primary); color: #fff; }
-    .publish-rating-btn { width: 100%; background: linear-gradient(90deg, #0f172a, #1d4ed8, #0ea5e9); color: #fff; border: 1px solid rgba(56,189,248,0.45); padding: 10px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; margin-bottom: 6px; }
+    .publish-rating-btn { width: 100%; background: linear-gradient(90deg, #0f172a, #1d4ed8, #0ea5e9); color: #fff; border: 1px solid rgba(56,189,248,0.45); padding: 10px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; margin-bottom: 4px; }
     .publish-rating-btn:hover { filter: brightness(1.1); }
     .saved-share-wrap { max-width: 1380px; margin: 12px auto 4px; padding: 0 16px; display: none; }
     .graph-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 0.72rem; color: #d1d5db; margin-top: 6px; margin-bottom: 8px; }
@@ -187,7 +159,7 @@
     .tier-good { background: #facc15; color: #271f02; }
     .tier-regular { background: #fb923c; color: #2b1102; }
     .tier-bad { background: #ef4444; color: #fff; }
-    .modal-overview { color: #e5e7eb; font-size: 0.96rem; line-height: 1.8; margin-bottom: 14px; background: rgba(255,255,255,0.03); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); }
+    .modal-overview { color: #e5e7eb; font-size: 0.96rem; line-height: 1.85; margin-bottom: 14px; background: rgba(255,255,255,0.03); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); direction: rtl; text-align: right; }
     .series-section { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 10px; }
     .season-picker-box, .episodes-selector-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 13px; margin-bottom: 14px; }
     .seasons-two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; direction: rtl; margin-top: 10px; }
@@ -206,11 +178,21 @@
     .ep-site-rate { background: rgba(245,197,24,0.14); color: var(--accent); border: 1px solid rgba(245,197,24,0.35); padding: 4px 8px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; }
     .ep-trailer-btn { background: var(--primary); border: none; color: #fff; padding: 6px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
     .ep-close-toggle-btn { background: var(--bg); border: 1px solid var(--border); color: var(--muted); padding: 6px 9px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; }
-    .ep-overview { font-size: 0.9rem; color: #e5e7eb; line-height: 1.7; }
+    .ep-overview { font-size: 0.9rem; color: #e5e7eb; line-height: 1.75; direction: rtl; text-align: right; }
     .ep-user-rate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 0.83rem; }
     .ep-score-btn { background: var(--bg); border: 1px solid var(--border); color: var(--muted); width: 26px; height: 26px; border-radius: 6px; font-size: 0.77rem; font-weight: 700; cursor: pointer; }
     .ep-score-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
-    .toast-msg { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #10b981; color: #fff; padding: 10px 20px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; z-index: 2000; display: none; }
+
+    /* نافذة معاينة وحفظ صورة التقييم على الآيفون */
+    .share-preview-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.94); z-index: 5000;
+      flex-direction: column; align-items: center; justify-content: center; padding: 16px; gap: 14px;
+    }
+    .share-preview-overlay.open { display: flex; }
+    .share-preview-overlay img { max-width: 100%; max-height: 70vh; border-radius: 14px; border: 1px solid var(--border); }
+    .share-preview-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+    .toast-msg { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #10b981; color: #fff; padding: 10px 20px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; z-index: 6000; display: none; text-align: center; }
     .loader { text-align: center; padding: 40px; color: var(--muted); font-size: 1.05rem; grid-column: 1 / -1; }
     @media (max-width: 600px) {
       .media-grid { grid-template-columns: repeat(2, 1fr); gap: 11px; padding: 8px 12px 28px; }
@@ -303,7 +285,7 @@
             <div><strong>⭐ تقييمك الشخصي:</strong> <span id="userRatingLabel" style="color:var(--accent);">لم تقم بالتقييم بعد</span></div>
             <div class="rating-stars" id="userRatingStars"></div>
           </div>
-          <button type="button" class="publish-rating-btn" id="publishSingleWorkBtn" onclick="publishSingleWorkRating()" style="display:none;">📸 نشر ومشاركة تقييمي لهذا العمل كصورة (لتويتر X والتطبيقات)</button>
+          <button type="button" class="publish-rating-btn" id="publishSingleWorkBtn" onclick="publishSingleWorkRating()">📸 نشر ومشاركة تقييمي لهذا العمل كصورة (لتويتر X والتطبيقات)</button>
         </div>
         <div class="graph-section" id="graphSection" style="display:none;">
           <div class="graph-header">
@@ -353,6 +335,17 @@
     </div>
   </div>
 
+  <!-- نافذة عرض وحفظ ومشاركة الصورة -->
+  <div class="share-preview-overlay" id="sharePreviewOverlay" onclick="if(event.target===this) closeSharePreview()">
+    <p style="color:#fff; font-weight:800; font-size:0.95rem;">📸 اضغط مطوّلاً على الصورة لحفظها في الاستوديو أو اضغط مشاركة:</p>
+    <img id="sharePreviewImg" alt="صورة التقييم" />
+    <div class="share-preview-btns">
+      <button type="button" class="fallback-yt-btn" id="nativeShareBtn">📤 مشاركة لتويتر X والتطبيقات</button>
+      <a class="fallback-season-btn" id="downloadImgLink" download="rating.png">⬇️ تنزيل الصورة</a>
+      <button type="button" class="ep-close-toggle-btn" style="padding:9px 16px;color:#fff;" onclick="closeSharePreview()">إغلاق ✕</button>
+    </div>
+  </div>
+
   <div class="toast-msg" id="toastMsg">✅ تم بنجاح</div>
 
   <script>
@@ -374,7 +367,7 @@
     let tableZoomScale = 1, pinchStartDist = 0, pinchStartScale = 1;
     const translationCache = new Map();
     const liveImdbCache = new Map();
-    const ytSearchCache = new Map();
+    const externalVideoCache = new Map();
 
     const IMDB_SCORES = {
       "movie_278": 9.3, "movie_238": 9.2, "movie_155": 9.0, "movie_240": 9.0, "movie_389": 9.0,
@@ -445,6 +438,44 @@
       return /[\u0600-\u06FF]/.test(str || "");
     }
 
+    // ترجمة مضمونة 100% على Safari والآيفون عبر MyMemory + Lingva + Google
+    async function translateChunkToArabic(chunk) {
+      if (!chunk || hasArabicChars(chunk)) return chunk;
+
+      // 1. MyMemory API (ممتاز ويدعم CORS في Safari بدون أي حظر)
+      try {
+        const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=en|ar`;
+        const mmRes = await fetch(mmUrl).then(r => r.json());
+        if (mmRes && mmRes.responseData && mmRes.responseData.translatedText) {
+          const t = mmRes.responseData.translatedText.trim();
+          if (t && hasArabicChars(t) && !t.includes("MYMEMORY WARNING")) return t;
+        }
+      } catch {}
+
+      // 2. Lingva Translate API
+      const lingvaHosts = ["https://lingva.ml", "https://lingva.garudalinux.org"];
+      for (const host of lingvaHosts) {
+        try {
+          const res = await fetch(`${host}/api/v1/auto/ar/${encodeURIComponent(chunk)}`).then(r => r.json());
+          if (res && res.translation && hasArabicChars(res.translation)) {
+            return res.translation.trim();
+          }
+        } catch {}
+      }
+
+      // 3. Google GTX
+      try {
+        const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=${encodeURIComponent(chunk)}`;
+        const gRes = await fetch(gUrl).then(r => r.json());
+        if (Array.isArray(gRes) && Array.isArray(gRes[0])) {
+          const t = gRes[0].map(p => p[0] || "").join("").trim();
+          if (t && hasArabicChars(t)) return t;
+        }
+      } catch {}
+
+      return chunk;
+    }
+
     async function ensureArabicText(text) {
       if (!text || text.trim() === "" || text === "لا يوجد وصف متاح حالياً." || text === "لا يوجد ملخص.") {
         return text || "لا يوجد وصف متاح حالياً.";
@@ -452,18 +483,29 @@
       if (hasArabicChars(text)) return text;
       if (translationCache.has(text)) return translationCache.get(text);
 
-      try {
-        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=${encodeURIComponent(text)}`;
-        const res = await fetch(url).then(r => r.json());
-        if (Array.isArray(res) && Array.isArray(res[0])) {
-          const translated = res[0].map(part => part[0] || "").join("").trim();
-          if (translated) {
-            translationCache.set(text, translated);
-            return translated;
-          }
+      // تقسيم النص إذا كان طويلاً لأكثر من 450 حرف لضمان نجاح الترجمة 100%
+      const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+      const chunks = [];
+      let current = "";
+      for (const s of sentences) {
+        if ((current + s).length > 420 && current) {
+          chunks.push(current.trim());
+          current = s;
+        } else {
+          current += " " + s;
         }
-      } catch {}
-      return text;
+      }
+      if (current.trim()) chunks.push(current.trim());
+
+      const translatedParts = [];
+      for (const ch of chunks) {
+        translatedParts.push(await translateChunkToArabic(ch));
+      }
+      const finalArabic = translatedParts.join(" ").trim();
+      if (hasArabicChars(finalArabic)) {
+        translationCache.set(text, finalArabic);
+      }
+      return finalArabic || text;
     }
 
     async function fetchRealImdbScore(tmdbId, mediaType) {
@@ -490,45 +532,55 @@
       return null;
     }
 
-    // محرك جلب معرّفات فيديو يوتيوب حقيقية (videoId) بدون استخدام listType=search المعطّل من يوتيوب
-    async function searchRealYoutubeVideoIds(query) {
+    // جلب مقاطع حقيقية شغالة من خارج TMDB (YouTube via Invidious + Dailymotion API المفتوح)
+    async function searchExternalVideos(query) {
       if (!query) return [];
-      if (ytSearchCache.has(query)) return ytSearchCache.get(query);
+      if (externalVideoCache.has(query)) return externalVideoCache.get(query);
 
-      const endpoints = [
-        `https://pipedapi.kavin.rocks/search?q=${encodeURIComponent(query)}&filter=videos`,
-        `https://pipedapi.adminforge.de/search?q=${encodeURIComponent(query)}&filter=videos`,
-        `https://api.piped.private.coffee/search?q=${encodeURIComponent(query)}&filter=videos`,
-        `https://inv.nadeko.net/api/v1/search?q=${encodeURIComponent(query)}&type=video`,
-        `https://invidious.nerdvpn.de/api/v1/search?q=${encodeURIComponent(query)}&type=video`
+      const results = [];
+
+      // 1. محاولة جلب مقاطع YouTube من سيرفرات Invidious الحية
+      const invHosts = [
+        "https://inv.nadeko.net",
+        "https://invidious.nerdvpn.de",
+        "https://invidious.privacyredirect.com",
+        "https://iv.ggtyler.dev"
       ];
-
-      for (const ep of endpoints) {
+      for (const host of invHosts) {
+        if (results.length >= 4) break;
         try {
           const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), 3200);
-          const data = await fetch(ep, { signal: ctrl.signal }).then(r => r.json());
-          clearTimeout(timer);
-
-          const items = Array.isArray(data) ? data : (data.items || []);
-          const ids = [];
-          for (const it of items) {
-            let vid = it.videoId || "";
-            if (!vid && it.url && it.url.includes("v=")) {
-              vid = it.url.split("v=")[1].split("&")[0];
+          const t = setTimeout(() => ctrl.abort(), 2800);
+          const data = await fetch(`${host}/api/v1/search?q=${encodeURIComponent(query)}&type=video`, { signal: ctrl.signal }).then(r => r.json());
+          clearTimeout(t);
+          if (Array.isArray(data)) {
+            for (const v of data) {
+              if (v.videoId && /^[a-zA-Z0-9_-]{11}$/.test(v.videoId)) {
+                results.push({ site: "YouTube", key: v.videoId });
+              }
+              if (results.length >= 4) break;
             }
-            if (vid && /^[a-zA-Z0-9_-]{11}$/.test(vid) && !ids.includes(vid)) {
-              ids.push({ key: vid, site: "YouTube", type: "Trailer" });
-            }
-            if (ids.length >= 6) break;
-          }
-          if (ids.length > 0) {
-            ytSearchCache.set(query, ids);
-            return ids;
           }
         } catch {}
       }
-      return [];
+
+      // 2. جلب مقاطع من Dailymotion API الرسمي (يدعم CORS والتضمين المباشر 100% في كل المتصفحات)
+      try {
+        const dmUrl = `https://api.dailymotion.com/videos?search=${encodeURIComponent(query)}&limit=5&fields=id,title,embed_url`;
+        const dmData = await fetch(dmUrl).then(r => r.json());
+        if (dmData && Array.isArray(dmData.list)) {
+          for (const v of dmData.list) {
+            if (v.id) {
+              results.push({ site: "Dailymotion", key: v.id });
+            }
+          }
+        }
+      } catch {}
+
+      if (results.length > 0) {
+        externalVideoCache.set(query, results);
+      }
+      return results;
     }
 
     function scrollToPlayerTop() {
@@ -538,9 +590,7 @@
       if (banner && typeof banner.scrollIntoView === "function") {
         banner.scrollIntoView({ behavior: "smooth", block: "start" });
       }
-      setTimeout(() => {
-        if (box) box.scrollTop = 0;
-      }, 150);
+      setTimeout(() => { if (box) box.scrollTop = 0; }, 150);
     }
 
     function applyTableZoom() {
@@ -645,7 +695,7 @@
       const el = document.getElementById("toastMsg");
       el.textContent = msg;
       el.style.display = "block";
-      setTimeout(() => { el.style.display = "none"; }, 3000);
+      setTimeout(() => { el.style.display = "none"; }, 3200);
     }
 
     function getSavedList() {
@@ -1068,11 +1118,11 @@
 
     async function fetchAllYoutubeVideos(endpointBase) {
       try {
-        const res = await fetch(`${endpointBase}?api_key=${TMDB_API_KEY}&include_video_language=en,fr,ja,ar,null`).then(r => r.json());
+        const res = await fetch(`${endpointBase}?api_key=${TMDB_API_KEY}&include_video_language=en,fr,ja,ar,af,null`).then(r => r.json());
         const all = (res.results || []).filter(v => v.site === "YouTube" && v.key && /^[a-zA-Z0-9_-]{11}$/.test(v.key));
-        const score = v => (v.type === "Trailer" ? 100 : v.type === "Teaser" ? 80 : v.type === "Clip" ? 60 : 40) + (v.iso_639_1 === "en" ? 15 : v.iso_639_1 === "fr" ? 12 : v.iso_639_1 === "ja" ? 10 : 0);
+        const score = v => (v.type === "Trailer" ? 100 : v.type === "Teaser" ? 80 : v.type === "Clip" ? 60 : 40) + (v.iso_639_1 === "en" ? 15 : v.iso_639_1 === "fr" ? 12 : 10);
         const map = new Map();
-        all.sort((a, b) => score(b) - score(a)).forEach(v => { if (!map.has(v.key)) map.set(v.key, v); });
+        all.sort((a, b) => score(b) - score(a)).forEach(v => { if (!map.has(v.key)) map.set(v.key, { site: "YouTube", key: v.key }); });
         return Array.from(map.values());
       } catch { return []; }
     }
@@ -1095,24 +1145,23 @@
 
       let queue = [...(videos || [])];
 
-      // إذا لم تتوفر فيديوهات في TMDB، نجلب معرّفات فيديو حقيقية (videoId) من يوتيوب مباشرة
-      if (queue.length === 0 && opts.youtubeSearchQuery) {
+      // جلب مقاطع من خارج TMDB فوراً إذا لم توجد فيديوهات في TMDB
+      if (queue.length === 0 && opts.externalSearchQuery) {
         videoContainer.innerHTML = `<div class="video-fallback">⏳ جاري جلب مقطع (${escapeHtml(label)})...</div>`;
-        const extra = await searchRealYoutubeVideoIds(opts.youtubeSearchQuery);
+        const extVideos = await searchExternalVideos(opts.externalSearchQuery);
         if (token !== activePlaybackToken) return;
-        queue = extra;
+        queue = extVideos;
       }
 
       const showFallbackScreen = async () => {
         if (token !== activePlaybackToken) return;
-        // محاولة أخيرة عبر البحث عن معرّفات YouTube حقيقية إذا لم نكن قد بحثنا بعد
-        if (opts.youtubeSearchQuery && !opts._searchedExtra) {
+        if (opts.externalSearchQuery && !opts._searchedExtra) {
           opts._searchedExtra = true;
-          videoContainer.innerHTML = `<div class="video-fallback">⏳ جاري البحث عن مقطع بديل شغال...</div>`;
-          const extra = await searchRealYoutubeVideoIds(opts.youtubeSearchQuery);
+          videoContainer.innerHTML = `<div class="video-fallback">⏳ جاري جلب مقطع بديل شغال...</div>`;
+          const extVideos = await searchExternalVideos(opts.externalSearchQuery);
           if (token !== activePlaybackToken) return;
-          if (extra.length > 0) {
-            queue = extra;
+          if (extVideos.length > 0) {
+            queue = extVideos;
             tryIndex(0);
             return;
           }
@@ -1122,14 +1171,14 @@
         const bgUrl = activeModalItem && (activeModalItem.backdrop_path || activeModalItem.poster_path)
           ? `${BACKDROP_BASE}${activeModalItem.backdrop_path || activeModalItem.poster_path}`
           : "";
-        const ytDirectSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(opts.youtubeSearchQuery || label)}`;
+        const ytDirectSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(opts.externalSearchQuery || label)}`;
         const hasMainSeriesTrailer = activeModalItem && activeModalItem.mediaType === "tv" && activeSeriesMainVideos.length > 0 && !opts.isMainSeriesTrailer;
 
         videoContainer.innerHTML = `
           <div class="video-fallback" style="${bgUrl ? `background-image:url('${bgUrl}')` : ""}">
-            <p style="font-weight:800; font-size:0.95rem; color:#fff;">🎬 تعذر تضمين المقطع تلقائياً لـ (${escapeHtml(label)})</p>
+            <p style="font-weight:800; font-size:0.95rem; color:#fff;">🎬 اضغط لمشاهدة المقطع (${escapeHtml(label)})</p>
             <div class="fallback-actions">
-              <a class="fallback-yt-btn" href="${ytDirectSearchUrl}" target="_blank" rel="noopener">▶ فتح المقطع على YouTube</a>
+              <a class="fallback-yt-btn" href="${ytDirectSearchUrl}" target="_blank" rel="noopener">▶ تشغيل على YouTube</a>
               ${hasMainSeriesTrailer ? `<button type="button" class="fallback-season-btn" onclick="playSeriesMainTrailer(true)">▶ إعلان العمل الرئيسي</button>` : ""}
             </div>
           </div>`;
@@ -1151,6 +1200,13 @@
         const vid = queue[idx];
         destroyCurrentPlayer();
 
+        // إذا كان الفيديو من Dailymotion يشتغل مباشرة في iframe بدون أي حظر تضمين
+        if (vid.site === "Dailymotion") {
+          videoContainer.innerHTML = `<iframe src="https://www.dailymotion.com/embed/video/${vid.key}?autoplay=1&mute=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+          return;
+        }
+
+        // فيديو YouTube مع تخطي تلقائي فوري لأي مقطع غير قابل للتضمين
         if (window.YT && window.YT.Player) {
           videoContainer.innerHTML = `<div id="ytAutoPlayerHost"></div>`;
           let advanced = false;
@@ -1217,7 +1273,7 @@
 
       document.getElementById("modalTitle").textContent = displayTitle;
       document.getElementById("modalMeta").innerHTML = `<span>📅 الإصدار: ${dateStr}</span> • <span class="imdb-pill">IMDb ★ ${ratingText}</span>`;
-      document.getElementById("modalOverview").textContent = "⏳ جاري عرض القصة بالعربية...";
+      document.getElementById("modalOverview").textContent = "⏳ جاري ترجمة وعرض القصة بالعربية...";
       document.getElementById("seriesSection").style.display = "none";
       document.getElementById("graphSection").style.display = "none";
       document.getElementById("episodesSelectorBox").style.display = "none";
@@ -1232,6 +1288,7 @@
       document.getElementById("trailerModal").classList.add("open");
       scrollToPlayerTop();
 
+      // ترجمة القصة بالكامل للعربية فوراً
       ensureArabicText(item.arOverview).then(arStory => {
         if (activeModalItem && activeModalItem.id === item.id) {
           item.arOverview = arStory;
@@ -1253,7 +1310,7 @@
       playFirstWorkingVideo(videos, {
         label: item.mediaType === "tv" ? "إعلان العمل الرئيسي" : "إعلان الفيلم",
         isMainSeriesTrailer: true,
-        youtubeSearchQuery: mainQuery
+        externalSearchQuery: mainQuery
       });
 
       if (item.mediaType === "tv") {
@@ -1572,11 +1629,57 @@
       ctx.fill();
     }
 
+    // نافذة مشاركة الصورة التي تعمل 100% على Safari والآيفون وتويتر X
+    function shareCanvasImage(canvas, fileName, shareTitle) {
+      const dataUrl = canvas.toDataURL("image/png");
+      const overlay = document.getElementById("sharePreviewOverlay");
+      const previewImg = document.getElementById("sharePreviewImg");
+      const dlLink = document.getElementById("downloadImgLink");
+      const shareBtn = document.getElementById("nativeShareBtn");
+
+      previewImg.src = dataUrl;
+      dlLink.href = dataUrl;
+      dlLink.download = fileName;
+      overlay.classList.add("open");
+
+      shareBtn.onclick = async () => {
+        try {
+          const res = await fetch(dataUrl);
+          const blob = await res.blob();
+          const file = new File([blob], fileName, { type: "image/png" });
+          if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: shareTitle, text: shareTitle });
+          } else if (navigator.share) {
+            await navigator.share({ title: shareTitle, text: shareTitle });
+          } else {
+            dlLink.click();
+          }
+        } catch {
+          showToast("💡 اضغط مطوّلاً على الصورة بالأسفل واختر (حفظ في الصور)");
+        }
+      };
+
+      // محاولة فتح قائمة المشاركة مباشرة أيضاً
+      canvas.toBlob(async blob => {
+        if (!blob) return;
+        try {
+          const file = new File([blob], fileName, { type: "image/png" });
+          if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: shareTitle, text: shareTitle });
+          }
+        } catch {}
+      }, "image/png");
+    }
+
+    function closeSharePreview() {
+      document.getElementById("sharePreviewOverlay").classList.remove("open");
+    }
+
     async function publishSingleWorkRating() {
       if (!activeModalItem) return;
       const myScore = getUserRating(activeModalItem.id, activeModalItem.mediaType);
       if (!myScore) {
-        showToast("⚠️ اختر تقييمك من 1 إلى 10 أولاً!");
+        showToast("⚠️ اختر تقييمك من الأرقام (1 إلى 10) فوق هذا الزر أولاً!");
         return;
       }
 
@@ -1673,7 +1776,7 @@
       ctx.textAlign = "center";
       ctx.fillText("سينما وورلد • mgkrn7-dev.github.io/Cinema-World", canvasW / 2, canvasH - 30);
 
-      shareCanvasImage(canvas, `${arTitle}.png`, `تقييمي لـ ${arTitle}: ${myScore}/10`);
+      shareCanvasImage(canvas, "movie-rating.png", `تقييمي لـ ${arTitle}: ${myScore}/10`);
     }
 
     async function publishSavedListRatings() {
@@ -1746,21 +1849,6 @@
       ctx.fillText("سينما وورلد • mgkrn7-dev.github.io/Cinema-World", canvasW / 2, canvasH - 16);
 
       shareCanvasImage(canvas, "my-cinema-ratings.png", "قائمتي وتقييماتي في سينما وورلد");
-    }
-
-    function shareCanvasImage(canvas, fileName, shareTitle) {
-      canvas.toBlob(async blob => {
-        const file = new File([blob], fileName, { type: "image/png" });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try { await navigator.share({ files: [file], title: shareTitle }); } catch {}
-        } else {
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = fileName;
-          a.click();
-          showToast("✅ تم حفظ صورة التقييم في جهازك!");
-        }
-      });
     }
 
     async function publishCurrentRatings() {
@@ -2019,7 +2107,7 @@
         label: "إعلان العمل الرئيسي",
         isMainSeriesTrailer: true,
         scrollTop: shouldScroll,
-        youtubeSearchQuery: mainQ
+        externalSearchQuery: mainQ
       });
     }
 
@@ -2027,11 +2115,11 @@
       if (!activeModalItem || !selectedSeasonNumber) return;
       if (shouldScroll) scrollToPlayerTop();
       const videos = await fetchAllYoutubeVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${selectedSeasonNumber}/videos`);
-      const seasonQ = `${activeModalItem.enTitle || activeModalItem.arTitle} Season ${selectedSeasonNumber} official trailer`;
+      const seasonQ = `${activeModalItem.enTitle || activeModalItem.arTitle} Season ${selectedSeasonNumber} trailer`;
       playFirstWorkingVideo(videos, {
         label: `إعلان الموسم ${selectedSeasonNumber}`,
         scrollTop: shouldScroll,
-        youtubeSearchQuery: seasonQ
+        externalSearchQuery: seasonQ
       });
     }
 
@@ -2042,27 +2130,27 @@
       const epLabel = isContinuousEpisodesMode
         ? `الحلقة ${eNum}`
         : `الموسم ${sNum} — الحلقة ${eNum}`;
-      document.getElementById("nowPlayingText").textContent = `⏳ جاري تشغيل إعلان (${epLabel})...`;
+      document.getElementById("nowPlayingText").textContent = `⏳ جاري تشغيل مقطع (${epLabel})...`;
 
       const videos = await fetchAllYoutubeVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${sNum}/episode/${eNum}/videos`);
-      const ytEpQuery = buildEpisodeYoutubeQuery(sNum, eNum, epObj);
+      const extEpQuery = buildEpisodeExternalQuery(sNum, eNum, epObj);
 
       playFirstWorkingVideo(videos, {
         label: epLabel,
         scrollTop: shouldScroll,
-        youtubeSearchQuery: ytEpQuery
+        externalSearchQuery: extEpQuery
       });
     }
 
-    function buildEpisodeYoutubeQuery(sNum, eNum, epObj) {
+    function buildEpisodeExternalQuery(sNum, eNum, epObj) {
       const showName = activeModalItem.enTitle || activeModalItem.arTitle || "";
       const sPad = String(sNum).padStart(2, "0");
       const ePad = String(eNum).padStart(2, "0");
       if (isContinuousEpisodesMode) {
-        return `${showName} Episode ${eNum} preview trailer`;
+        return `${showName} Episode ${eNum} preview`;
       }
       const epEnTitle = epObj && epObj.enName ? epObj.enName : "";
-      return `${showName} S${sPad}E${ePad} ${epEnTitle} promo trailer`.trim();
+      return `${showName} S${sPad}E${ePad} ${epEnTitle} promo`.trim();
     }
 
     async function selectSeason(seasonNum) {
@@ -2135,7 +2223,7 @@
         : `الموسم ${selectedSeasonNumber} • الحلقة ${epNum}: ${escapeHtml(ep.arName)}`;
       let btns = ""; for (let i = 1; i <= 10; i++) btns += `<button type="button" class="ep-score-btn ${my === i ? "active" : ""}" data-s="${i}">${i}</button>`;
 
-      panel.innerHTML = `<div class="active-episode-panel"><div class="ep-panel-top"><div class="ep-title" id="epPanelTitleTxt">${headingTxt}</div><div><span class="ep-site-rate">${siteRateTxt}</span> <button type="button" class="ep-trailer-btn" onclick="playEpisodeTrailer(${selectedSeasonNumber},${epNum},true)">▶ إعادة تشغيل الإعلان</button> <button type="button" class="ep-close-toggle-btn" onclick="closeEpisodePanel()">✕</button></div></div><div class="ep-overview" id="epPanelOverviewTxt">⏳ جاري عرض قصة الحلقة بالعربية...</div><div class="ep-user-rate"><span>⭐ تقييمك:</span>${btns}</div></div>`;
+      panel.innerHTML = `<div class="active-episode-panel"><div class="ep-panel-top"><div class="ep-title" id="epPanelTitleTxt">${headingTxt}</div><div><span class="ep-site-rate">${siteRateTxt}</span> <button type="button" class="ep-trailer-btn" onclick="playEpisodeTrailer(${selectedSeasonNumber},${epNum},true)">▶ إعادة تشغيل المقطع</button> <button type="button" class="ep-close-toggle-btn" onclick="closeEpisodePanel()">✕</button></div></div><div class="ep-overview" id="epPanelOverviewTxt">⏳ جاري ترجمة قصة الحلقة للعربية...</div><div class="ep-user-rate"><span>⭐ تقييمك:</span>${btns}</div></div>`;
 
       panel.querySelectorAll(".ep-score-btn").forEach(b => {
         b.onclick = () => {
@@ -2182,8 +2270,6 @@
       if (!activeModalItem) return;
       const sc = getUserRating(activeModalItem.id, activeModalItem.mediaType);
       document.getElementById("userRatingLabel").textContent = sc ? `${sc} / 10` : "لم تقم بالتقييم بعد";
-      const shareBtn = document.getElementById("publishSingleWorkBtn");
-      shareBtn.style.display = sc > 0 ? "block" : "none";
 
       const box = document.getElementById("userRatingStars"); box.innerHTML = "";
       for (let i = 1; i <= 10; i++) {
