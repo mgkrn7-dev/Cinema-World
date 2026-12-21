@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>عالم السينما | Cinema World - مكتبة الأفلام والمسلسلات والممثلين والأنمي (1970 - 2026)</title>
-  <meta name="description" content="عالم السينما (Cinema World) - استكشف وقيّم آلاف الأفلام والمسلسلات العالمية والعربية والممثلين والأنمي بتقييمات CWD وجدول الحلقات والمواسم." />
+  <title>عالم السينما | Cinema World - مكتبة الأفلام والمسلسلات والمنصات والأنمي (1970 - 2026)</title>
+  <meta name="description" content="عالم السينما (Cinema World) - استكشف وقيّم آلاف الأفلام والمسلسلات العالمية والعربية والمنصات والأنمي بتقييمات CWD وجدول الحلقات والمواسم." />
   <meta name="google-site-verification" content="44l26ogbKjO5-W_XaSzMSNGSese-FUbwCMXSPp1_L8g" />
   <style>
     :root {
@@ -75,7 +75,7 @@
     .logo { display: flex; align-items: center; gap: 8px; font-size: 1.35rem; font-weight: 800; color: #fff; text-decoration: none; cursor: pointer; }
     .logo span { background: var(--primary); padding: 3px 9px; border-radius: 8px; font-size: 1rem; }
     .type-tabs { display: flex; flex-wrap: wrap; background: var(--bg); padding: 4px; border-radius: 12px; border: 1px solid var(--border); gap: 4px; }
-    .tab-btn { background: transparent; border: none; color: var(--muted); padding: 8px 11px; border-radius: 9px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .tab-btn { background: transparent; border: none; color: var(--muted); padding: 8px 11px; border-radius: 9px; font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
     .tab-btn.active { background: var(--primary); color: #fff; }
     .saved-count-badge { background: rgba(255,255,255,0.2); padding: 1px 7px; border-radius: 10px; font-size: 0.78rem; margin-right: 4px; }
 
@@ -112,6 +112,70 @@
     .arabic-sub-tabs { display: none; gap: 8px; margin-bottom: 12px; background: var(--surface); padding: 8px; border-radius: 12px; border: 1px solid var(--border); }
     .arabic-sub-btn { flex: 1; background: var(--bg); border: 1px solid var(--border); color: var(--muted); padding: 10px; border-radius: 9px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
     .arabic-sub-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
+
+    /* قسم المنصات التفاعلي */
+    .platforms-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .platforms-panel.show { display: flex; }
+    .platforms-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .platforms-panel-head strong {
+      font-size: 0.95rem;
+      color: #fff;
+    }
+    .platforms-live-tag {
+      font-size: 0.76rem;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 800;
+    }
+    .platforms-chips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+    }
+    .platform-chip-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: #e5e7eb;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .platform-chip-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .platform-chip-btn.active {
+      background: linear-gradient(135deg, #e50914 0%, #b91c1c 100%);
+      border-color: #f87171;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(229, 9, 20, 0.35);
+    }
+
     .search-bar { display: flex; gap: 8px; margin-bottom: 12px; }
     .search-input { flex: 1; background: var(--surface); border: 1px solid var(--border); color: #fff; padding: 13px 16px; border-radius: 12px; font-size: 0.98rem; outline: none; }
     .search-input:focus { border-color: var(--primary); }
@@ -365,6 +429,41 @@
       font-weight: 800;
     }
 
+    /* شريط المنصات المتوفرة داخل تفاصيل العمل */
+    .modal-providers-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .modal-providers-box strong {
+      font-size: 0.84rem;
+      color: #34d399;
+    }
+    .provider-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+    .provider-badge-pill img {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      object-fit: cover;
+    }
+
     .dual-watch-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .full-watch-special-btn {
       width: 100%; background: linear-gradient(135deg, #10b981 0%, #059669 100%);
@@ -563,6 +662,7 @@
       .episodes-grid-pills { grid-template-columns: repeat(3, 1fr); }
       .modal-hero-poster { width: 82px; min-width: 82px; }
       .modal-hero-title { font-size: 1.02rem; }
+      .platforms-chips-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -573,7 +673,7 @@
     <div class="welcome-login-card">
       <div class="welcome-brand-logo"><span>▶</span> عالم السينما</div>
       <h1 class="welcome-title">تسجيل الدخول إلى عالم السينما</h1>
-      <p class="welcome-sub">سجّل دخولك أو أنشئ حساباً للانتقال إلى مكتبة الأفلام والمسلسلات والأنمي وحفظ تقييماتك في CWD.</p>
+      <p class="welcome-sub">سجّل دخولك أو أنشئ حساباً للانتقال إلى مكتبة الأفلام والمسلسلات والمنصات والأنمي وحفظ تقييماتك في CWD.</p>
 
       <div class="auth-tabs">
         <button type="button" class="auth-tab-btn active" id="welcomeModeLoginBtn" onclick="switchWelcomeAuthMode('login')">تسجيل الدخول</button>
@@ -594,7 +694,7 @@
     </div>
   </div>
 
-  <!-- محتوى الموقع الرئيسي (لا يظهر إلا بعد تسجيل الدخول) -->
+  <!-- محتوى الموقع الرئيسي -->
   <div id="mainAppWrapper">
     <header>
       <div class="nav-container">
@@ -602,6 +702,8 @@
         <div class="type-tabs">
           <button type="button" class="tab-btn active" id="tab-movie" onclick="switchType('movie')">🎬 الأفلام</button>
           <button type="button" class="tab-btn" id="tab-tv" onclick="switchType('tv')">📺 المسلسلات</button>
+          <button type="button" class="tab-btn" id="tab-anime" onclick="switchType('anime')">🎌 الأنمي والكرتون</button>
+          <button type="button" class="tab-btn" id="tab-platforms" onclick="switchType('platforms')">📡 المنصات</button>
           <button type="button" class="tab-btn" id="tab-top30" onclick="switchType('top30')">أفضل 30 عمل</button>
           <button type="button" class="tab-btn" id="tab-actors" onclick="switchType('actors')">🎭 الممثلون</button>
           <button type="button" class="tab-btn" id="tab-arabic" onclick="switchType('arabic')">🇸🇦 الأعمال العربية</button>
@@ -613,9 +715,23 @@
     </header>
 
     <section class="controls-section" id="controlsSection">
+      <!-- قسم اختيار المنصات المباشر -->
+      <div class="platforms-panel" id="platformsPanel">
+        <div class="platforms-panel-head">
+          <strong>📡 اختر المنصة لعرض الأعمال المتوفرة عليها حالياً:</strong>
+          <span class="platforms-live-tag">● تحديث مباشر تلقائي</span>
+        </div>
+        <div class="platforms-chips-grid" id="platformsChipsGrid"></div>
+        <div class="arabic-sub-tabs" id="platformMediaSubTabs" style="display:flex; margin-bottom:0;">
+          <button type="button" class="arabic-sub-btn active" id="platSub-movie" onclick="switchPlatformMediaType('movie')">🎬 أفلام المنصة</button>
+          <button type="button" class="arabic-sub-btn" id="platSub-tv" onclick="switchPlatformMediaType('tv')">📺 مسلسلات المنصة</button>
+        </div>
+      </div>
+
+      <!-- تبويب فرعي للأعمال العربية والأنمي -->
       <div class="arabic-sub-tabs" id="arabicSubTabs">
-        <button type="button" class="arabic-sub-btn active" id="arSub-movie" onclick="switchArabicMediaType('movie')">🎬 أفلام عربية</button>
-        <button type="button" class="arabic-sub-btn" id="arSub-tv" onclick="switchArabicMediaType('tv')">📺 مسلسلات عربية</button>
+        <button type="button" class="arabic-sub-btn active" id="arSub-movie" onclick="switchArabicMediaType('movie')">🎬 أفلام</button>
+        <button type="button" class="arabic-sub-btn" id="arSub-tv" onclick="switchArabicMediaType('tv')">📺 مسلسلات</button>
       </div>
 
       <div class="search-bar" id="mainSearchBar">
@@ -632,7 +748,7 @@
 
       <div class="filters-box" id="filtersBox">
         <div class="filters-row">
-          <div class="filter-group">
+          <div class="filter-group" id="genreFilterGroup">
             <label>التصنيف / النوع</label>
             <select id="genreSelect" onchange="applyFilters()">
               <option value="">جميع التصنيفات</option>
@@ -750,6 +866,7 @@
       <div class="video-container" id="videoContainer"></div>
       <div class="modal-details">
         <div id="modalWorkHeroBox"></div>
+        <div id="modalProvidersBox"></div>
         <div class="modal-top-bar">
           <div class="modal-meta" id="modalMeta"></div>
           <button type="button" class="modal-save-btn" id="modalSaveBtn" onclick="toggleSaveCurrent()">+ حفظ في قائمتي</button>
@@ -877,8 +994,8 @@
 
     window.getUserVoterWeight = function () {
       const ratedCount = typeof window.getRatedMetaList === "function" ? window.getRatedMetaList().length : 0;
-      if (ratedCount >= 20) return 1.25;
-      if (ratedCount >= 5) return 1.1;
+      if (ratedCount >= 20) return 1.15;
+      if (ratedCount >= 5) return 1.08;
       return 1.0;
     };
 
@@ -1172,7 +1289,22 @@
     const STORAGE_EP_RATINGS_KEY = "cinema_world_ep_ratings_v1";
     const STORAGE_RATED_META_KEY = "cinema_world_rated_meta_v1";
 
-    // فلتر حظر "المدينة العظمى" وأي عمل مصنوع بالذكاء الاصطناعي (AI)
+    // قائمة المنصات الحقيقية المرتبطة بـ TMDB Watch Providers (السعودية SA والولايات المتحدة US)
+    const STREAMING_PLATFORMS = [
+      { key: "netflix", name: "Netflix • نتفليكس", providerIds: "8", region: "SA", icon: "🟥" },
+      { key: "shahid", name: "Shahid VIP • شاهد", providerIds: "1715|629", region: "SA", icon: "🟩" },
+      { key: "apple", name: "Apple TV+ • أبل تي في", providerIds: "350|2", region: "SA", icon: "⬛" },
+      { key: "hbo", name: "HBO / Max • إتش بي أو", providerIds: "1899|384", region: "US", icon: "🟪" },
+      { key: "prime", name: "Prime Video • برايم", providerIds: "119|9", region: "SA", icon: "🟦" },
+      { key: "disney", name: "Disney+ • ديزني بلس", providerIds: "337", region: "SA", icon: "🌌" },
+      { key: "osn", name: "OSN+ • أو إس إن", providerIds: "1773|628", region: "SA", icon: "🟧" },
+      { key: "starz", name: "STARZPLAY • ستارزبلاي", providerIds: "630|43", region: "SA", icon: "⭐" },
+      { key: "hulu", name: "Hulu • هولو", providerIds: "15", region: "US", icon: "🟢" },
+      { key: "paramount", name: "Paramount+ • باراماونت", providerIds: "531", region: "US", icon: "⛰️" },
+      { key: "crunchyroll", name: "Crunchyroll • كرانشي رول", providerIds: "283", region: "US", icon: "🦊" }
+    ];
+
+    // فلتر حظر "المدينة العظمى" + "فيلم الربيع (Poppy Time)" + أي عمل مصنوع بالذكاء الاصطناعي (AI)
     function isBlockedOrAiWork(item) {
       if (!item) return false;
       const combinedText = [
@@ -1191,6 +1323,7 @@
         .replace(/ة/g, "ه")
         .replace(/ى/g, "ي");
 
+      // 1) حظر المدينة العظمى / العضما
       if (
         normAr.includes("المدينه العظمي") ||
         normAr.includes("المدينه العضما") ||
@@ -1200,6 +1333,16 @@
         return true;
       }
 
+      // 2) حظر فيلم ربيع / الربيع (Poppy Time) أو أي عمل عنوانه علامات استفهام
+      if (
+        combinedText.includes("poppy time") ||
+        (normAr.includes("ربيع") && !item.poster_path && !item.isCustomMovie) ||
+        /^[\?\s]+$/.test((item.arTitle || item.title || "").trim())
+      ) {
+        return true;
+      }
+
+      // 3) حظر أي عمل مصنوع بالذكاء الاصطناعي (AI)
       const aiArabicPhrases = [
         "ذكاء اصطناعي",
         "الذكاء الاصطناعي",
@@ -1207,11 +1350,14 @@
         "من صنع الذكاء",
         "مصنوع بالذكاء",
         "توليد الذكاء",
-        "انتاج الذكاء"
+        "انتاج الذكاء",
+        "فيلم ai",
+        "مسلسل ai",
+        "انمي ai"
       ];
       if (aiArabicPhrases.some(p => normAr.includes(p))) return true;
 
-      const aiEnglishRegex = /\b(ai[\s\-_]generated|made[\s\-_]with[\s\-_]ai|artificial[\s\-_]intelligence|ai[\s\-_]film|ai[\s\-_]movie|ai[\s\-_]short|sora[\s\-_]ai|midjourney|runway[\s\-_]gen)\b/i;
+      const aiEnglishRegex = /\b(ai[\s\-_]generated|made[\s\-_]with[\s\-_]ai|artificial[\s\-_]intelligence|ai[\s\-_]film|ai[\s\-_]movie|ai[\s\-_]short|ai[\s\-_]series|sora[\s\-_]ai|midjourney|runway[\s\-_]gen|kling[\s\-_]ai|pika[\s\-_]labs|luma[\s\-_]dream)\b/i;
       if (aiEnglishRegex.test(combinedText)) return true;
 
       const titleOnly = [item.arTitle, item.enTitle, item.title, item.name, item.original_title, item.original_name]
@@ -1222,7 +1368,7 @@
     }
     window.isBlockedOrAiWork = isBlockedOrAiWork;
 
-    // أتمتة جلب بوستر بديل للأعمال التي تفتقد صورة البوستر العربي في TMDB (مثل فيلم ربيع)
+    // أتمتة جلب بوستر بديل للأعمال التي تفتقد صورة البوستر العربي في TMDB
     const fallbackPosterCache = new Map();
     function resolveMissingPosterAsync(item, imgEl) {
       if (!item || !imgEl || item.isCustomMovie || item.poster_path || item.customPosterUrl) return;
@@ -1288,36 +1434,47 @@
       10767: "حواري", 10768: "حرب وسياسة"
     };
 
-    // إعلانات رسمية بالإنجليزية لأشهر الأعمال والمسلسلات والأنمي (بدون كوري أو ياباني)
+    // إعلانات رسمية موثقة لأشهر الأعمال والمسلسلات والأنمي
     const CURATED_OFFICIAL_VIDEOS = {
       // Attack on Titan (English Official Trailers)
       1429: {
         main: [
-          { site: "YouTube", key: "bT9csxkth8g", score: 1300, tag: "Official English Trailer • Crunchyroll", start: 0, end: 0 },
-          { site: "YouTube", key: "MGRm4IzK1SQ", score: 1150, tag: "Official Trailer • English Sub", start: 0, end: 0 }
+          { site: "YouTube", key: "bT9csxkth8g", score: 1400, tag: "Official English Trailer • Crunchyroll", start: 0, end: 0 },
+          { site: "YouTube", key: "MGRm4IzK1SQ", score: 1250, tag: "Official Trailer • English Sub", start: 0, end: 0 }
         ],
         seasons: {
-          1: [{ site: "YouTube", key: "bT9csxkth8g", score: 1300, tag: "Season 1 Official English Trailer", start: 0, end: 0 }],
-          2: [{ site: "YouTube", key: "zLaVP8njpgw", score: 1250, tag: "Season 2 Official English Sub Trailer", start: 0, end: 0 }],
-          3: [{ site: "YouTube", key: "hKHfib06r7o", score: 1250, tag: "Season 3 Official English Sub Trailer", start: 0, end: 0 }],
-          4: [{ site: "YouTube", key: "SlNpRThS9t8", score: 1250, tag: "Final Season Official English Sub Trailer", start: 0, end: 0 }]
+          1: [{ site: "YouTube", key: "bT9csxkth8g", score: 1400, tag: "Season 1 Official English Trailer", start: 0, end: 0 }],
+          2: [{ site: "YouTube", key: "zLaVP8njpgw", score: 1350, tag: "Season 2 Official English Sub Trailer", start: 0, end: 0 }],
+          3: [{ site: "YouTube", key: "hKHfib06r7o", score: 1350, tag: "Season 3 Official English Sub Trailer", start: 0, end: 0 }],
+          4: [{ site: "YouTube", key: "SlNpRThS9t8", score: 1350, tag: "Final Season Official English Sub Trailer", start: 0, end: 0 }]
         }
       },
       // From (MGM+ / Epix Official Trailers)
       124364: {
         main: [
-          { site: "YouTube", key: "pDHqAj4eJcM", score: 1400, tag: "FROM Official Trailer • MGM+", start: 0, end: 0 }
+          { site: "YouTube", key: "pDHqAj4eJcM", score: 1450, tag: "FROM Official Trailer • MGM+", start: 0, end: 0 }
         ],
         seasons: {
-          1: [{ site: "YouTube", key: "pDHqAj4eJcM", score: 1400, tag: "FROM Season 1 Official Trailer • MGM+", start: 0, end: 0 }],
-          2: [{ site: "YouTube", key: "521242009", score: 1350, tag: "FROM Season 2 Official Trailer • MGM+", start: 0, end: 0 }],
-          3: [{ site: "YouTube", key: "23423423", score: 1350, tag: "FROM Season 3 Official Trailer • MGM+", start: 0, end: 0 }]
+          1: [{ site: "YouTube", key: "pDHqAj4eJcM", score: 1450, tag: "FROM Season 1 Official Trailer • MGM+", start: 0, end: 0 }]
+        }
+      },
+      // Game of Thrones (HBO Official Trailers)
+      1399: {
+        main: [
+          { site: "YouTube", key: "KPLWWIOCOOQ", score: 1450, tag: "Game of Thrones Official Trailer • HBO", start: 0, end: 0 }
+        ],
+        seasons: {
+          1: [{ site: "YouTube", key: "gcTkNV5Vg1E", score: 1450, tag: "Season 1 Official Trailer • HBO", start: 0, end: 0 }],
+          2: [{ site: "YouTube", key: "AlhHGUfXdxm", score: 1400, tag: "Season 2 Official Trailer • HBO", start: 0, end: 0 }],
+          3: [{ site: "YouTube", key: "RzI9v_B4sxw", score: 1400, tag: "Season 3 Official Trailer • HBO", start: 0, end: 0 }],
+          4: [{ site: "YouTube", key: "xIASaUUwklk", score: 1400, tag: "Season 4 Official Trailer • HBO", start: 0, end: 0 }],
+          5: [{ site: "YouTube", key: "F9Bo89m2f6g", score: 1400, tag: "Season 5 Official Trailer • HBO", start: 0, end: 0 }],
+          6: [{ site: "YouTube", key: "CuH3tJPiP-U", score: 1400, tag: "Season 6 Official Trailer • HBO", start: 0, end: 0 }],
+          7: [{ site: "YouTube", key: "giYeaKsXnsI", score: 1400, tag: "Season 7 Official Trailer • HBO", start: 0, end: 0 }],
+          8: [{ site: "YouTube", key: "rlR4PJn8b8I", score: 1400, tag: "Season 8 Official Trailer • HBO", start: 0, end: 0 }]
         }
       }
     };
-    // تنظيف أي مفاتيح غير صالحة في CURATED_OFFICIAL_VIDEOS
-    delete CURATED_OFFICIAL_VIDEOS[124364].seasons[2];
-    delete CURATED_OFFICIAL_VIDEOS[124364].seasons[3];
 
     const CUSTOM_MOVIES_CATALOG = [
       {
@@ -1346,7 +1503,7 @@
       return CUSTOM_MOVIES_CATALOG.find(m => Number(m.id) === Number(id)) || null;
     }
 
-    function getItemPosterUrl(item, fallbackTitle = "No Poster") {
+    function getItemPosterUrl(item, fallbackTitle = "Cinema World") {
       if (item && item.isCustomMovie) {
         return item.customPosterUrl || "IMG_4755.jpeg";
       }
@@ -1409,6 +1566,47 @@
       if (heroImgEl && !item.isCustomMovie && !item.poster_path && !item.customPosterUrl) {
         resolveMissingPosterAsync(item, heroImgEl);
       }
+    }
+
+    // جلب وعرض المنصات المتوفر عليها العمل حالياً داخل نافذة التفاصيل
+    async function loadAndRenderWorkProviders(item) {
+      const box = document.getElementById("modalProvidersBox");
+      if (!box || !item || item.isCustomMovie) {
+        if (box) box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = "";
+      try {
+        const res = await fetch(`${BASE_URL}/${item.mediaType}/${item.id}/watch/providers?api_key=${TMDB_API_KEY}`).then(r => r.json());
+        const results = res.results || {};
+        const regionData = results.SA || results.AE || results.US || null;
+        if (!regionData) return;
+
+        const flat = regionData.flatrate || regionData.free || regionData.ads || [];
+        const uniqueProviders = [];
+        const seenIds = new Set();
+        flat.forEach(p => {
+          if (p && p.provider_id && !seenIds.has(p.provider_id)) {
+            seenIds.add(p.provider_id);
+            uniqueProviders.push(p);
+          }
+        });
+
+        if (uniqueProviders.length === 0) return;
+        const pillsHtml = uniqueProviders.slice(0, 6).map(p => `
+          <span class="provider-badge-pill">
+            ${p.logo_path ? `<img src="https://image.tmdb.org/t/p/w92${p.logo_path}" alt="${escapeHtml(p.provider_name)}" />` : "📡"}
+            <span>${escapeHtml(p.provider_name)}</span>
+          </span>
+        `).join("");
+
+        box.innerHTML = `
+          <div class="modal-providers-box">
+            <strong>📡 متوفر حالياً على:</strong>
+            ${pillsHtml}
+          </div>
+        `;
+      } catch {}
     }
 
     const CUSTOM_FULL_WATCH_VIDEOS = {
@@ -1498,7 +1696,9 @@
       }
     }
 
-    let currentTab = "movie", arabicMediaType = "movie", isBestActive = false, isNewActive = false;
+    let currentTab = "movie", arabicMediaType = "movie", animeMediaType = "tv", platformMediaType = "movie";
+    let selectedPlatformKey = "netflix";
+    let isBestActive = false, isNewActive = false;
     let currentPage = 1, totalPages = 1, totalResults = 0;
     let currentMode = "discover", currentQuery = "", activeModalItem = null, activeSeriesMainVideos = [];
     let activePlaybackToken = 0, selectedSeasonNumber = null, selectedEpisodeNumber = null;
@@ -1526,18 +1726,19 @@
     const blockedVideoKeys = new Set();
 
     const SHOW_ALIASES_MAP = {
-      1429: ["attack on titan", "shingeki no kyojin", "aot", "هجوم العمالقة", "هجوم العمالقه"],
-      37854: ["one piece", "ون بيس"],
-      46260: ["naruto", "ناروتو"],
-      31910: ["naruto shippuden", "ناروتو شيبودن"],
-      30983: ["detective conan", "case closed", "المحقق كونان", "كونان"],
-      30984: ["bleach", "بليتش"],
-      46298: ["hunter x hunter", "القناص", "هنتر"],
-      13916: ["death note", "مذكرة الموت", "ديث نوت"],
-      85937: ["demon slayer", "kimetsu no yaiba", "قاتل الشياطين"],
-      95479: ["jujutsu kaisen", "جوجوتسو كايسن"],
-      66732: ["stranger things", "سترينجر ثينقز", "أشياء غريبة"],
-      124364: ["from mgm", "from epix", "from tv series", "from series", "مسلسل فروم"]
+      1429: ["attack on titan", "shingeki no kyojin", "aot"],
+      37854: ["one piece"],
+      46260: ["naruto"],
+      31910: ["naruto shippuden"],
+      30983: ["detective conan", "case closed"],
+      30984: ["bleach"],
+      46298: ["hunter x hunter"],
+      13916: ["death note"],
+      85937: ["demon slayer", "kimetsu no yaiba"],
+      95479: ["jujutsu kaisen"],
+      66732: ["stranger things"],
+      124364: ["from mgm", "from epix", "from series", "from tv"],
+      1399: ["game of thrones", "got hbo"]
     };
 
     const ACTOR_ARABIC_NAMES = {
@@ -1642,17 +1843,18 @@
       "tv_63914": 7.9
     };
 
+    // معادلة CWD الموزونة بدقة (نسبة وتناسب متدرجة بدون قفزات أو هبوط حاد)
     function computeCwdScore(item, mediaType) {
       if (item && item.isCustomMovie) {
         const base = Number(item.cwCustomRating || item.vote_average || 7.6);
         const key = `movie_${item.id}`;
         const agg = (window.cwCommunityAggregates && window.cwCommunityAggregates[key]) || null;
         if (agg && agg.totalWeight > 0) {
-          const priorWeight = 80;
+          const priorWeight = 250;
           const userWeight = agg.totalWeight;
           const userAvg = agg.weightedSum / agg.totalWeight;
           const rawScore = (userWeight * userAvg + priorWeight * base) / (userWeight + priorWeight);
-          const maxShift = Math.min(1.5, 0.25 * Math.sqrt(agg.count || 1));
+          const maxShift = Math.min(0.8, 0.08 * Math.sqrt(agg.count || 1));
           return Math.max(base - maxShift, Math.min(base + maxShift, rawScore));
         }
         return base;
@@ -1660,13 +1862,13 @@
 
       const key = `${mediaType}_${item.id}`;
       const baseRating = IMDB_SCORES[key] !== undefined ? Number(IMDB_SCORES[key]) : Number(item.vote_average || 0);
-      const baseVotes = IMDB_SCORES[key] !== undefined ? Math.max(Number(item.vote_count || 0), 2500) : Number(item.vote_count || 0);
+      const baseVotes = IMDB_SCORES[key] !== undefined ? Math.max(Number(item.vote_count || 0), 3000) : Number(item.vote_count || 0);
       const agg = (window.cwCommunityAggregates && window.cwCommunityAggregates[key]) || null;
 
       let statisticalBase = 0;
       if (baseRating > 0) {
         const C = 7.0;
-        const m = 500;
+        const m = 600;
         const v = baseVotes;
         const R = baseRating;
         statisticalBase = (v / (v + m)) * R + (m / (v + m)) * C;
@@ -1674,11 +1876,13 @@
 
       if (agg && agg.totalWeight > 0) {
         const effectiveBase = statisticalBase > 0 ? statisticalBase : 7.0;
-        const priorWeight = statisticalBase > 0 ? 120 : 60;
+        // وزن مرجعي كبير (300) حتى يكون التغيير نسبة وتناسب هادئة وواقعية
+        const priorWeight = statisticalBase > 0 ? 300 : 120;
         const userWeight = agg.totalWeight;
         const userAvg = agg.weightedSum / agg.totalWeight;
         const rawScore = (userWeight * userAvg + priorWeight * effectiveBase) / (userWeight + priorWeight);
-        const maxShift = Math.min(1.5, 0.2 * Math.sqrt(agg.count || 1));
+        // سقف التغير يتناسب مع الجذر التربيعي لعدد المقيمين (لا يرتفع أو ينزل بشدة من صوت واحد)
+        const maxShift = Math.min(0.9, 0.07 * Math.sqrt(agg.count || 1));
         return Math.max(effectiveBase - maxShift, Math.min(effectiveBase + maxShift, rawScore));
       }
 
@@ -1714,7 +1918,6 @@
       "هجوم العمالقة": { id: 1429, mediaType: "tv" },
       "اتاكون تايتن": { id: 1429, mediaType: "tv" },
       "اتاك اون تايتن": { id: 1429, mediaType: "tv" },
-      "اتاك اون تايرن": { id: 1429, mediaType: "tv" },
       "attack on titan": { id: 1429, mediaType: "tv" },
       "كونان": { id: 30983, mediaType: "tv" },
       "المحقق كونان": { id: 30983, mediaType: "tv" },
@@ -1732,6 +1935,8 @@
       "اكاديمية بطلي": { id: 65930, mediaType: "tv" },
       "بريكنق باد": { id: 1396, mediaType: "tv" },
       "صراع العروش": { id: 1399, mediaType: "tv" },
+      "جيم اوف ثرونز": { id: 1399, mediaType: "tv" },
+      "قيم اوف ثرونز": { id: 1399, mediaType: "tv" },
       "فروم": { id: 124364, mediaType: "tv" },
       "from": { id: 124364, mediaType: "tv" },
       "العائدون": { id: 47892, mediaType: "tv" },
@@ -1756,7 +1961,7 @@
       "ذا لاست اوف اس": "The Last of Us", "بيكي بلايندرز": "Peaky Blinders", "فايكنقز": "Vikings", "لوست": "Lost",
       "بريزون بريك": "Prison Break", "فريندز": "Friends", "ذا اوفيس": "The Office",
       "هجوم العمالقه": "Attack on Titan", "هجوم العمالقة": "Attack on Titan",
-      "اتاكون تايتن": "Attack on Titan", "اتاك اون تايتن": "Attack on Titan", "اتاك اون تايرن": "Attack on Titan",
+      "اتاكون تايتن": "Attack on Titan", "اتاك اون تايتن": "Attack on Titan",
       "ناروتو": "Naruto", "ناروتو شيبودن": "Naruto Shippuden",
       "كونان": "Detective Conan", "المحقق كونان": "Detective Conan", "بليتش": "Bleach",
       "هنتر": "Hunter x Hunter", "القناص": "Hunter x Hunter", "ديث نوت": "Death Note",
@@ -1804,7 +2009,7 @@
 
     function isArabicWork(item) {
       if (!item) return false;
-      return !!(item.isCustomMovie || item.original_language === "ar" || currentTab === "arabic");
+      return !!(item.isCustomMovie || item.original_language === "ar");
     }
 
     function isAnimeWork(item) {
@@ -1827,7 +2032,10 @@
     function getShowCandidateNames(meta) {
       const names = new Set();
       if (meta.enShow) names.add(normalizeForStrictMatch(meta.enShow));
-      if (meta.arShow) names.add(normalizeForStrictMatch(meta.arShow));
+      // نضيف الاسم العربي فقط إذا كان العمل نفسه عربياً لمنع تداخل الأسماء القصيرة مثل "من" (FROM) مع مسلسلات تركية مترجمة
+      if (meta.isArabic && meta.arShow) {
+        names.add(normalizeForStrictMatch(meta.arShow));
+      }
       if (meta.origShow && !containsCjkOrKoreanChars(meta.origShow)) {
         names.add(normalizeForStrictMatch(meta.origShow));
       }
@@ -1848,7 +2056,7 @@
       return totalBefore > 0 ? totalBefore + Number(eNum) : null;
     }
 
-    // محرك التحقق الصارم لمنع أي اختلاط بين الأعمال أو اللغات
+    // محرك التحقق الصارم: يمنع جلب أي فيديو من عمل آخر أو لغة أخرى (لا تركي، لا كوري، لا ياباني، لا كرتون)
     function scoreVideoRelevance(rawTitle, meta) {
       if (!rawTitle) return -999;
 
@@ -1857,10 +2065,14 @@
         return -999;
       }
 
+      // إذا لم يكن العمل عربياً، نحظر أي عنوان مكتوب بالعربية لمنع ظهور المسلسلات التركية المدبلجة/المترجمة مثل "ON Turki"
+      if (!meta.isArabic && containsArabicChars(rawTitle)) {
+        return -999;
+      }
+
       const titleNorm = normalizeForStrictMatch(rawTitle);
       if (!titleNorm) return -999;
 
-      // حظر الكلمات الدالة على الكوري والياباني والتركي (إذا لم يكن العمل تركياً) والمقاطع غير الرسمية
       const bannedWords = [
         "korean", "k drama", "kdrama", "japanese", "jp dub", "raw jp", "seiyuu", "pv", "cm",
         "reaction", "reacts", "review", "explained", "ending explained", "breakdown", "recap",
@@ -1872,10 +2084,10 @@
       ];
 
       if (meta.origLang !== "tr") {
-        bannedWords.push("turkish", "dizi", "fragman", "bolum", "bölüm", "تركي", "مسلسل تركي", "مدبلج");
+        bannedWords.push("turkish", "on turki", "dizi", "fragman", "bolum", "bölüm", "تركي", "مسلسل تركي", "مدبلج");
       }
       if (!meta.isAnime) {
-        bannedWords.push("anime", "cartoon", "كرتون", "انمي", "أنمي");
+        bannedWords.push("anime", "cartoon", "animation", "animated", "كرتون", "انمي", "أنمي");
       }
 
       const candidateNames = getShowCandidateNames(meta);
@@ -1885,13 +2097,12 @@
         }
       }
 
-      // منع الكلمات العامة القصيرة مثل "from" من مطابقة عبارات مثل "scene from ..."
+      // حماية الكلمات القصيرة أو حروف الجر مثل "From" أو "It" أو "Lost" أو "Dark"
       const genericStopTitles = new Set(["from", "it", "us", "her", "him", "you", "the", "dark", "lost", "see", "them"]);
       const primaryEnNorm = normalizeForStrictMatch(meta.enShow);
       const isShortGenericTitle = genericStopTitles.has(primaryEnNorm) || primaryEnNorm.length <= 4;
 
-      if (isShortGenericTitle && primaryEnNorm) {
-        // رفض أي عنوان يستخدم الكلمة كحرف جر إنجليزي مثل "from the", "from season", "clip from"
+      if (isShortGenericTitle && primaryEnNorm && !meta.isArabic) {
         const prepositionTrap = new RegExp(`\\b(clip|scene|trailer|promo|sneak peek|episode|moments|best)\\s+${primaryEnNorm}\\b|\\b${primaryEnNorm}\\s+(the|a|an|my|his|her|their|our|this|that)\\b`);
         if (prepositionTrap.test(titleNorm) && !titleNorm.startsWith(primaryEnNorm)) {
           return -999;
@@ -1901,7 +2112,6 @@
       let matchesShow = false;
       for (const cand of candidateNames) {
         if (genericStopTitles.has(cand)) {
-          // للأسماء العامة القصيرة جداً مثل "from": يجب أن يبدأ العنوان باسم العمل أو يقترن بالشبكة/السنة/الموسم/الحلقة
           const strictStartRegex = new RegExp(`^${cand}(\\s|$|:|\\||\\-)`);
           const contextualRegex = new RegExp(`(^|\\s)${cand}\\s+(mgm|epix|season|s0?\\d|official|trailer|teaser|promo|sneak|episode|s\\d+e\\d+|2022|2023|2024|2025|2026)`);
           if (strictStartRegex.test(titleNorm) || contextualRegex.test(titleNorm)) {
@@ -1918,7 +2128,7 @@
 
       if (!matchesShow) return -999;
 
-      // التحقق الصارم من الموسم المطلوب
+      // التحقق الصارم من رقم الموسم
       if (meta.sNum) {
         const targetS = Number(meta.sNum);
         const seasonMentions = [
@@ -1943,9 +2153,9 @@
         }
       }
 
-      let score = 220;
+      let score = 250;
 
-      // التحقق الصارم من الحلقة المطلوبة
+      // التحقق الصارم من رقم الحلقة
       if (meta.epNum) {
         const s = Number(meta.sNum || 1);
         const e = Number(meta.epNum);
@@ -1989,53 +2199,47 @@
         if (!matchesEpNum && !matchesEpName) {
           return -999;
         }
-        score += 380;
+        score += 420;
       } else if (meta.sNum) {
         const s = Number(meta.sNum);
         const ord = ARABIC_ORDINALS[s] || "";
         const sPatterns = [`season ${s}`, `s${String(s).padStart(2, "0")}`, `الموسم ${s}`, `الجزء ${s}`];
         if (ord) sPatterns.push(`الموسم ${ord}`, `الجزء ${ord}`);
         if (sPatterns.some(p => titleNorm.includes(p)) || (meta.totalSeasons && s === meta.totalSeasons && titleNorm.includes("final season"))) {
-          score += 280;
+          score += 300;
         } else {
           return -999;
         }
       } else {
         if (/\bs\d{1,2}e\d{1,2}\b/.test(titleNorm) || /\bepisode\s+\d+\b/.test(titleNorm)) {
-          score -= 200;
+          score -= 250;
         }
       }
 
-      const isEnglishDubOrTrailer = titleNorm.includes("english") || titleNorm.includes("official trailer") || titleNorm.includes("trailer");
-      const isTranslated = titleNorm.includes("مترجم") || titleNorm.includes("arabic sub") || titleNorm.includes("subtitled");
       const isOfficialTrailer = titleNorm.includes("official trailer") || titleNorm.includes("trailer") || titleNorm.includes("اعلان") || titleNorm.includes("تريلر");
       const isPromo = titleNorm.includes("promo") || titleNorm.includes("preview") || titleNorm.includes("teaser") || titleNorm.includes("sneak peek") || titleNorm.includes("برومو") || titleNorm.includes("تشويقي");
       const isClip = titleNorm.includes("clip") || titleNorm.includes("scene") || titleNorm.includes("لقطه") || titleNorm.includes("مشهد");
 
-      if (isEnglishDubOrTrailer) score += 160;
-
-      if (isTranslated && (isOfficialTrailer || isPromo)) {
+      if (isOfficialTrailer) {
         score += 280;
-      } else if (isOfficialTrailer) {
-        score += 260;
       } else if (isPromo) {
-        score += 210;
+        score += 230;
       } else if (isClip) {
-        score += 170;
+        score += 180;
       } else {
         return -999;
       }
 
-      const officialNetworks = ["netflix", "hbo", "mgm", "epix", "crunchyroll", "prime video", "disney", "apple tv", "amc", "fx", "warner", "universal", "sony", "paramount", "hulu", "showtime", "starz", "bbc", "imdb"];
+      const officialNetworks = ["netflix", "hbo", "max", "mgm", "epix", "crunchyroll", "prime video", "disney", "apple tv", "amc", "fx", "warner", "universal", "sony", "paramount", "hulu", "showtime", "starz", "bbc", "imdb", "shahid", "mbc"];
       if (officialNetworks.some(net => titleNorm.includes(net))) {
-        score += 110;
+        score += 120;
       }
 
       if (meta.networkName && titleNorm.includes(normalizeForStrictMatch(meta.networkName))) {
-        score += 130;
+        score += 140;
       }
 
-      if (meta.year && titleNorm.includes(String(meta.year))) score += 55;
+      if (meta.year && titleNorm.includes(String(meta.year))) score += 60;
 
       return score;
     }
@@ -2049,10 +2253,11 @@
       const typeWordAr = item.mediaType === "tv" ? "مسلسل" : "فيلم";
       const netName = (item.networks && item.networks[0] && item.networks[0].name) ? item.networks[0].name : "";
       const isAnime = isAnimeWork(item);
-      const meta = { showId: item.id, enShow: enName, arShow: arName, origShow: origName, origLang, networkName: netName, year, isAnime, totalSeasons: item.number_of_seasons || null };
+      const isAr = isArabicWork(item);
+      const meta = { showId: item.id, enShow: enName, arShow: arName, origShow: origName, origLang, networkName: netName, year, isAnime, isArabic: isAr, totalSeasons: item.number_of_seasons || null };
 
-      // 1) الأعمال العربية: إعلان العمل بلغته الحقيقية (العربية)
-      if (isArabicWork(item)) {
+      // 1) الأعمال العربية الحقيقية
+      if (isAr) {
         return [
           { q: `اعلان ${typeWordAr} ${arName} الرسمي`, tag: "إعلان رسمي", isClip: false, meta },
           { q: `برومو ${typeWordAr} ${arName}`, tag: "برومو رسمي", isClip: false, meta },
@@ -2060,32 +2265,29 @@
         ];
       }
 
-      // 2) الأنمي: إعلانات رسمية بالإنجليزية فقط (بدون ياباني أو كوري)
+      // 2) الأنمي: إعلانات رسمية بالإنجليزية فقط
       if (isAnime) {
         return [
           { q: `"${enName}" official English trailer`, tag: "Official English Trailer", isClip: false, meta },
-          { q: `"${enName}" Crunchyroll official trailer`, tag: "Official Trailer • English", isClip: false, meta },
-          { q: `"${enName}" ${year} official trailer English`.trim(), tag: "Official Trailer", isClip: false, meta },
-          { q: `اعلان انمي ${arName} مترجم`, tag: "إعلان مترجم", isClip: false, meta }
+          { q: `"${enName}" Crunchyroll official trailer`, tag: "Official Trailer • Crunchyroll", isClip: false, meta },
+          { q: `"${enName}" ${year} official trailer`.trim(), tag: "Official Trailer", isClip: false, meta }
         ];
       }
 
-      // 3) الأعمال بلغتها الحقيقية غير الإنجليزية (تركية، إسبانية، فرنسية، إلخ - باستثناء الكوري والياباني)
+      // 3) الأعمال الأجنبية الأخرى (إسبانية، فرنسية، تركية، إلخ)
       if (origLang && origLang !== "en" && origLang !== "ja" && origLang !== "ko" && origName) {
         return [
-          { q: `"${origName}" ${year} official trailer`.trim(), tag: `إعلان العمل الأصلي (${origLang.toUpperCase()})`, isClip: false, meta },
-          { q: `"${enName}" ${year} official trailer`.trim(), tag: "Official Trailer", isClip: false, meta },
-          { q: `اعلان ${arName} مترجم`, tag: "إعلان مترجم", isClip: false, meta }
+          { q: `"${origName}" ${year} official trailer`.trim(), tag: `Official Trailer (${origLang.toUpperCase()})`, isClip: false, meta },
+          { q: `"${enName}" ${year} official trailer`.trim(), tag: "Official Trailer", isClip: false, meta }
         ];
       }
 
-      // 4) الأعمال الإنجليزية / الأمريكية / البريطانية
+      // 4) الأعمال الإنجليزية / الأمريكية / البريطانية (نبحث بالاسم الإنجليزي والشبكة المنتجة و IMDb فقط)
       return [
         { q: `"${enName}" ${netName} ${year} official trailer`.trim(), tag: "Official Trailer", isClip: false, meta },
         { q: `"${enName}" official trailer IMDb`, tag: "Official Trailer • IMDb", isClip: false, meta },
-        { q: `"${enName}" ${year} teaser promo`.trim(), tag: "Official Promo", isClip: false, meta },
-        { q: `اعلان ${arName} مترجم`, tag: "إعلان مترجم", isClip: false, meta },
-        { q: `"${enName}" ${netName} official clip scene`.trim(), tag: "لقطة من العمل (≤ 1 دقيقة)", isClip: true, meta }
+        { q: `"${enName}" ${netName} teaser promo`.trim(), tag: "Official Promo", isClip: false, meta },
+        { q: `"${enName}" ${netName} official clip scene`.trim(), tag: "Official Clip (≤ 1 min)", isClip: true, meta }
       ];
     }
 
@@ -2098,21 +2300,21 @@
       const ord = ARABIC_ORDINALS[seasonNum] || `${seasonNum}`;
       const netName = (item.networks && item.networks[0] && item.networks[0].name) ? item.networks[0].name : "";
       const isAnime = isAnimeWork(item);
-      const meta = { showId: item.id, enShow: enName, arShow: arName, origShow: origName, origLang, networkName: netName, sNum: seasonNum, year, isAnime, totalSeasons: item.number_of_seasons || null };
+      const isAr = isArabicWork(item);
+      const meta = { showId: item.id, enShow: enName, arShow: arName, origShow: origName, origLang, networkName: netName, sNum: seasonNum, year, isAnime, isArabic: isAr, totalSeasons: item.number_of_seasons || null };
 
-      if (isArabicWork(item)) {
+      if (isAr) {
         return [
           { q: `اعلان مسلسل ${arName} الجزء ${seasonNum}`, tag: `إعلان الموسم ${seasonNum}`, isClip: false, meta },
           { q: `برومو مسلسل ${arName} الجزء ${ord}`, tag: `برومو الموسم ${seasonNum}`, isClip: false, meta },
-          { q: `مشهد مسلسل ${arName} الجزء ${seasonNum}`, tag: `لقطة من الموسم ${seasonNum} (≤ 1 دقيقة)`, isClip: true, meta }
+          { q: `مشهد مسلسل ${arName} الجزء ${seasonNum}`, tag: `لقطة من الموسم ${seasonNum}`, isClip: true, meta }
         ];
       }
 
       if (isAnime) {
         return [
           { q: `"${enName}" Season ${seasonNum} official English trailer`, tag: `Season ${seasonNum} English Trailer`, isClip: false, meta },
-          { q: `"${enName}" Season ${seasonNum} Crunchyroll trailer`, tag: `Season ${seasonNum} Official Trailer`, isClip: false, meta },
-          { q: `اعلان ${arName} الموسم ${seasonNum} مترجم`, tag: `إعلان الموسم ${seasonNum} مترجم`, isClip: false, meta }
+          { q: `"${enName}" Season ${seasonNum} Crunchyroll trailer`, tag: `Season ${seasonNum} Official Trailer`, isClip: false, meta }
         ];
       }
 
@@ -2120,8 +2322,7 @@
         { q: `"${enName}" Season ${seasonNum} ${netName} official trailer`.trim(), tag: `Season ${seasonNum} Official Trailer`, isClip: false, meta },
         { q: `"${enName}" Season ${seasonNum} trailer`, tag: `Season ${seasonNum} Trailer`, isClip: false, meta },
         { q: `"${enName}" Season ${seasonNum} teaser promo`, tag: `Season ${seasonNum} Promo`, isClip: false, meta },
-        { q: `اعلان ${arName} الموسم ${seasonNum} مترجم`, tag: `إعلان الموسم ${seasonNum} مترجم`, isClip: false, meta },
-        { q: `"${enName}" Season ${seasonNum} official clip scene`, tag: `لقطة من الموسم ${seasonNum} (≤ 1 دقيقة)`, isClip: true, meta }
+        { q: `"${enName}" Season ${seasonNum} official clip scene`, tag: `Season ${seasonNum} Clip`, isClip: true, meta }
       ];
     }
 
@@ -2133,59 +2334,59 @@
       const year = (activeModalItem.release_date || activeModalItem.first_air_date || "").slice(0, 4);
       const netName = (activeModalItem.networks && activeModalItem.networks[0] && activeModalItem.networks[0].name) ? activeModalItem.networks[0].name : "";
       const isAnime = isAnimeWork(activeModalItem);
+      const isAr = isArabicWork(activeModalItem);
       const absEpNum = getAbsoluteEpisodeNumber(sNum, eNum);
       const sPad = String(sNum).padStart(2, "0");
       const ePad = String(eNum).padStart(2, "0");
       const epEnTitle = epObj && epObj.enName && !/^Episode\s+\d+$/i.test(epObj.enName) ? epObj.enName : "";
       const ord = ARABIC_ORDINALS[sNum] || `${sNum}`;
-      const meta = { showId: activeModalItem.id, enShow, arShow, origShow, origLang, networkName: netName, sNum, epNum: eNum, absEpNum, epTitle: epEnTitle, year, isAnime, totalSeasons: activeModalItem.number_of_seasons || null };
+      const meta = { showId: activeModalItem.id, enShow, arShow, origShow, origLang, networkName: netName, sNum, epNum: eNum, absEpNum, epTitle: epEnTitle, year, isAnime, isArabic: isAr, totalSeasons: activeModalItem.number_of_seasons || null };
 
-      if (isArabicWork(activeModalItem)) {
+      if (isAr) {
         if (isContinuousEpisodesMode || sNum === 1) {
           return [
             { q: `اعلان مسلسل ${arShow} الحلقة ${eNum}`, tag: `إعلان الحلقة ${eNum}`, isClip: false, meta },
             { q: `برومو مسلسل ${arShow} الحلقة ${eNum}`, tag: `برومو الحلقة ${eNum}`, isClip: false, meta },
-            { q: `مشهد من مسلسل ${arShow} الحلقة ${eNum}`, tag: `لقطة من الحلقة ${eNum} (≤ 1 دقيقة)`, isClip: true, meta }
+            { q: `مشهد من مسلسل ${arShow} الحلقة ${eNum}`, tag: `لقطة من الحلقة ${eNum}`, isClip: true, meta }
           ];
         }
         return [
           { q: `اعلان مسلسل ${arShow} الجزء ${ord} الحلقة ${eNum}`, tag: `إعلان ج${sNum} ح${eNum}`, isClip: false, meta },
           { q: `برومو مسلسل ${arShow} الجزء ${sNum} الحلقة ${eNum}`, tag: `برومو ج${sNum} ح${eNum}`, isClip: false, meta },
-          { q: `مشهد مسلسل ${arShow} الجزء ${sNum} الحلقة ${eNum}`, tag: `لقطة من ج${sNum} ح${eNum} (≤ 1 دقيقة)`, isClip: true, meta }
+          { q: `مشهد مسلسل ${arShow} الجزء ${sNum} الحلقة ${eNum}`, tag: `لقطة من ج${sNum} ح${eNum}`, isClip: true, meta }
         ];
       }
 
       if (isAnime) {
         const qList = [
-          { q: `"${enShow}" Season ${sNum} Episode ${eNum} English preview`, tag: `برومو S${sNum} E${eNum} (English)`, isClip: false, meta },
-          { q: `"${enShow}" S${sPad}E${ePad} English clip`, tag: `لقطة من الحلقة (≤ 1 دقيقة)`, isClip: true, meta }
+          { q: `"${enShow}" Season ${sNum} Episode ${eNum} English preview`, tag: `Promo S${sNum} E${eNum}`, isClip: false, meta },
+          { q: `"${enShow}" S${sPad}E${ePad} English clip`, tag: `Clip S${sNum} E${eNum}`, isClip: true, meta }
         ];
         if (absEpNum) {
-          qList.push({ q: `"${enShow}" Episode ${absEpNum} English preview`, tag: `برومو الحلقة ${absEpNum} (English)`, isClip: false, meta });
+          qList.push({ q: `"${enShow}" Episode ${absEpNum} English preview`, tag: `Promo Episode ${absEpNum}`, isClip: false, meta });
         }
         if (epEnTitle) {
-          qList.push({ q: `"${enShow}" "${epEnTitle}" English clip scene`, tag: `لقطة من الحلقة (≤ 1 دقيقة)`, isClip: true, meta });
+          qList.push({ q: `"${enShow}" "${epEnTitle}" English clip scene`, tag: `Clip S${sNum} E${eNum}`, isClip: true, meta });
         }
         return qList;
       }
 
       if (isContinuousEpisodesMode) {
         return [
-          { q: `"${enShow}" Episode ${eNum} promo preview`, tag: `برومو الحلقة ${eNum}`, isClip: false, meta },
-          { q: `"${enShow}" Episode ${eNum} ${epEnTitle} official clip`.trim(), tag: `لقطة من الحلقة ${eNum} (≤ 1 دقيقة)`, isClip: true, meta },
-          { q: `اعلان ${arShow} الحلقة ${eNum} مترجم`, tag: `إعلان الحلقة ${eNum} مترجم`, isClip: false, meta }
+          { q: `"${enShow}" Episode ${eNum} promo preview`, tag: `Promo Episode ${eNum}`, isClip: false, meta },
+          { q: `"${enShow}" Episode ${eNum} ${epEnTitle} official clip`.trim(), tag: `Clip Episode ${eNum}`, isClip: true, meta }
         ];
       }
 
+      // للأعمال الأجنبية: البحث حصراً بالاسم الإنجليزي والشبكة ورمز الحلقة SxxExx بدون أي استعلام عربي
       const queries = [
-        { q: `"${enShow}" S${sPad}E${ePad} ${netName} promo preview`.trim(), tag: `برومو S${sNum} E${eNum}`, isClip: false, meta },
-        { q: `"${enShow}" Season ${sNum} Episode ${eNum} ${netName} promo`.trim(), tag: `برومو S${sNum} E${eNum}`, isClip: false, meta },
-        { q: `"${enShow}" S${sPad}E${ePad} sneak peek clip`, tag: `لقطة من الحلقة (≤ 1 دقيقة)`, isClip: true, meta },
-        { q: `اعلان ${arShow} الموسم ${sNum} الحلقة ${eNum} مترجم`, tag: `إعلان S${sNum} E${eNum} مترجم`, isClip: false, meta }
+        { q: `"${enShow}" S${sPad}E${ePad} ${netName} promo preview`.trim(), tag: `Promo S${sNum} E${eNum}`, isClip: false, meta },
+        { q: `"${enShow}" Season ${sNum} Episode ${eNum} ${netName} promo`.trim(), tag: `Promo S${sNum} E${eNum}`, isClip: false, meta },
+        { q: `"${enShow}" S${sPad}E${ePad} sneak peek clip`, tag: `Official Clip S${sNum} E${eNum}`, isClip: true, meta }
       ];
 
       if (epEnTitle) {
-        queries.push({ q: `"${enShow}" "${epEnTitle}" ${netName} clip scene`.trim(), tag: `لقطة من الحلقة (≤ 1 دقيقة)`, isClip: true, meta });
+        queries.push({ q: `"${enShow}" "${epEnTitle}" ${netName} clip scene`.trim(), tag: `Official Clip S${sNum} E${eNum}`, isClip: true, meta });
       }
       return queries;
     }
@@ -2640,6 +2841,8 @@
 
     function getActiveMediaType() {
       if (currentTab === "arabic") return arabicMediaType;
+      if (currentTab === "anime") return animeMediaType;
+      if (currentTab === "platforms") return platformMediaType;
       return currentTab === "tv" ? "tv" : "movie";
     }
 
@@ -2802,6 +3005,43 @@
     }
     function getEpisodeRating(tvId, sNum, eNum) { return getEpisodeRatings()[`${tvId}_s${sNum}_e${eNum}`] || 0; }
 
+    function renderPlatformChips() {
+      const grid = document.getElementById("platformsChipsGrid");
+      if (!grid) return;
+      grid.innerHTML = STREAMING_PLATFORMS.map(p => `
+        <button type="button" class="platform-chip-btn ${selectedPlatformKey === p.key ? "active" : ""}" onclick="selectStreamingPlatform('${p.key}')">
+          <span>${p.icon}</span>
+          <span>${p.name}</span>
+        </button>
+      `).join("");
+    }
+
+    function selectStreamingPlatform(platKey) {
+      selectedPlatformKey = platKey;
+      currentQuery = "";
+      document.getElementById("searchInput").value = "";
+      currentMode = "discover";
+      renderPlatformChips();
+      fetchMedia(true);
+    }
+
+    function switchPlatformMediaType(mType) {
+      platformMediaType = mType;
+      document.getElementById("platSub-movie").classList.toggle("active", mType === "movie");
+      document.getElementById("platSub-tv").classList.toggle("active", mType === "tv");
+      populateGenres();
+      currentMode = "discover";
+      fetchMedia(true);
+    }
+
+    function switchAnimeMediaType(mType) {
+      animeMediaType = mType;
+      document.getElementById("arSub-movie").classList.toggle("active", mType === "movie");
+      document.getElementById("arSub-tv").classList.toggle("active", mType === "tv");
+      currentMode = "discover";
+      fetchMedia(true);
+    }
+
     function populateYears() {
       const curYear = Math.max(2026, getCurrentYearNumber());
       const ySel = document.getElementById("yearSelect");
@@ -2902,18 +3142,23 @@
       document.getElementById("actorProfileBanner").classList.remove("show");
       document.getElementById("actorYearBar").classList.remove("show");
 
-      ["movie", "tv", "top30", "actors", "arabic", "rated", "saved"].forEach(t => {
+      ["movie", "tv", "anime", "platforms", "top30", "actors", "arabic", "rated", "saved"].forEach(t => {
         const btn = document.getElementById(`tab-${t}`);
         if (btn) btn.classList.toggle("active", t === tab);
       });
 
       const controls = document.getElementById("controlsSection");
       const filtersBox = document.getElementById("filtersBox");
+      const genreGroup = document.getElementById("genreFilterGroup");
       const arabicSubTabs = document.getElementById("arabicSubTabs");
+      const platformsPanel = document.getElementById("platformsPanel");
       const loadMoreBtn = document.getElementById("loadMoreBtn");
       const savedShareWrap = document.getElementById("savedShareWrap");
       const searchInput = document.getElementById("searchInput");
       const grid = document.getElementById("mediaGrid");
+
+      platformsPanel.classList.remove("show");
+      genreGroup.style.display = "flex";
 
       if (tab === "top30") {
         controls.style.display = "none";
@@ -2964,7 +3209,43 @@
 
       filtersBox.style.display = "flex";
       searchInput.placeholder = "ابحث عن فيلم أو مسلسل أو أنمي بالعربي أو الإنجليزي...";
-      arabicSubTabs.style.display = tab === "arabic" ? "flex" : "none";
+
+      if (tab === "platforms") {
+        arabicSubTabs.style.display = "none";
+        platformsPanel.classList.add("show");
+        renderPlatformChips();
+        populateGenres();
+        currentMode = "discover";
+        fetchMedia(true);
+        return;
+      }
+
+      if (tab === "anime") {
+        arabicSubTabs.style.display = "flex";
+        document.getElementById("arSub-movie").textContent = "🎬 أفلام أنمي وكرتون";
+        document.getElementById("arSub-tv").textContent = "📺 مسلسلات أنمي وكرتون";
+        document.getElementById("arSub-movie").classList.toggle("active", animeMediaType === "movie");
+        document.getElementById("arSub-tv").classList.toggle("active", animeMediaType === "tv");
+        document.getElementById("arSub-movie").onclick = () => switchAnimeMediaType("movie");
+        document.getElementById("arSub-tv").onclick = () => switchAnimeMediaType("tv");
+        genreGroup.style.display = "none";
+        currentMode = (currentMode === "search" && currentQuery && !isBestActive && !isNewActive) ? "search" : "discover";
+        fetchMedia(true);
+        return;
+      }
+
+      if (tab === "arabic") {
+        arabicSubTabs.style.display = "flex";
+        document.getElementById("arSub-movie").textContent = "🎬 أفلام عربية";
+        document.getElementById("arSub-tv").textContent = "📺 مسلسلات عربية";
+        document.getElementById("arSub-movie").classList.toggle("active", arabicMediaType === "movie");
+        document.getElementById("arSub-tv").classList.toggle("active", arabicMediaType === "tv");
+        document.getElementById("arSub-movie").onclick = () => switchArabicMediaType("movie");
+        document.getElementById("arSub-tv").onclick = () => switchArabicMediaType("tv");
+      } else {
+        arabicSubTabs.style.display = "none";
+      }
+
       populateGenres();
       currentMode = (currentMode === "search" && currentQuery && !isBestActive && !isNewActive) ? "search" : "discover";
       fetchMedia(true);
@@ -3522,13 +3803,14 @@
         document.getElementById("newFilterBtn").classList.remove("new-active");
       }
       const pinned = findPinnedWork(raw);
-      if (pinned && currentTab !== pinned.mediaType && currentTab !== "arabic") {
+      if (pinned && currentTab !== pinned.mediaType && currentTab !== "arabic" && currentTab !== "anime" && currentTab !== "platforms") {
         currentTab = pinned.mediaType;
-        ["movie", "tv", "top30", "actors", "arabic", "rated", "saved"].forEach(t => {
+        ["movie", "tv", "anime", "platforms", "top30", "actors", "arabic", "rated", "saved"].forEach(t => {
           const btn = document.getElementById(`tab-${t}`);
           if (btn) btn.classList.toggle("active", t === currentTab);
         });
         document.getElementById("arabicSubTabs").style.display = "none";
+        document.getElementById("platformsPanel").classList.remove("show");
         populateGenres();
       }
       currentQuery = resolveSearchQuery(raw);
@@ -3542,7 +3824,7 @@
     }
 
     function resetAll() {
-      if (currentTab === "saved" || currentTab === "actors" || currentTab === "rated" || currentTab === "top30") switchType("movie");
+      if (["saved", "actors", "rated", "top30", "platforms", "anime"].includes(currentTab)) switchType("movie");
       isBestActive = false;
       isNewActive = false;
       document.getElementById("bestFilterBtn").classList.remove("active");
@@ -3615,14 +3897,20 @@
       const info = document.getElementById("resultsInfo");
       const mediaType = getActiveMediaType();
       const isArabicOnly = currentTab === "arabic";
-      const genre = document.getElementById("genreSelect").value;
+      const isAnimeTab = currentTab === "anime";
+      const isPlatformsTab = currentTab === "platforms";
+      const activePlatObj = isPlatformsTab ? (STREAMING_PLATFORMS.find(p => p.key === selectedPlatformKey) || STREAMING_PLATFORMS[0]) : null;
+
+      const genre = isAnimeTab ? "16" : document.getElementById("genreSelect").value;
       const year = document.getElementById("yearSelect").value;
       const todayIso = getTodayIsoDate();
       const activeNewYear = year || String(getCurrentYearNumber());
 
       if (reset) {
         currentPage = 1;
-        grid.innerHTML = '<div class="loader">⏳ جاري جلب أحدث الأفلام والمسلسلات وتقييمات CWD...</div>';
+        grid.innerHTML = isPlatformsTab
+          ? `<div class="loader">📡 جاري جلب الأعمال المتوفرة حالياً على منصة ${activePlatObj.name}...</div>`
+          : '<div class="loader">⏳ جاري جلب أحدث الأفلام والمسلسلات وتقييمات CWD...</div>';
         loadMoreBtn.style.display = "none";
       } else {
         loadMoreBtn.disabled = true;
@@ -3633,7 +3921,7 @@
         let baseUrl = "";
         const rawSearchInput = document.getElementById("searchInput").value.trim();
 
-        if (currentMode === "search" && currentQuery && !isBestActive && !isNewActive) {
+        if (currentMode === "search" && currentQuery && !isBestActive && !isNewActive && !isPlatformsTab) {
           baseUrl = `${BASE_URL}/search/${mediaType}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(currentQuery)}&include_adult=false`;
           if (year) baseUrl += mediaType === "movie" ? `&primary_release_year=${year}` : `&first_air_date_year=${year}`;
         } else if (isNewActive) {
@@ -3647,6 +3935,9 @@
           }
           if (isArabicOnly) baseUrl += `&with_original_language=ar`;
           if (genre) baseUrl += `&with_genres=${genre}`;
+          if (isPlatformsTab && activePlatObj) {
+            baseUrl += `&with_watch_providers=${encodeURIComponent(activePlatObj.providerIds)}&watch_region=${activePlatObj.region}&with_watch_monetization_types=flatrate|free|ads`;
+          }
         } else {
           const apiSort = isBestActive ? "vote_average.desc" : "popularity.desc";
           baseUrl = `${BASE_URL}/discover/${mediaType}?api_key=${TMDB_API_KEY}&sort_by=${apiSort}&include_adult=false`;
@@ -3657,6 +3948,9 @@
 
           if (isArabicOnly) baseUrl += `&with_original_language=ar`;
           if (genre) baseUrl += `&with_genres=${genre}`;
+          if (isPlatformsTab && activePlatObj) {
+            baseUrl += `&with_watch_providers=${encodeURIComponent(activePlatObj.providerIds)}&watch_region=${activePlatObj.region}&with_watch_monetization_types=flatrate|free|ads`;
+          }
           if (year) {
             baseUrl += mediaType === "movie" ? `&primary_release_year=${year}` : `&first_air_date_year=${year}`;
           } else {
@@ -3729,7 +4023,11 @@
           }
         }
 
-        if (reset && mediaType === "movie") {
+        if (isAnimeTab) {
+          items = items.filter(it => (it.genre_ids || []).includes(16));
+        }
+
+        if (reset && mediaType === "movie" && !isAnimeTab && !isPlatformsTab) {
           const filterYearForCustom = isNewActive ? activeNewYear : year;
           const customMatches = getMatchingCustomMovies(mediaType, genre, filterYearForCustom, currentMode === "search" ? rawSearchInput : "");
           if (customMatches.length > 0) {
@@ -3744,15 +4042,21 @@
         if (reset) grid.innerHTML = "";
 
         if (items.length === 0 && reset) {
-          grid.innerHTML = `<div class="loader">❌ لم يتم العثور على إصدارات حديثة في سنة ${activeNewYear} مطابقة لهذا الفلتر.</div>`;
+          grid.innerHTML = isPlatformsTab
+            ? `<div class="loader">❌ لا توجد أعمال مطابقة حالياً على منصة ${activePlatObj.name} بهذا الفلتر.</div>`
+            : `<div class="loader">❌ لم يتم العثور على إصدارات مطابقة لهذا الفلتر.</div>`;
           info.textContent = "0 نتيجة";
           return;
         }
 
         renderCards(items, isBestActive, startRank, isNewActive);
-        const typeLabel = isArabicOnly
-          ? (mediaType === "movie" ? "فيلم عربي" : "مسلسل عربي")
-          : (mediaType === "movie" ? "فيلم" : "مسلسل");
+        const typeLabel = isPlatformsTab
+          ? `${mediaType === "movie" ? "فيلم" : "مسلسل"} متوفر حالياً على ${activePlatObj.name}`
+          : isAnimeTab
+            ? (mediaType === "movie" ? "فيلم أنمي / كرتون" : "مسلسل أنمي / كرتون")
+            : isArabicOnly
+              ? (mediaType === "movie" ? "فيلم عربي" : "مسلسل عربي")
+              : (mediaType === "movie" ? "فيلم" : "مسلسل");
 
         info.textContent = isBestActive
           ? `الأفضل: أقوى ${totalResults.toLocaleString()} ${typeLabel} مرتبة حسب تقييمات CWD`
@@ -3850,587 +4154,20 @@
     }
 
     function loadMore() {
+      if (currentTab === "actors") {
+        if (currentPage < totalPages) {
+          currentPage++;
+          fetchForeignActors(false);
+        }
+        return;
+      }
       if (currentPage < totalPages) {
         currentPage++;
-        if (currentTab === "actors" && !selectedActor) {
-          fetchForeignActors(false);
-        } else {
-          fetchMedia(false);
-        }
+        fetchMedia(false);
       }
     }
 
-    // جلب الفيديوهات الرسمية من TMDB مع استبعاد الكوري والياباني والاعتماد على لغة العمل الحقيقية أو الإنجليزية
-    async function fetchAllTmdbVideos(endpointBase, origLang = "en") {
-      try {
-        const res = await fetch(`${endpointBase}?api_key=${TMDB_API_KEY}&include_video_language=en,ar,${origLang},es,fr,de,tr,null`).then(r => r.json());
-        const all = (res.results || []).filter(v => {
-          if ((v.site !== "YouTube" && v.site !== "Vimeo") || !v.key) return false;
-          // استبعاد الكوري والياباني تماماً
-          if (v.iso_639_1 === "ko" || v.iso_639_1 === "ja") return false;
-          if (containsCjkOrKoreanChars(v.name || "")) return false;
-          return true;
-        });
-
-        const score = v => {
-          let s = 300;
-          if (v.iso_639_1 === "en") s += 380;
-          else if (v.iso_639_1 === origLang && origLang !== "ja" && origLang !== "ko") s += 360;
-          else if (v.iso_639_1 === "ar") s += 310;
-          else s += 100;
-
-          if (v.official) s += 140;
-          if (v.type === "Trailer") s += 180;
-          else if (v.type === "Teaser") s += 130;
-          else if (v.type === "Clip") s += 80;
-          else s += 40;
-          return s;
-        };
-
-        const map = new Map();
-        all.sort((a, b) => score(b) - score(a)).forEach(v => {
-          const uid = `${v.site}_${v.key}`;
-          if (!map.has(uid) && !blockedVideoKeys.has(uid)) {
-            const isClip = v.type === "Clip" || v.type === "Featurette";
-            const label = v.iso_639_1 === "ar"
-              ? (isClip ? "لقطة مترجمة (≤ 1 دقيقة)" : "إعلان رسمي مترجم")
-              : (isClip ? "Official Clip (≤ 1 min)" : "Official Trailer");
-            map.set(uid, {
-              site: v.site,
-              key: v.key,
-              score: score(v),
-              tag: `${label}${v.site !== "YouTube" ? ` • ${v.site}` : ""}`,
-              start: isClip ? 5 : 0,
-              end: isClip ? 60 : 0
-            });
-          }
-        });
-        return Array.from(map.values());
-      } catch { return []; }
-    }
-
-    function destroyActiveYtPlayer() {
-      if (activeYtPlayer && typeof activeYtPlayer.destroy === "function") {
-        try { activeYtPlayer.destroy(); } catch {}
-      }
-      activeYtPlayer = null;
-    }
-
-    function playCustomFullWatchVideo(cfg, shouldScroll = true) {
-      if (!cfg) return;
-      if (cfg.embedUrl) {
-        playEmbedUrlDirect(cfg.embedUrl, cfg.bannerLabel, shouldScroll);
-        return;
-      }
-      playYoutubeVideoDirect(cfg.videoId, cfg.bannerLabel, shouldScroll);
-    }
-
-    function startAutoMultiSourceQueue(queue, idx, token, label, isMainSeriesTrailer, allowMainFallback = false) {
-      if (token !== activePlaybackToken) return;
-      const videoContainer = document.getElementById("videoContainer");
-      const rotateBtn = document.getElementById("rotateFsBtn");
-
-      while (idx < queue.length && blockedVideoKeys.has(`${queue[idx].site}_${queue[idx].key}`)) {
-        idx++;
-      }
-
-      if (!queue || idx >= queue.length) {
-        destroyActiveYtPlayer();
-        if (allowMainFallback && !isMainSeriesTrailer && activeSeriesMainVideos && activeSeriesMainVideos.length > 0) {
-          startAutoMultiSourceQueue(activeSeriesMainVideos, 0, token, `${label} • إعلان العمل الرئيسي`, true, false);
-          return;
-        }
-
-        rotateBtn.style.display = "none";
-        document.getElementById("nowPlayingText").textContent = `🎬 ${label} • لا يوجد`;
-        const bgUrl = activeModalItem
-          ? (activeModalItem.isCustomMovie
-            ? getItemPosterUrl(activeModalItem)
-            : ((activeModalItem.backdrop_path || activeModalItem.poster_path)
-              ? `${BACKDROP_BASE}${activeModalItem.backdrop_path || activeModalItem.poster_path}`
-              : ""))
-          : "";
-
-        videoContainer.innerHTML = `
-          <div class="video-fallback" style="${bgUrl ? `background-image:url('${bgUrl}')` : ""}">
-            <p style="font-weight:900; font-size:1rem; color:#fff;">لا يوجد إعلان أو لقطة مطابقة حالياً لـ (${escapeHtml(label)})</p>
-            <small style="color:var(--muted);">تم التحقق من جميع المصادر الرسمية والمنصات لضمان عدم عرض مقطع خاطئ.</small>
-          </div>`;
-        return;
-      }
-
-      const item = queue[idx];
-      document.getElementById("nowPlayingText").textContent = `🎬 ${label} • ${item.tag}`;
-      rotateBtn.style.display = "inline-block";
-
-      if (item.site === "Vimeo") {
-        destroyActiveYtPlayer();
-        videoContainer.innerHTML = `<iframe src="https://player.vimeo.com/video/${item.key}?autoplay=1" title="${escapeHtml(label)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-        return;
-      }
-
-      if (item.site === "Dailymotion") {
-        destroyActiveYtPlayer();
-        const dmStart = item.start ? `&start=${item.start}` : "";
-        videoContainer.innerHTML = `<iframe src="https://www.dailymotion.com/embed/video/${item.key}?autoplay=1&queue-enable=false${dmStart}" title="${escapeHtml(label)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-        return;
-      }
-
-      destroyActiveYtPlayer();
-      const extra = `${item.start ? `&start=${item.start}` : ""}${item.end ? `&end=${item.end}` : ""}`;
-      videoContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.key}?autoplay=1&rel=0&playsinline=1&fs=1&hl=en&cc_lang_pref=ar&cc_load_policy=1${extra}" title="${escapeHtml(label)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
-    }
-
-    async function playFirstWorkingVideo(tmdbVideos, opts = {}) {
-      activePlaybackToken++;
-      const token = activePlaybackToken;
-      const videoContainer = document.getElementById("videoContainer");
-      const label = opts.label || "الإعلان";
-      const allowMainFallback = opts.allowMainFallback === true;
-      const excludeSet = opts.excludeKeys || new Set();
-
-      if (opts.scrollTop) scrollToPlayerTop();
-
-      if (tmdbVideos && tmdbVideos.length > 0 && (!opts.priorityQueries || opts.isMainSeriesTrailer)) {
-        const filtered = tmdbVideos.filter(v => !excludeSet.has(`${v.site}_${v.key}`) && !blockedVideoKeys.has(`${v.site}_${v.key}`));
-        startAutoMultiSourceQueue(filtered, 0, token, label, !!opts.isMainSeriesTrailer, allowMainFallback);
-        return;
-      }
-
-      document.getElementById("nowPlayingText").textContent = `⚡ جاري البحث عن (${label})...`;
-      videoContainer.innerHTML = `<div class="video-fallback">⚡ جاري البحث في YouTube و IMDb والمواقع الرسمية عن (${escapeHtml(label)})...</div>`;
-
-      let finalQueue = [];
-      if (opts.priorityQueries && opts.priorityQueries.length > 0) {
-        const searchedClips = await fetchOrderedMultiSourceClips(opts.priorityQueries);
-        if (token !== activePlaybackToken) return;
-
-        const merged = [
-          ...(tmdbVideos || []),
-          ...searchedClips,
-          ...(allowMainFallback && !opts.isMainSeriesTrailer ? (activeSeriesMainVideos || []) : [])
-        ];
-
-        const uniqueMap = new Map();
-        merged.forEach(v => {
-          const uid = `${v.site}_${v.key}`;
-          if (!excludeSet.has(uid) && !blockedVideoKeys.has(uid) && !uniqueMap.has(uid)) {
-            uniqueMap.set(uid, v);
-          }
-        });
-        finalQueue = Array.from(uniqueMap.values()).sort((a, b) => (b.score || 0) - (a.score || 0));
-      } else {
-        finalQueue = [
-          ...(tmdbVideos || []),
-          ...(allowMainFallback && !opts.isMainSeriesTrailer ? (activeSeriesMainVideos || []) : [])
-        ].filter(v => !excludeSet.has(`${v.site}_${v.key}`) && !blockedVideoKeys.has(`${v.site}_${v.key}`));
-      }
-
-      startAutoMultiSourceQueue(finalQueue, 0, token, label, !!opts.isMainSeriesTrailer, allowMainFallback);
-    }
-
-    async function openDetailsModal(item) {
-      if (isBlockedOrAiWork(item)) return;
-      activeModalItem = item; activeSeriesMainVideos = [];
-      selectedSeasonNumber = null; selectedEpisodeNumber = null;
-      selectedChunkRange = null; isContinuousEpisodesMode = false;
-      currentSeasonEpisodes = []; allSeasonsMatrixData = []; graphMode = "global";
-      tableZoomScale = 1;
-
-      const reviewInput = document.getElementById("workReviewTextarea");
-      if (reviewInput) reviewInput.value = "";
-
-      const isCwCustom = !!item.isCustomMovie;
-      const displayTitle = isCwCustom
-        ? item.arTitle
-        : (item.arTitle && item.arTitle !== item.enTitle ? `${item.arTitle} (${item.enTitle})` : (item.arTitle || item.enTitle));
-      const dateStr = item.release_date || item.first_air_date || "غير محدد";
-      const rating = getDisplayScore(item, item.mediaType);
-      const cCount = getCwdCommunityCount(item, item.mediaType);
-      const ratingText = rating === "لا يوجد" ? "لا يوجد" : `${rating}/10${cCount > 0 ? ` (${cCount} صوت)` : ""}`;
-
-      document.getElementById("modalTitle").textContent = displayTitle;
-      document.getElementById("modalMeta").innerHTML = `<span>📅 الإصدار: ${dateStr}</span> • <span class="cwd-pill">CWD ★ ${ratingText}</span>`;
-
-      renderModalWorkHero(item);
-
-      document.getElementById("modalOverview").textContent = isCwCustom ? item.arOverview : "⏳ جاري ترجمة القصة للعربية...";
-      document.getElementById("seriesSection").style.display = "none";
-      document.getElementById("graphSection").style.display = "none";
-      document.getElementById("episodesSelectorBox").style.display = "none";
-      document.getElementById("playSelectedSeasonBtn").style.display = "none";
-      document.getElementById("btnGraphGlobal").classList.add("active");
-      document.getElementById("btnGraphPersonal").classList.remove("active");
-
-      const customFullCfg = getCustomFullWatchConfig(item);
-      const specialBox = document.getElementById("specialFullWatchBox");
-      if (customFullCfg && (isCwCustom || customFullCfg.embedUrl || customFullCfg.trailerVideoId)) {
-        specialBox.innerHTML = `
-          <div class="dual-watch-actions">
-            <button type="button" class="full-watch-special-btn" id="triggerFullWatchBtn">${escapeHtml(customFullCfg.btnLabel)}</button>
-            <button type="button" class="full-watch-special-btn trailer-alt" id="triggerCustomTrailerBtn">▶ مشاهدة الإعلان</button>
-          </div>`;
-        document.getElementById("triggerFullWatchBtn").onclick = () => playCustomFullWatchVideo(customFullCfg, true);
-        document.getElementById("triggerCustomTrailerBtn").onclick = () => {
-          if (customFullCfg.trailerVideoId) {
-            playYoutubeVideoDirect(customFullCfg.trailerVideoId, customFullCfg.trailerBannerLabel || "الإعلان الرسمي", true);
-          } else {
-            const mainQueries = buildMainMediaQueries(item);
-            playFirstWorkingVideo(activeSeriesMainVideos, {
-              label: "إعلان الفيلم",
-              priorityQueries: mainQueries,
-              isMainSeriesTrailer: true,
-              allowMainFallback: false,
-              scrollTop: true
-            });
-          }
-        };
-      } else if (customFullCfg) {
-        specialBox.innerHTML = `<button type="button" class="full-watch-special-btn" id="triggerFullWatchBtn">${escapeHtml(customFullCfg.btnLabel)}</button>`;
-        document.getElementById("triggerFullWatchBtn").onclick = () => playCustomFullWatchVideo(customFullCfg, true);
-      } else {
-        specialBox.innerHTML = "";
-      }
-
-      updateModalSaveButton();
-      renderModalUserRating();
-      document.getElementById("trailerModal").classList.add("open");
-      scrollToPlayerTop();
-
-      if (customFullCfg && customFullCfg.trailerVideoId) {
-        playYoutubeVideoDirect(customFullCfg.trailerVideoId, customFullCfg.trailerBannerLabel || "الإعلان الرسمي", false);
-        if (isCwCustom) return;
-      } else if (isCwCustom && customFullCfg) {
-        playCustomFullWatchVideo(customFullCfg, false);
-        return;
-      }
-
-      const curatedMain = CURATED_OFFICIAL_VIDEOS[item.id]?.main || [];
-      if (!customFullCfg || !customFullCfg.trailerVideoId) {
-        if (curatedMain.length > 0 && (!customFullCfg || customFullCfg.embedUrl)) {
-          activeSeriesMainVideos = [...curatedMain];
-          playFirstWorkingVideo(curatedMain, {
-            label: "إعلان العمل الرسمي",
-            isMainSeriesTrailer: true,
-            allowMainFallback: false
-          });
-        } else if (!customFullCfg || customFullCfg.embedUrl) {
-          document.getElementById("videoContainer").innerHTML = '<div class="video-fallback">⚡ جاري البحث في جميع المواقع الرسمية والمنصات عن الإعلان...</div>';
-        }
-      }
-
-      let tvDetailsCache = null;
-      if (item.mediaType === "tv") {
-        try {
-          tvDetailsCache = await fetch(`${BASE_URL}/tv/${item.id}?api_key=${TMDB_API_KEY}&language=ar-SA`).then(r => r.json());
-          if (tvDetailsCache && tvDetailsCache.networks) item.networks = tvDetailsCache.networks;
-          if (tvDetailsCache && tvDetailsCache.number_of_seasons) item.number_of_seasons = tvDetailsCache.number_of_seasons;
-          if (tvDetailsCache && Array.isArray(tvDetailsCache.genres) && tvDetailsCache.genres.length > 0) {
-            item.genres = tvDetailsCache.genres;
-            renderModalWorkHero(item);
-          }
-        } catch {}
-      } else {
-        fetch(`${BASE_URL}/${item.mediaType}/${item.id}?api_key=${TMDB_API_KEY}&language=ar-SA`)
-          .then(r => r.json())
-          .then(fullDet => {
-            if (fullDet && Array.isArray(fullDet.genres) && fullDet.genres.length > 0 && activeModalItem && activeModalItem.id === item.id) {
-              item.genres = fullDet.genres;
-              renderModalWorkHero(item);
-            }
-          }).catch(() => {});
-      }
-
-      fetchRealImdbScore(item.id, item.mediaType).then(realScore => {
-        if (realScore && activeModalItem && activeModalItem.id === item.id) {
-          const updatedCwd = computeCwdScore({ ...item, vote_average: realScore }, item.mediaType);
-          const cnt = getCwdCommunityCount(item, item.mediaType);
-          const pill = document.querySelector("#modalMeta .cwd-pill");
-          if (pill) pill.textContent = `CWD ★ ${updatedCwd.toFixed(1)}/10${cnt > 0 ? ` (${cnt} صوت)` : ""}`;
-        }
-      });
-
-      const rawOverview = item.arOverview || item.overview || "لا يوجد وصف متاح حالياً.";
-      ensureArabicText(rawOverview).then(arStory => {
-        if (activeModalItem && activeModalItem.id === item.id) {
-          document.getElementById("modalOverview").textContent = arStory;
-        }
-      });
-
-      const mainQueries = buildMainMediaQueries(item);
-      if ((!customFullCfg || customFullCfg.embedUrl) && curatedMain.length === 0) {
-        fetchAllTmdbVideos(`${BASE_URL}/${item.mediaType}/${item.id}/videos`, item.original_language || "en").then(tmdbVids => {
-          if (!activeModalItem || activeModalItem.id !== item.id) return;
-          activeSeriesMainVideos = tmdbVids;
-          playFirstWorkingVideo(tmdbVids, {
-            label: item.mediaType === "tv" ? "إعلان المسلسل الرئيسي" : "إعلان الفيلم الرئيسي",
-            priorityQueries: mainQueries,
-            isMainSeriesTrailer: true,
-            allowMainFallback: false
-          });
-        });
-      }
-
-      if (item.mediaType === "tv") {
-        await loadTvSeriesDetails(item.id, tvDetailsCache);
-      }
-    }
-
-    function playSeriesMainTrailer(shouldScroll = false) {
-      if (!activeModalItem) return;
-      const curatedMain = CURATED_OFFICIAL_VIDEOS[activeModalItem.id]?.main || [];
-      const mainQueries = buildMainMediaQueries(activeModalItem);
-      const mergedMain = [...curatedMain, ...activeSeriesMainVideos];
-      playFirstWorkingVideo(mergedMain, {
-        label: "إعلان العمل العام",
-        priorityQueries: mainQueries,
-        isMainSeriesTrailer: true,
-        allowMainFallback: false,
-        scrollTop: shouldScroll
-      });
-    }
-
-    async function loadTvSeriesDetails(tvId, preloadedDetails = null) {
-      try {
-        const details = preloadedDetails || await fetch(`${BASE_URL}/tv/${tvId}?api_key=${TMDB_API_KEY}&language=ar-SA`).then(r => r.json());
-        const seasons = (details.seasons || []).filter(s => s.season_number >= 1 && s.episode_count > 0);
-        if (seasons.length === 0) return;
-
-        document.getElementById("seriesSection").style.display = "block";
-        document.getElementById("graphSection").style.display = "block";
-
-        const seasonDataPromises = seasons.map(s =>
-          Promise.all([
-            fetch(`${BASE_URL}/tv/${tvId}/season/${s.season_number}?api_key=${TMDB_API_KEY}&language=ar-SA`).then(r => r.json()),
-            fetch(`${BASE_URL}/tv/${tvId}/season/${s.season_number}?api_key=${TMDB_API_KEY}&language=en-US`).then(r => r.json())
-          ]).then(([arS, enS]) => {
-            const arEpMap = new Map();
-            (arS.episodes || []).forEach(e => arEpMap.set(e.episode_number, e));
-            const mergedEps = (enS.episodes || arS.episodes || []).map(enE => {
-              const arE = arEpMap.get(enE.episode_number) || {};
-              return {
-                ...enE,
-                arName: arE.name || "",
-                enName: enE.name || "",
-                arOverview: arE.overview || enE.overview || "لا يوجد ملخص."
-              };
-            });
-            return { season_number: s.season_number, episodes: mergedEps };
-          }).catch(() => ({ season_number: s.season_number, episodes: [] }))
-        );
-
-        allSeasonsMatrixData = await Promise.all(seasonDataPromises);
-        const totalEpsAll = allSeasonsMatrixData.reduce((sum, s) => sum + s.episodes.length, 0);
-
-        if (seasons.length === 1 && totalEpsAll > 45) {
-          isContinuousEpisodesMode = true;
-          document.getElementById("seasonPickerLabel").textContent = `📺 اختر نطاق الحلقات (${totalEpsAll} حلقة متواصلة):`;
-          document.getElementById("graphSectionTitle").textContent = `📊 جدول تقييمات جميع الحلقات (${totalEpsAll} حلقة):`;
-          renderContinuousChunks(allSeasonsMatrixData[0].episodes);
-        } else {
-          isContinuousEpisodesMode = false;
-          document.getElementById("seasonPickerLabel").textContent = "📺 اختر الموسم (الجزء) لعرض حلقاته وتقييمها:";
-          document.getElementById("graphSectionTitle").textContent = "📊 جدول تقييمات CWD للمواسم والحلقات (اضغط على أي مربع لفتح الحلقة):";
-          renderSeasonSelectorButtons(seasons);
-        }
-
-        renderEpisodesMatrixGraph();
-      } catch {}
-    }
-
-    function renderSeasonSelectorButtons(seasons) {
-      const container = document.getElementById("seasonButtonsContainer");
-      const mid = Math.ceil(seasons.length / 2);
-      const col1 = seasons.slice(0, mid), col2 = seasons.slice(mid);
-      const makeBtn = (s) => `<button type="button" class="season-pill-btn ${selectedSeasonNumber === s.season_number ? "active" : ""}" onclick="selectSeason(${s.season_number}, false)">الموسم ${s.season_number} (${s.episode_count} ح)</button>`;
-      container.innerHTML = col2.length === 0
-        ? `<div class="seasons-single-col">${col1.map(makeBtn).join("")}</div>`
-        : `<div class="seasons-two-cols"><div class="season-col">${col1.map(makeBtn).join("")}</div><div class="season-col">${col2.map(makeBtn).join("")}</div></div>`;
-    }
-
-    function renderContinuousChunks(allEps) {
-      const container = document.getElementById("seasonButtonsContainer");
-      const chunkSize = 50;
-      const chunks = [];
-      for (let i = 0; i < allEps.length; i += chunkSize) {
-        const start = allEps[i].episode_number;
-        const end = allEps[Math.min(i + chunkSize - 1, allEps.length - 1)].episode_number;
-        chunks.push({ start, end });
-      }
-      container.innerHTML = `<div class="seasons-two-cols">${chunks.map(c => {
-        const isActive = selectedChunkRange && selectedChunkRange.start === c.start && selectedChunkRange.end === c.end;
-        return `<button type="button" class="season-pill-btn ${isActive ? "active" : ""}" onclick="selectEpisodeChunk(${c.start}, ${c.end})">الحلقات ${c.start} - ${c.end}</button>`;
-      }).join("")}</div>`;
-    }
-
-    function selectEpisodeChunk(startEp, endEp) {
-      selectedSeasonNumber = 1;
-      selectedChunkRange = { start: startEp, end: endEp };
-      selectedEpisodeNumber = null;
-      const allEps = allSeasonsMatrixData[0] ? allSeasonsMatrixData[0].episodes : [];
-      renderContinuousChunks(allEps);
-
-      currentSeasonEpisodes = allEps.filter(e => e.episode_number >= startEp && e.episode_number <= endEp);
-      document.getElementById("playSelectedSeasonBtn").style.display = "none";
-      document.getElementById("episodesSelectorBox").style.display = "block";
-      document.getElementById("episodesBoxTitle").textContent = `🎞️ الحلقات من ${startEp} إلى ${endEp} (اضغط على الحلقة لعرض إعلانها):`;
-      document.getElementById("activeEpisodePanel").innerHTML = "";
-      renderEpisodePills();
-    }
-
-    async function selectSeason(seasonNum, autoPlaySeasonTrailer = false) {
-      selectedSeasonNumber = seasonNum;
-      selectedEpisodeNumber = null;
-      const seasonsList = allSeasonsMatrixData.map(s => ({ season_number: s.season_number, episode_count: s.episodes.length }));
-      renderSeasonSelectorButtons(seasonsList);
-
-      const seasonBtn = document.getElementById("playSelectedSeasonBtn");
-      seasonBtn.style.display = "inline-block";
-      seasonBtn.textContent = `▶ إعلان الموسم ${seasonNum}`;
-
-      const episodesBox = document.getElementById("episodesSelectorBox");
-      episodesBox.style.display = "block";
-      document.getElementById("episodesBoxTitle").textContent = `🎞️ اختر الحلقة المطلوبة من الموسم ${seasonNum}:`;
-      document.getElementById("activeEpisodePanel").innerHTML = "";
-
-      const foundSeason = allSeasonsMatrixData.find(s => s.season_number === seasonNum);
-      currentSeasonEpisodes = foundSeason ? foundSeason.episodes : [];
-      renderEpisodePills();
-
-      if (autoPlaySeasonTrailer) playSeasonTrailer(true);
-    }
-
-    async function playSeasonTrailer(shouldScroll = true) {
-      if (!activeModalItem || !selectedSeasonNumber) return;
-      const curatedSeason = CURATED_OFFICIAL_VIDEOS[activeModalItem.id]?.seasons?.[selectedSeasonNumber] || [];
-      const seasonQueries = buildSeasonMediaQueries(activeModalItem, selectedSeasonNumber);
-
-      if (curatedSeason.length > 0) {
-        playFirstWorkingVideo(curatedSeason, {
-          label: `إعلان الموسم ${selectedSeasonNumber}`,
-          isMainSeriesTrailer: false,
-          allowMainFallback: false,
-          scrollTop: shouldScroll
-        });
-        return;
-      }
-
-      const tmdbSeasonVids = await fetchAllTmdbVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${selectedSeasonNumber}/videos`, activeModalItem.original_language || "en");
-      const mainKeys = new Set(activeSeriesMainVideos.map(v => `${v.site}_${v.key}`));
-      const strictlySeasonTmdb = tmdbSeasonVids.filter(v => !mainKeys.has(`${v.site}_${v.key}`));
-
-      playFirstWorkingVideo(strictlySeasonTmdb, {
-        label: `إعلان الموسم ${selectedSeasonNumber}`,
-        priorityQueries: seasonQueries,
-        isMainSeriesTrailer: false,
-        allowMainFallback: false,
-        excludeKeys: mainKeys,
-        scrollTop: shouldScroll
-      });
-    }
-
-    function renderEpisodePills() {
-      const grid = document.getElementById("episodesGridPills");
-      grid.innerHTML = currentSeasonEpisodes.map(ep => {
-        const myScore = getEpisodeRating(activeModalItem.id, selectedSeasonNumber, ep.episode_number);
-        const siteEpScore = ep.vote_average ? ep.vote_average.toFixed(1) : "-";
-        const isActive = selectedEpisodeNumber === ep.episode_number;
-        return `<button type="button" class="ep-pill-btn ${isActive ? "active" : ""}" onclick="selectEpisode(${ep.episode_number}, true)">
-          <span>حلقة ${ep.episode_number}</span>
-          <span class="ep-pill-sub">${myScore ? `لك: ${formatScoreValue(myScore)}/10` : `CWD ★ ${siteEpScore}`}</span>
-        </button>`;
-      }).join("");
-    }
-
-    async function selectEpisode(epNum, autoPlayClip = false) {
-      selectedEpisodeNumber = epNum;
-      renderEpisodePills();
-      const ep = currentSeasonEpisodes.find(e => e.episode_number === epNum);
-      if (!ep) return;
-
-      const panel = document.getElementById("activeEpisodePanel");
-      const myScore = getEpisodeRating(activeModalItem.id, selectedSeasonNumber, epNum);
-      const siteEpScore = ep.vote_average ? `${ep.vote_average.toFixed(1)}/10` : "لا يوجد";
-      const epLabel = isContinuousEpisodesMode ? `الحلقة ${epNum}` : `الموسم ${selectedSeasonNumber} - الحلقة ${epNum}`;
-      const baseInt = myScore ? Math.floor(myScore) : 0;
-
-      let decHtml = "";
-      if (baseInt >= 1 && baseInt <= 9) {
-        const decs = [];
-        for (let d = 0; d <= 9; d++) {
-          const val = Number(`${baseInt}.${d}`);
-          decs.push(`<button type="button" class="dec-score-btn ${Number(myScore) === val ? "active" : ""}" onclick="rateEpisode(${selectedSeasonNumber}, ${epNum}, ${val})">${val.toFixed(1)}</button>`);
-        }
-        decHtml = `<div class="decimal-picker-row"><span>تقييم دقيق:</span>${decs.join("")}</div>`;
-      }
-
-      const rawEpTitle = ep.arName || ep.enName || `الحلقة ${epNum}`;
-      const rawEpOverview = ep.arOverview || ep.overview || "لا يوجد ملخص متاح لهذه الحلقة.";
-
-      panel.innerHTML = `
-        <div class="active-episode-panel">
-          <div class="ep-panel-top">
-            <div class="ep-title" id="activeEpArTitle">${epLabel}: ${escapeHtml(rawEpTitle)}</div>
-            <div style="display:flex;gap:6px;align-items:center;">
-              <span class="ep-site-rate">CWD ★ ${siteEpScore}</span>
-              <button type="button" class="ep-trailer-btn" onclick="playEpisodeClip(${selectedSeasonNumber}, ${epNum}, true)">▶ إعلان / لقطة الحلقة</button>
-              <button type="button" class="ep-close-toggle-btn" onclick="closeEpisodePanel()">✕</button>
-            </div>
-          </div>
-          <div class="ep-overview" id="activeEpArOverview">⏳ جاري ترجمة ملخص الحلقة للعربية...</div>
-          <div class="ep-user-rate">
-            <div class="ep-user-rate-main">
-              <strong>تقييمك للحلقة:</strong>
-              ${[1,2,3,4,5,6,7,8,9,10].map(n => `<button type="button" class="ep-score-btn ${baseInt === n ? "active" : ""}" onclick="rateEpisode(${selectedSeasonNumber}, ${epNum}, ${n})">${n}</button>`).join("")}
-              ${myScore ? `<span style="color:var(--green);font-weight:800;">(${formatScoreValue(myScore)}/10)</span>` : ""}
-            </div>
-            ${decHtml}
-          </div>
-        </div>`;
-
-      ensureArabicText(rawEpTitle).then(arName => {
-        const tEl = document.getElementById("activeEpArTitle");
-        if (tEl) tEl.textContent = `${epLabel}: ${arName}`;
-      });
-      ensureArabicText(rawEpOverview).then(arSummary => {
-        const oEl = document.getElementById("activeEpArOverview");
-        if (oEl) oEl.textContent = arSummary;
-      });
-
-      if (autoPlayClip) playEpisodeClip(selectedSeasonNumber, epNum, true);
-    }
-
-    function closeEpisodePanel() {
-      selectedEpisodeNumber = null;
-      document.getElementById("activeEpisodePanel").innerHTML = "";
-      renderEpisodePills();
-    }
-
-    async function playEpisodeClip(sNum, eNum, shouldScroll = true) {
-      if (!activeModalItem) return;
-      const epObj = currentSeasonEpisodes.find(e => e.episode_number === eNum) || null;
-      const epPriorityQueries = buildEpisodePriorityQueries(sNum, eNum, epObj);
-      const label = isContinuousEpisodesMode ? `الحلقة ${eNum}` : `الموسم ${sNum} - الحلقة ${eNum}`;
-      const mainKeys = new Set(activeSeriesMainVideos.map(v => `${v.site}_${v.key}`));
-
-      playFirstWorkingVideo([], {
-        label,
-        priorityQueries: epPriorityQueries,
-        isMainSeriesTrailer: false,
-        allowMainFallback: false,
-        excludeKeys: mainKeys,
-        scrollTop: shouldScroll
-      });
-    }
-
-    function rateEpisode(sNum, eNum, score) {
-      const epObj = currentSeasonEpisodes.find(e => e.episode_number === eNum) || null;
-      setEpisodeRating(activeModalItem.id, sNum, eNum, score, epObj);
-      selectEpisode(eNum, false);
-      renderEpisodesMatrixGraph();
-    }
-
-    function getRatingTierClass(val) {
+    function getTierClass(val) {
       if (val >= 9.5) return "tier-cinema";
       if (val >= 8.8) return "tier-awesome";
       if (val >= 8.0) return "tier-great";
@@ -4452,84 +4189,45 @@
       graphMode = mode;
       document.getElementById("btnGraphGlobal").classList.toggle("active", mode === "global");
       document.getElementById("btnGraphPersonal").classList.toggle("active", mode === "personal");
-      renderEpisodesMatrixGraph();
+      document.getElementById("publishRatingBtn").textContent = mode === "personal"
+        ? "📸 نشر ومشاركة تقييماتي للحلقات كصورة (لتويتر X والتطبيقات)"
+        : "📸 نشر ومشاركة جدول CWD للحلقات كصورة (لتويتر X والتطبيقات)";
+      renderSeriesGraphTable();
     }
 
-    function renderEpisodesMatrixGraph() {
+    function renderSeriesGraphTable() {
       const wrap = document.getElementById("graphTableWrap");
-      if (!allSeasonsMatrixData || allSeasonsMatrixData.length === 0) {
-        wrap.innerHTML = "";
-        return;
-      }
+      if (!allSeasonsMatrixData || allSeasonsMatrixData.length === 0) return;
 
-      if (isContinuousEpisodesMode) {
-        const allEps = allSeasonsMatrixData[0].episodes || [];
-        const cols = 10;
-        const rows = Math.ceil(allEps.length / cols);
-        let html = `<div id="graphZoomInner" class="graph-zoom-inner"><table class="series-graph-table micro"><thead><tr><th></th>`;
-        for (let c = 1; c <= cols; c++) html += `<th>#${c}</th>`;
-        html += `</tr></thead><tbody>`;
+      const totalSeasons = allSeasonsMatrixData.length;
+      const maxEps = Math.max(...allSeasonsMatrixData.map(s => s.episodes.length));
+      let sizeClass = "";
+      if (totalSeasons > 12 || maxEps > 30) sizeClass = "micro";
+      else if (totalSeasons > 6) sizeClass = "compact";
 
-        for (let r = 0; r < rows; r++) {
-          const startNum = r * cols + 1;
-          const endNum = Math.min((r + 1) * cols, allEps.length);
-          html += `<tr><td class="ep-row-label">${startNum}-${endNum}</td>`;
-          for (let c = 0; c < cols; c++) {
-            const ep = allEps[r * cols + c];
-            if (!ep) {
-              html += `<td class="rate-cell empty"></td>`;
-            } else if (graphMode === "global") {
-              const val = ep.vote_average ? Number(ep.vote_average.toFixed(1)) : 0;
-              if (val > 0) {
-                html += `<td class="rate-cell ${getRatingTierClass(val)}" onclick="jumpToSeasonEpisode(1, ${ep.episode_number})">${val.toFixed(1)}</td>`;
-              } else {
-                html += `<td class="rate-cell no-data" onclick="jumpToSeasonEpisode(1, ${ep.episode_number})">-</td>`;
-              }
-            } else {
-              const myVal = getEpisodeRating(activeModalItem.id, 1, ep.episode_number);
-              if (myVal > 0) {
-                html += `<td class="rate-cell ${getRatingTierClass(myVal)}" onclick="jumpToSeasonEpisode(1, ${ep.episode_number})">${formatScoreValue(myVal)}</td>`;
-              } else {
-                html += `<td class="rate-cell unrated-q" onclick="jumpToSeasonEpisode(1, ${ep.episode_number})">?</td>`;
-              }
-            }
-          }
-          html += `</tr>`;
-        }
-        html += `</tbody></table></div>`;
-        wrap.innerHTML = html;
-        applyTableZoom();
-        setupPinchZoomOnGraph();
-        return;
-      }
-
-      const maxEps = Math.max(...allSeasonsMatrixData.map(s => s.episodes.length), 1);
-      const seasonsCount = allSeasonsMatrixData.length;
-      const densityClass = seasonsCount > 10 ? "micro" : (seasonsCount > 6 ? "compact" : "");
-
-      let html = `<div id="graphZoomInner" class="graph-zoom-inner"><table class="series-graph-table ${densityClass}"><thead><tr><th></th>`;
+      let html = `<div class="graph-zoom-inner" id="graphZoomInner"><table class="series-graph-table ${sizeClass}"><thead><tr><th></th>`;
       allSeasonsMatrixData.forEach(s => { html += `<th>S${s.season_number}</th>`; });
       html += `</tr></thead><tbody>`;
 
-      for (let eIdx = 1; eIdx <= maxEps; eIdx++) {
-        html += `<tr><td class="ep-row-label">E${eIdx}</td>`;
+      for (let r = 0; r < maxEps; r++) {
+        html += `<tr><td class="ep-row-label">E${r + 1}</td>`;
         allSeasonsMatrixData.forEach(s => {
-          const ep = s.episodes.find(x => x.episode_number === eIdx);
+          const ep = s.episodes[r];
           if (!ep) {
             html += `<td class="rate-cell empty"></td>`;
-          } else if (graphMode === "global") {
-            const val = ep.vote_average ? Number(ep.vote_average.toFixed(1)) : 0;
-            if (val > 0) {
-              html += `<td class="rate-cell ${getRatingTierClass(val)}" onclick="jumpToSeasonEpisode(${s.season_number}, ${eIdx})">${val.toFixed(1)}</td>`;
+          } else if (graphMode === "personal") {
+            const pScore = getEpisodeRating(activeModalItem.id, s.season_number, ep.episode_number);
+            if (pScore > 0) {
+              html += `<td class="rate-cell ${getTierClass(pScore)}" title="موسم ${s.season_number} حلقة ${ep.episode_number}" onclick="jumpToSeasonEpisode(${s.season_number}, ${ep.episode_number})">${formatScoreValue(pScore)}</td>`;
             } else {
-              html += `<td class="rate-cell no-data" onclick="jumpToSeasonEpisode(${s.season_number}, ${eIdx})">لا يوجد</td>`;
+              html += `<td class="rate-cell unrated-q" title="لم تُقيَّم بعد - اضغط للتقييم" onclick="jumpToSeasonEpisode(${s.season_number}, ${ep.episode_number})">?</td>`;
             }
           } else {
-            const myVal = getEpisodeRating(activeModalItem.id, s.season_number, eIdx);
-            if (myVal > 0) {
-              html += `<td class="rate-cell ${getRatingTierClass(myVal)}" onclick="jumpToSeasonEpisode(${s.season_number}, ${eIdx})">${formatScoreValue(myVal)}</td>`;
+            const val = Number(ep.vote_average || 0);
+            if (val > 0) {
+              html += `<td class="rate-cell ${getTierClass(val)}" title="موسم ${s.season_number} حلقة ${ep.episode_number}" onclick="jumpToSeasonEpisode(${s.season_number}, ${ep.episode_number})">${val.toFixed(1)}</td>`;
             } else {
-              html += `<td class="rate-cell unrated-q" onclick="jumpToSeasonEpisode(${s.season_number}, ${eIdx})">?</td>`;
+              html += `<td class="rate-cell no-data" title="لا يوجد تقييم" onclick="jumpToSeasonEpisode(${s.season_number}, ${ep.episode_number})">لا يوجد</td>`;
             }
           }
         });
@@ -4541,72 +4239,51 @@
       setupPinchZoomOnGraph();
     }
 
-    async function jumpToSeasonEpisode(sNum, eNum) {
-      if (isContinuousEpisodesMode) {
-        const chunkStart = Math.floor((eNum - 1) / 50) * 50 + 1;
-        const total = allSeasonsMatrixData[0] ? allSeasonsMatrixData[0].episodes.length : eNum;
-        const chunkEnd = Math.min(chunkStart + 49, total);
-        selectEpisodeChunk(chunkStart, chunkEnd);
-      } else if (selectedSeasonNumber !== sNum) {
-        await selectSeason(sNum, false);
-      }
-      await selectEpisode(eNum, true);
+    function openSharePreviewModal(dataUrl, fileName, shareTitle) {
+      const img = document.getElementById("sharePreviewImg");
+      const dlLink = document.getElementById("downloadImgLink");
+      const shareBtn = document.getElementById("nativeShareBtn");
+
+      img.src = dataUrl;
+      dlLink.href = dataUrl;
+      dlLink.download = fileName;
+
+      shareBtn.onclick = async () => {
+        try {
+          const blob = await (await fetch(dataUrl)).blob();
+          const file = new File([blob], fileName, { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: shareTitle,
+              text: `${shareTitle} #عالم_السينما #CWD`
+            });
+          } else {
+            showToast("⚠️ اضغط مطوّلاً على الصورة لحفظها ثم انشرها في تويتر X.");
+          }
+        } catch {}
+      };
+
+      document.getElementById("sharePreviewOverlay").classList.add("open");
     }
 
-    function updateModalSaveButton() {
-      const btn = document.getElementById("modalSaveBtn");
-      const saved = isItemSaved(activeModalItem.id, activeModalItem.mediaType);
-      btn.classList.toggle("saved", saved);
-      btn.textContent = saved ? "❤️ محفوظ في قائمتي" : "+ حفظ في قائمتي";
+    function closeSharePreview() {
+      document.getElementById("sharePreviewOverlay").classList.remove("open");
     }
 
-    function toggleSaveCurrent() {
-      toggleSaveItem(activeModalItem);
-      updateModalSaveButton();
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
     }
 
-    function renderModalUserRating() {
-      const cur = getUserRating(activeModalItem.id, activeModalItem.mediaType);
-      const baseInt = cur ? Math.floor(cur) : 0;
-      document.getElementById("userRatingLabel").textContent = cur ? `${formatScoreValue(cur)} / 10` : "لم تقم بالتقييم بعد";
-
-      const starsWrap = document.getElementById("userRatingStars");
-      starsWrap.innerHTML = "";
-      for (let i = 1; i <= 10; i++) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `star-score-btn ${baseInt === i ? "active" : ""}`;
-        btn.textContent = i;
-        btn.onclick = () => {
-          setUserRating(activeModalItem.id, activeModalItem.mediaType, i, activeModalItem);
-          renderModalUserRating();
-          showToast(`✅ تم حفظ تقييمك (${i}/10) وتحديث CWD`);
-        };
-        starsWrap.appendChild(btn);
-      }
-
-      const decWrap = document.getElementById("userDecimalPickerWrap");
-      if (baseInt >= 1 && baseInt <= 9) {
-        let decBtns = "";
-        for (let d = 0; d <= 9; d++) {
-          const val = Number(`${baseInt}.${d}`);
-          decBtns += `<button type="button" class="dec-score-btn ${Number(cur) === val ? "active" : ""}" onclick="applyDecimalWorkRating(${val})">${val.toFixed(1)}</button>`;
-        }
-        decWrap.innerHTML = `<div class="decimal-picker-row"><span>تقييم دقيق بالفواصل:</span>${decBtns}</div>`;
-      } else {
-        decWrap.innerHTML = "";
-      }
-    }
-
-    function applyDecimalWorkRating(val) {
-      setUserRating(activeModalItem.id, activeModalItem.mediaType, val, activeModalItem);
-      renderModalUserRating();
-      showToast(`✅ تم حفظ تقييمك الدقيق (${val.toFixed(1)}/10) وتحديث CWD`);
-    }
-
-    async function loadCorsSafeImage(url) {
-      if (!url) return null;
+    function loadImageSafe(url) {
       return new Promise(resolve => {
+        if (!url) return resolve(null);
         const img = new Image();
         img.crossOrigin = "anonymous";
         img.onload = () => resolve(img);
@@ -4615,557 +4292,470 @@
       });
     }
 
-    function drawRoundedRect(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.lineTo(x + w - r, y);
-      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-      ctx.lineTo(x + w, y + h - r);
-      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      ctx.lineTo(x + r, y + h);
-      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-      ctx.lineTo(x, y + r);
-      ctx.quadraticCurveTo(x, y, x + r, y);
-      ctx.closePath();
-    }
-
-    async function shareGeneratedCanvas(canvas, fileName, shareTitle, shareText) {
-      canvas.toBlob(async blob => {
-        if (!blob) return;
-        const file = new File([blob], fileName, { type: "image/png" });
-        const dataUrl = canvas.toDataURL("image/png");
-
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try {
-            await navigator.share({ files: [file], title: shareTitle, text: shareText });
-            return;
-          } catch (err) {
-            if (err && err.name === "AbortError") return;
+    function wrapArabicCanvasLines(ctx, text, maxWidth, maxLines = 18) {
+      const paragraphs = (text || "").split(/\n+/);
+      const lines = [];
+      for (const p of paragraphs) {
+        const words = p.trim().split(/\s+/).filter(Boolean);
+        if (words.length === 0) {
+          lines.push("");
+          continue;
+        }
+        let current = "";
+        for (const w of words) {
+          const test = current ? `${current} ${w}` : w;
+          if (ctx.measureText(test).width > maxWidth && current) {
+            lines.push(current);
+            current = w;
+            if (lines.length >= maxLines) break;
+          } else {
+            current = test;
           }
         }
-
-        const previewImg = document.getElementById("sharePreviewImg");
-        const downloadLink = document.getElementById("downloadImgLink");
-        const nativeBtn = document.getElementById("nativeShareBtn");
-        previewImg.src = dataUrl;
-        downloadLink.href = dataUrl;
-        downloadLink.download = fileName;
-        nativeBtn.onclick = async () => {
-          if (navigator.share) {
-            try { await navigator.share({ title: shareTitle, text: shareText, files: [file] }); } catch {}
-          } else {
-            downloadLink.click();
-          }
-        };
-        document.getElementById("sharePreviewOverlay").classList.add("open");
-      }, "image/png");
+        if (current && lines.length < maxLines) lines.push(current);
+        if (lines.length >= maxLines) break;
+      }
+      return lines;
     }
 
-    // نشر مراجعة كاملة مع صورة العمل كبطاقة جاهزة للنشر
     async function publishWorkReviewCard() {
       if (!activeModalItem) return;
-      const reviewTextRaw = (document.getElementById("workReviewTextarea").value || "").trim();
-      if (!reviewTextRaw) {
-        showToast("⚠️ اكتب مراجعتك أولاً في المربع أعلاه ثم اضغط نشر");
+      const reviewText = (document.getElementById("workReviewTextarea").value || "").trim();
+      if (!reviewText) {
+        showToast("⚠️ اكتب مراجعتك أولاً في المربع قبل الضغط على النشر.");
         document.getElementById("workReviewTextarea").focus();
         return;
       }
 
       const btn = document.getElementById("publishReviewBtn");
+      btn.textContent = "⏳ جاري تجهيز بطاقة المراجعة والصورة...";
       btn.disabled = true;
-      btn.textContent = "⏳ جاري تجهيز بطاقة المراجعة وصورة العمل...";
 
       try {
         const isCwCustom = !!activeModalItem.isCustomMovie;
-        const title = isCwCustom
-          ? activeModalItem.arTitle
-          : (activeModalItem.arTitle && activeModalItem.arTitle !== activeModalItem.enTitle
-            ? activeModalItem.arTitle
-            : (activeModalItem.arTitle || activeModalItem.enTitle || "عمل سينمائي"));
-        const enSub = !isCwCustom && activeModalItem.enTitle && activeModalItem.enTitle !== title ? activeModalItem.enTitle : "";
-        const year = (activeModalItem.release_date || activeModalItem.first_air_date || "").slice(0, 4);
-        const typeLabel = activeModalItem.mediaType === "tv" ? "مسلسل / أنمي" : "فيلم";
-
-        const myScore = getUserRating(activeModalItem.id, activeModalItem.mediaType);
-        const cwdScore = getDisplayScore(activeModalItem, activeModalItem.mediaType);
-
         const posterUrl = isCwCustom
-          ? getItemPosterUrl(activeModalItem)
-          : (activeModalItem.poster_path
-            ? `https://wsrv.nl/?url=${encodeURIComponent(`image.tmdb.org/t/p/w500${activeModalItem.poster_path}`)}&output=png`
-            : (activeModalItem.customPosterUrl ? `https://wsrv.nl/?url=${encodeURIComponent(activeModalItem.customPosterUrl.replace(/^https?:\/\//, ""))}&output=png` : null));
+          ? (activeModalItem.customPosterUrl || "IMG_4755.jpeg")
+          : (activeModalItem.customPosterUrl || (activeModalItem.poster_path ? `${IMG_BASE}${activeModalItem.poster_path}` : ""));
+        const posterImg = await loadImageSafe(posterUrl);
 
-        const posterImg = await loadCorsSafeImage(posterUrl);
-
-        const W = 1280;
-        const padX = 56;
-        const headerH = 385;
-        const maxTextW = W - padX * 2;
+        const arTitle = activeModalItem.arTitle || activeModalItem.enTitle || "عمل سينمائي";
+        const enTitle = !isCwCustom && activeModalItem.enTitle && activeModalItem.enTitle !== arTitle ? activeModalItem.enTitle : "";
+        const dateStr = activeModalItem.release_date || activeModalItem.first_air_date || "";
+        const year = dateStr ? dateStr.slice(0, 4) : "";
+        const typeLabel = activeModalItem.mediaType === "tv" ? "مسلسل / أنمي" : "فيلم";
+        const personalScore = getUserRating(activeModalItem.id, activeModalItem.mediaType);
+        const cwdScore = getDisplayScore(activeModalItem, activeModalItem.mediaType);
 
         const measureCanvas = document.createElement("canvas");
         const mCtx = measureCanvas.getContext("2d");
-        mCtx.font = "600 28px Tahoma, Arial, sans-serif";
+        mCtx.font = "600 23px Tahoma, Arial, sans-serif";
+        const wrappedLines = wrapArabicCanvasLines(mCtx, reviewText, 860, 26);
 
-        const paragraphs = reviewTextRaw.split(/\n+/);
-        const wrappedLines = [];
-        paragraphs.forEach((p, pIdx) => {
-          const words = p.trim().split(/\s+/).filter(Boolean);
-          if (words.length === 0) {
-            wrappedLines.push("");
-            return;
-          }
-          let line = "";
-          for (const w of words) {
-            const testLine = line ? `${line} ${w}` : w;
-            if (mCtx.measureText(testLine).width > maxTextW && line) {
-              wrappedLines.push(line);
-              line = w;
-            } else {
-              line = testLine;
-            }
-          }
-          if (line) wrappedLines.push(line);
-          if (pIdx < paragraphs.length - 1) wrappedLines.push("");
-        });
-
-        const lineHeight = 46;
-        const reviewBoxPad = 42;
-        const reviewAreaH = Math.max(180, wrappedLines.length * lineHeight + reviewBoxPad * 2);
-        const footerH = 74;
-        const H = headerH + reviewAreaH + footerH;
+        const headerHeight = 320;
+        const reviewBoxHeight = Math.max(170, wrappedLines.length * 36 + 75);
+        const footerHeight = 65;
+        const canvasW = 980;
+        const canvasH = headerHeight + reviewBoxHeight + footerHeight;
 
         const canvas = document.createElement("canvas");
-        canvas.width = W;
-        canvas.height = H;
+        canvas.width = canvasW;
+        canvas.height = canvasH;
         const ctx = canvas.getContext("2d");
 
-        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        const bgGrad = ctx.createLinearGradient(0, 0, canvasW, canvasH);
         bgGrad.addColorStop(0, "#0b0d13");
         bgGrad.addColorStop(1, "#161b29");
         ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, W, H);
+        ctx.fillRect(0, 0, canvasW, canvasH);
 
         ctx.strokeStyle = "#262d40";
-        ctx.lineWidth = 4;
-        drawRoundedRect(ctx, 18, 18, W - 36, H - 36, 32);
+        ctx.lineWidth = 3;
+        drawRoundedRectPath(ctx, 16, 16, canvasW - 32, canvasH - 32, 24);
         ctx.stroke();
 
-        const posterW = 200;
-        const posterH = 300;
-        const posterX = W - padX - posterW;
-        const posterY = 44;
-
-        drawRoundedRect(ctx, posterX, posterY, posterW, posterH, 20);
+        const pX = canvasW - 210, pY = 38, pW = 165, pH = 248;
         ctx.save();
+        drawRoundedRectPath(ctx, pX, pY, pW, pH, 16);
         ctx.clip();
         if (posterImg) {
-          ctx.drawImage(posterImg, posterX, posterY, posterW, posterH);
+          ctx.drawImage(posterImg, pX, pY, pW, pH);
         } else {
-          ctx.fillStyle = "#1d2334";
-          ctx.fillRect(posterX, posterY, posterW, posterH);
-          ctx.fillStyle = "#9ca3af";
-          ctx.font = "bold 24px Tahoma, Arial, sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText("Cinema World", posterX + posterW / 2, posterY + posterH / 2);
+          ctx.fillStyle = "#1f2937";
+          ctx.fillRect(pX, pY, pW, pH);
         }
         ctx.restore();
 
-        const infoRightX = posterX - 32;
         ctx.textAlign = "right";
-        ctx.direction = "rtl";
-
         ctx.fillStyle = "#e50914";
-        ctx.font = "bold 24px Tahoma, Arial, sans-serif";
-        ctx.fillText(`✍️ مراجعة • ${typeLabel}${year ? ` • ${year}` : ""}`, infoRightX, 82);
+        ctx.font = "bold 20px Tahoma, Arial, sans-serif";
+        ctx.fillText(`مراجعة • ${typeLabel}${year ? ` • ${year}` : ""}`, pX - 24, 70);
 
         ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 44px Tahoma, Arial, sans-serif";
-        let displayMain = title;
-        while (ctx.measureText(displayMain).width > (infoRightX - padX) && displayMain.length > 6) {
-          displayMain = displayMain.slice(0, -2) + "…";
-        }
-        ctx.fillText(displayMain, infoRightX, 144);
+        ctx.font = "bold 34px Tahoma, Arial, sans-serif";
+        ctx.fillText(arTitle.slice(0, 32), pX - 24, 118);
 
-        if (enSub) {
+        if (enTitle) {
           ctx.fillStyle = "#9ca3af";
-          ctx.font = "bold 26px Tahoma, Arial, sans-serif";
-          ctx.fillText(enSub, infoRightX, 188);
+          ctx.font = "bold 21px Tahoma, Arial, sans-serif";
+          ctx.fillText(enTitle.slice(0, 42), pX - 24, 154);
         }
 
-        const badgeY = enSub ? 215 : 185;
-        if (myScore > 0) {
-          const tier = getTierHex(myScore);
-          const boxW = 360;
-          const boxH = 92;
-          const boxX = infoRightX - boxW;
+        if (personalScore > 0) {
+          const tier = getTierHex(personalScore);
+          drawRoundedRectPath(ctx, pX - 340, 182, 316, 68, 14);
           ctx.fillStyle = "#0e121b";
-          drawRoundedRect(ctx, boxX, badgeY, boxW, boxH, 18);
           ctx.fill();
           ctx.strokeStyle = tier.bg;
-          ctx.lineWidth = 3;
+          ctx.lineWidth = 2.5;
           ctx.stroke();
 
           ctx.fillStyle = "#d1d5db";
-          ctx.font = "bold 20px Tahoma, Arial, sans-serif";
-          ctx.fillText("⭐ تقييمي الشخصي", infoRightX - 18, badgeY + 32);
+          ctx.font = "bold 17px Tahoma, Arial, sans-serif";
+          ctx.fillText("تقييمي:", pX - 42, 210);
 
           ctx.fillStyle = tier.bg;
-          ctx.font = "bold 38px Tahoma, Arial, sans-serif";
-          ctx.fillText(`${formatScoreValue(myScore)} / 10`, infoRightX - 18, badgeY + 76);
+          ctx.font = "bold 28px Tahoma, Arial, sans-serif";
+          ctx.fillText(`${formatScoreValue(personalScore)} / 10`, pX - 42, 240);
 
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "bold 24px Tahoma, Arial, sans-serif";
           ctx.textAlign = "left";
-          ctx.fillText(getArabicRatingVerdict(myScore), boxX + 18, badgeY + 58);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 20px Tahoma, Arial, sans-serif";
+          ctx.fillText(getArabicRatingVerdict(personalScore), pX - 322, 224);
           ctx.textAlign = "right";
         } else {
           ctx.fillStyle = "#ff4d57";
-          ctx.font = "bold 28px Tahoma, Arial, sans-serif";
-          ctx.fillText(`CWD ★ ${cwdScore === "لا يوجد" ? "لا يوجد" : cwdScore + " / 10"}`, infoRightX, badgeY + 45);
+          ctx.font = "bold 22px Tahoma, Arial, sans-serif";
+          ctx.fillText(`CWD ★ ${cwdScore === "لا يوجد" ? "لا يوجد" : cwdScore + " / 10"}`, pX - 24, 212);
         }
 
-        const boxTop = headerH - 12;
-        const boxHeight = reviewAreaH;
-        ctx.fillStyle = "rgba(10, 13, 20, 0.85)";
-        drawRoundedRect(ctx, padX - 16, boxTop, W - (padX - 16) * 2, boxHeight, 22);
+        const revX = 44, revY = 315, revW = canvasW - 88, revH = reviewBoxHeight - 15;
+        drawRoundedRectPath(ctx, revX, revY, revW, revH, 18);
+        ctx.fillStyle = "rgba(8, 10, 15, 0.92)";
         ctx.fill();
-        ctx.strokeStyle = "#262d40";
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        ctx.fillStyle = "#f3f4f6";
-        ctx.font = "600 28px Tahoma, Arial, sans-serif";
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "bold 19px Tahoma, Arial, sans-serif";
         ctx.textAlign = "right";
-        ctx.direction = "rtl";
+        ctx.fillText("✍️ المراجعة:", revX + revW - 22, revY + 34);
 
-        let curY = boxTop + reviewBoxPad + 14;
-        wrappedLines.forEach(lineText => {
-          if (lineText) {
-            ctx.fillText(lineText, W - padX - 12, curY);
-          }
-          curY += lineHeight;
+        ctx.fillStyle = "#f3f4f6";
+        ctx.font = "600 23px Tahoma, Arial, sans-serif";
+        wrappedLines.forEach((line, idx) => {
+          ctx.fillText(line, revX + revW - 22, revY + 72 + idx * 36);
         });
 
-        ctx.fillStyle = "#9ca3af";
-        ctx.font = "bold 23px Tahoma, Arial, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("عالم السينما • Cinema World (CWD)", W / 2, H - 30);
+        ctx.fillStyle = "#6b7280";
+        ctx.font = "bold 17px Tahoma, Arial, sans-serif";
+        ctx.fillText("عالم السينما • Cinema World (CWD)", canvasW / 2, canvasH - 28);
 
-        await shareGeneratedCanvas(
-          canvas,
-          `${(activeModalItem.enTitle || activeModalItem.arTitle || "review").replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, "_")}_review.png`,
-          `مراجعتي لـ ${title}`,
-          `مراجعتي لـ ${title}${myScore > 0 ? ` (${formatScoreValue(myScore)}/10)` : ""} - عالم السينما`
-        );
+        const dataUrl = canvas.toDataURL("image/png");
+        openSharePreviewModal(dataUrl, `${arTitle}-review.png`, `مراجعتي لـ ${arTitle}`);
       } finally {
-        btn.disabled = false;
         btn.textContent = "📸 نشر المراجعة مع صورة العمل (لتويتر X والتطبيقات)";
+        btn.disabled = false;
       }
     }
 
     async function publishSingleWorkRating() {
       if (!activeModalItem) return;
-      const myScore = getUserRating(activeModalItem.id, activeModalItem.mediaType);
-      if (!myScore || myScore <= 0) {
-        showToast("⚠️ اختر تقييمك الشخصي من 1 إلى 10 أولاً ثم اضغط نشر");
+      const btn = document.getElementById("publishSingleWorkBtn");
+      const personalScore = getUserRating(activeModalItem.id, activeModalItem.mediaType);
+      if (!personalScore) {
+        showToast("⚠️ اختر تقييمك من 1 إلى 10 أولاً ثم اضغط نشر ومشاركة.");
         return;
       }
 
-      const btn = document.getElementById("publishSingleWorkBtn");
+      btn.textContent = "⏳ جاري تجهيز بطاقة تقييمك بالصورة...";
       btn.disabled = true;
-      btn.textContent = "⏳ جاري تجهيز بطاقة تقييمك بجودة عالية...";
 
       try {
         const isCwCustom = !!activeModalItem.isCustomMovie;
-        const title = isCwCustom
-          ? activeModalItem.arTitle
-          : (activeModalItem.arTitle && activeModalItem.arTitle !== activeModalItem.enTitle
-            ? activeModalItem.arTitle
-            : (activeModalItem.arTitle || activeModalItem.enTitle || "عمل سينمائي"));
-        const enSub = !isCwCustom && activeModalItem.enTitle && activeModalItem.enTitle !== title ? activeModalItem.enTitle : "";
-        const year = (activeModalItem.release_date || activeModalItem.first_air_date || "").slice(0, 4);
-        const typeLabel = activeModalItem.mediaType === "tv" ? "مسلسل / أنمي" : "فيلم";
-        const cwdScore = getDisplayScore(activeModalItem, activeModalItem.mediaType);
-        const tier = getTierHex(myScore);
-
         const posterUrl = isCwCustom
-          ? getItemPosterUrl(activeModalItem)
-          : (activeModalItem.poster_path
-            ? `https://wsrv.nl/?url=${encodeURIComponent(`image.tmdb.org/t/p/w500${activeModalItem.poster_path}`)}&output=png`
-            : (activeModalItem.customPosterUrl ? `https://wsrv.nl/?url=${encodeURIComponent(activeModalItem.customPosterUrl.replace(/^https?:\/\//, ""))}&output=png` : null));
-        const posterImg = await loadCorsSafeImage(posterUrl);
+          ? (activeModalItem.customPosterUrl || "IMG_4755.jpeg")
+          : (activeModalItem.customPosterUrl || (activeModalItem.poster_path ? `${IMG_BASE}${activeModalItem.poster_path}` : ""));
+        const posterImg = await loadImageSafe(posterUrl);
 
-        const W = 1200;
-        const H = 640;
         const canvas = document.createElement("canvas");
-        canvas.width = W;
-        canvas.height = H;
+        canvas.width = 960;
+        canvas.height = 540;
         const ctx = canvas.getContext("2d");
 
-        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        const bgGrad = ctx.createLinearGradient(0, 0, 960, 540);
         bgGrad.addColorStop(0, "#0b0d13");
         bgGrad.addColorStop(1, "#161b29");
         ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, W, H);
+        ctx.fillRect(0, 0, 960, 540);
 
         ctx.strokeStyle = "#262d40";
-        ctx.lineWidth = 4;
-        drawRoundedRect(ctx, 20, 20, W - 40, H - 40, 32);
+        ctx.lineWidth = 3;
+        drawRoundedRectPath(ctx, 18, 18, 924, 504, 24);
         ctx.stroke();
 
-        const posterW = 310;
-        const posterH = 465;
-        const posterX = W - 65 - posterW;
-        const posterY = 75;
-
-        drawRoundedRect(ctx, posterX, posterY, posterW, posterH, 24);
+        const pX = 640, pY = 55, pW = 260, pH = 390;
         ctx.save();
+        drawRoundedRectPath(ctx, pX, pY, pW, pH, 18);
         ctx.clip();
         if (posterImg) {
-          ctx.drawImage(posterImg, posterX, posterY, posterW, posterH);
+          ctx.drawImage(posterImg, pX, pY, pW, pH);
         } else {
-          ctx.fillStyle = "#1d2334";
-          ctx.fillRect(posterX, posterY, posterW, posterH);
-          ctx.fillStyle = "#9ca3af";
-          ctx.font = "bold 28px Tahoma, Arial, sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText("Cinema World", posterX + posterW / 2, posterY + posterH / 2);
+          ctx.fillStyle = "#1f2937";
+          ctx.fillRect(pX, pY, pW, pH);
         }
         ctx.restore();
 
-        const infoRightX = posterX - 45;
-        ctx.textAlign = "right";
-        ctx.direction = "rtl";
+        const arTitle = activeModalItem.arTitle || activeModalItem.enTitle || "عمل سينمائي";
+        const enTitle = !isCwCustom && activeModalItem.enTitle && activeModalItem.enTitle !== arTitle ? activeModalItem.enTitle : "";
+        const dateStr = activeModalItem.release_date || activeModalItem.first_air_date || "";
+        const year = dateStr ? dateStr.slice(0, 4) : "";
+        const typeLabel = activeModalItem.mediaType === "tv" ? "مسلسل / أنمي" : "فيلم";
+        const cwdScore = getDisplayScore(activeModalItem, activeModalItem.mediaType);
 
+        ctx.textAlign = "right";
         ctx.fillStyle = "#e50914";
-        ctx.font = "bold 26px Tahoma, Arial, sans-serif";
-        ctx.fillText(`${typeLabel}${year ? ` • ${year}` : ""}`, infoRightX, 125);
+        ctx.font = "bold 22px Tahoma, Arial, sans-serif";
+        ctx.fillText(`${typeLabel}${year ? ` • ${year}` : ""}`, 605, 98);
 
         ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 46px Tahoma, Arial, sans-serif";
-        const mainText = title.length > 28 ? title.slice(0, 27) + "…" : title;
-        ctx.fillText(mainText, infoRightX, 190);
+        ctx.font = "bold 36px Tahoma, Arial, sans-serif";
+        ctx.fillText(arTitle.slice(0, 28), 605, 152);
 
-        if (enSub) {
+        if (enTitle) {
           ctx.fillStyle = "#9ca3af";
-          ctx.font = "bold 28px Tahoma, Arial, sans-serif";
-          const subText = enSub.length > 36 ? enSub.slice(0, 35) + "…" : enSub;
-          ctx.fillText(subText, infoRightX, 240);
+          ctx.font = "bold 22px Tahoma, Arial, sans-serif";
+          ctx.fillText(enTitle.slice(0, 36), 605, 192);
         }
 
-        const scoreBoxW = 480;
-        const scoreBoxH = 155;
-        const scoreBoxX = infoRightX - scoreBoxW;
-        const scoreBoxY = 285;
+        const tier = getTierHex(personalScore);
+        drawRoundedRectPath(ctx, 75, 225, 530, 125, 18);
         ctx.fillStyle = "#0e121b";
-        drawRoundedRect(ctx, scoreBoxX, scoreBoxY, scoreBoxW, scoreBoxH, 24);
         ctx.fill();
         ctx.strokeStyle = tier.bg;
-        ctx.lineWidth = 4;
+        ctx.lineWidth = 3;
         ctx.stroke();
 
         ctx.fillStyle = "#d1d5db";
-        ctx.font = "bold 25px Tahoma, Arial, sans-serif";
-        ctx.fillText("⭐ تقييمي الشخصي", infoRightX - 28, scoreBoxY + 48);
+        ctx.font = "bold 21px Tahoma, Arial, sans-serif";
+        ctx.fillText("⭐ تقييمي الشخصي", 580, 265);
 
         ctx.fillStyle = tier.bg;
-        ctx.font = "bold 66px Tahoma, Arial, sans-serif";
-        ctx.fillText(`${formatScoreValue(myScore)} / 10`, infoRightX - 28, scoreBoxY + 124);
+        ctx.font = "bold 46px Tahoma, Arial, sans-serif";
+        ctx.fillText(`${formatScoreValue(personalScore)} / 10`, 580, 322);
 
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 32px Tahoma, Arial, sans-serif";
         ctx.textAlign = "left";
-        ctx.fillText(getArabicRatingVerdict(myScore), scoreBoxX + 28, scoreBoxY + 102);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 26px Tahoma, Arial, sans-serif";
+        ctx.fillText(getArabicRatingVerdict(personalScore), 100, 300);
 
         ctx.textAlign = "right";
         ctx.fillStyle = "#ff4d57";
-        ctx.font = "bold 28px Tahoma, Arial, sans-serif";
-        ctx.fillText(`CWD ★ ${cwdScore === "لا يوجد" ? "لا يوجد" : cwdScore + " / 10"}`, infoRightX, 505);
+        ctx.font = "bold 22px Tahoma, Arial, sans-serif";
+        ctx.fillText(`CWD ★ ${cwdScore === "لا يوجد" ? "لا يوجد" : cwdScore + " / 10"}`, 605, 395);
 
-        ctx.fillStyle = "#9ca3af";
-        ctx.font = "bold 23px Tahoma, Arial, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("عالم السينما • Cinema World (CWD)", W / 2, H - 35);
+        ctx.fillStyle = "#6b7280";
+        ctx.font = "bold 18px Tahoma, Arial, sans-serif";
+        ctx.fillText("عالم السينما • Cinema World (CWD)", 605, 442);
 
-        await shareGeneratedCanvas(
-          canvas,
-          `${(activeModalItem.enTitle || activeModalItem.arTitle || "rating").replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, "_")}_my_rating.png`,
-          `تقييمي لـ ${title}`,
-          `تقييمي لـ ${title}: ${formatScoreValue(myScore)}/10 (${getArabicRatingVerdict(myScore)}) - عالم السينما`
-        );
+        const dataUrl = canvas.toDataURL("image/png");
+        openSharePreviewModal(dataUrl, `${arTitle}-rating.png`, `تقييمي لـ ${arTitle}: ${formatScoreValue(personalScore)}/10`);
       } finally {
-        btn.disabled = false;
         btn.textContent = "📸 نشر ومشاركة تقييمي لهذا العمل كصورة (لتويتر X والتطبيقات)";
+        btn.disabled = false;
       }
+    }
+
+    async function publishSingleEpisodeRating(sNum, eNum, epName, globalScore) {
+      if (!activeModalItem) return;
+      const myEpScore = getEpisodeRating(activeModalItem.id, sNum, eNum);
+      if (!myEpScore) {
+        showToast("⚠️ اختر تقييمك لهذه الحلقة أولاً ثم اضغط نشر.");
+        return;
+      }
+
+      showToast("⏳ جاري تجهيز بطاقة تقييم الحلقة...");
+      const posterUrl = activeModalItem.customPosterUrl || (activeModalItem.poster_path ? `${IMG_BASE}${activeModalItem.poster_path}` : "");
+      const posterImg = await loadImageSafe(posterUrl);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 960;
+      canvas.height = 540;
+      const ctx = canvas.getContext("2d");
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 960, 540);
+      bgGrad.addColorStop(0, "#0b0d13");
+      bgGrad.addColorStop(1, "#161b29");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 960, 540);
+
+      ctx.strokeStyle = "#262d40";
+      ctx.lineWidth = 3;
+      drawRoundedRectPath(ctx, 18, 18, 924, 504, 24);
+      ctx.stroke();
+
+      const pX = 640, pY = 55, pW = 260, pH = 390;
+      ctx.save();
+      drawRoundedRectPath(ctx, pX, pY, pW, pH, 18);
+      ctx.clip();
+      if (posterImg) ctx.drawImage(posterImg, pX, pY, pW, pH);
+      else {
+        ctx.fillStyle = "#1f2937";
+        ctx.fillRect(pX, pY, pW, pH);
+      }
+      ctx.restore();
+
+      const showTitle = activeModalItem.arTitle || activeModalItem.enTitle || "مسلسل";
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#e50914";
+      ctx.font = "bold 22px Tahoma, Arial, sans-serif";
+      ctx.fillText(`الموسم ${sNum} • الحلقة ${eNum}`, 605, 95);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 34px Tahoma, Arial, sans-serif";
+      ctx.fillText(showTitle.slice(0, 28), 605, 146);
+
+      ctx.fillStyle = "#9ca3af";
+      ctx.font = "bold 21px Tahoma, Arial, sans-serif";
+      ctx.fillText((epName || `الحلقة ${eNum}`).slice(0, 34), 605, 186);
+
+      const tier = getTierHex(myEpScore);
+      drawRoundedRectPath(ctx, 75, 220, 530, 125, 18);
+      ctx.fillStyle = "#0e121b";
+      ctx.fill();
+      ctx.strokeStyle = tier.bg;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = "#d1d5db";
+      ctx.font = "bold 20px Tahoma, Arial, sans-serif";
+      ctx.fillText("⭐ تقييمي للحلقة", 580, 260);
+
+      ctx.fillStyle = tier.bg;
+      ctx.font = "bold 46px Tahoma, Arial, sans-serif";
+      ctx.fillText(`${formatScoreValue(myEpScore)} / 10`, 580, 318);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 25px Tahoma, Arial, sans-serif";
+      ctx.fillText(getArabicRatingVerdict(myEpScore), 100, 295);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#ff4d57";
+      ctx.font = "bold 21px Tahoma, Arial, sans-serif";
+      ctx.fillText(`CWD ★ ${globalScore > 0 ? Number(globalScore).toFixed(1) + " / 10" : "لا يوجد"}`, 605, 392);
+
+      ctx.fillStyle = "#6b7280";
+      ctx.font = "bold 18px Tahoma, Arial, sans-serif";
+      ctx.fillText("عالم السينما • Cinema World (CWD)", 605, 440);
+
+      const dataUrl = canvas.toDataURL("image/png");
+      openSharePreviewModal(dataUrl, `${showTitle}-S${sNum}E${eNum}.png`, `تقييمي لحلقة ${eNum} من ${showTitle}: ${formatScoreValue(myEpScore)}/10`);
     }
 
     async function publishSavedListRatings() {
       const list = getSavedList();
       if (list.length === 0) {
-        showToast("⚠️ قائمتك فارغة حالياً، أضف أعمالاً لقائمتك أولاً");
+        showToast("⚠️ قائمتك فارغة! احفظ بعض الأعمال أولاً.");
         return;
       }
-
-      showToast("⏳ جاري تجهيز صورة قائمتك وتقييماتك...");
       const itemsToDraw = list.slice(0, 12);
-      const cols = itemsToDraw.length <= 2 ? itemsToDraw.length : (itemsToDraw.length <= 4 ? 2 : 3);
+      const posterImgs = await Promise.all(
+        itemsToDraw.map(it => {
+          const customDef = getCustomMovieById(it.id);
+          const merged = customDef ? { ...customDef, ...it } : it;
+          const url = merged.isCustomMovie
+            ? (merged.customPosterUrl || "IMG_4755.jpeg")
+            : (merged.customPosterUrl || (merged.poster_path ? `${IMG_BASE}${merged.poster_path}` : ""));
+          return loadImageSafe(url);
+        })
+      );
+
+      const cols = 3;
       const rows = Math.ceil(itemsToDraw.length / cols);
-
-      const loadedPosters = await Promise.all(itemsToDraw.map(it => {
-        const customDef = getCustomMovieById(it.id);
-        const merged = customDef ? { ...customDef, ...it } : it;
-        if (merged.isCustomMovie) return loadCorsSafeImage(getItemPosterUrl(merged));
-        const pUrl = merged.poster_path
-          ? `https://wsrv.nl/?url=${encodeURIComponent(`image.tmdb.org/t/p/w300${merged.poster_path}`)}&output=png`
-          : (merged.customPosterUrl ? `https://wsrv.nl/?url=${encodeURIComponent(merged.customPosterUrl.replace(/^https?:\/\//, ""))}&output=png` : null);
-        return loadCorsSafeImage(pUrl);
-      }));
-
-      const cardW = 360;
-      const cardH = 190;
-      const gap = 22;
-      const padX = 45;
-      const headerH = 135;
-      const footerH = 65;
-
-      const W = Math.max(820, padX * 2 + cols * cardW + (cols - 1) * gap);
-      const H = headerH + rows * cardH + (rows - 1) * gap + footerH;
+      const cardW = 310, cardH = 145, gap = 16;
+      const canvasW = 60 + cols * cardW + (cols - 1) * gap;
+      const canvasH = 135 + rows * (cardH + gap);
 
       const canvas = document.createElement("canvas");
-      canvas.width = W;
-      canvas.height = H;
+      canvas.width = canvasW;
+      canvas.height = canvasH;
       const ctx = canvas.getContext("2d");
 
       ctx.fillStyle = "#0b0d13";
-      ctx.fillRect(0, 0, W, H);
+      ctx.fillRect(0, 0, canvasW, canvasH);
 
+      ctx.textAlign = "right";
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 40px Tahoma, Arial, sans-serif";
-      ctx.textAlign = "center";
-      ctx.direction = "rtl";
-      ctx.fillText(`❤️ قائمتي وتقييماتي في عالم السينما (${list.length} عمل)`, W / 2, 72);
+      ctx.font = "bold 30px Tahoma, Arial, sans-serif";
+      ctx.fillText("❤️ قائمتي وتقييماتي في عالم السينما (CWD)", canvasW - 35, 55);
 
       ctx.fillStyle = "#9ca3af";
-      ctx.font = "bold 23px Tahoma, Arial, sans-serif";
-      ctx.fillText("تقييماتي الشخصية مقارنة بتقييم CWD", W / 2, 112);
+      ctx.font = "18px Tahoma, Arial, sans-serif";
+      ctx.fillText(`أفضل ${itemsToDraw.length} أعمال مختارة`, canvasW - 35, 88);
 
       itemsToDraw.forEach((it, idx) => {
-        const customDef = getCustomMovieById(it.id);
-        const merged = customDef ? { ...customDef, ...it } : it;
-        const r = Math.floor(idx / cols);
         const c = idx % cols;
-        const x = padX + c * (cardW + gap);
-        const y = headerH + r * (cardH + gap);
+        const r = Math.floor(idx / cols);
+        const x = canvasW - 35 - (c + 1) * cardW - c * gap;
+        const y = 115 + r * (cardH + gap);
 
+        drawRoundedRectPath(ctx, x, y, cardW, cardH, 14);
         ctx.fillStyle = "#141824";
-        drawRoundedRect(ctx, x, y, cardW, cardH, 18);
         ctx.fill();
         ctx.strokeStyle = "#262d40";
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        const pW = 104;
-        const pH = 156;
-        const pX = x + cardW - pW - 16;
-        const pY = y + 17;
-
-        drawRoundedRect(ctx, pX, pY, pW, pH, 12);
+        const pImg = posterImgs[idx];
+        const px = x + cardW - 92, py = y + 12, pw = 80, ph = 120;
         ctx.save();
+        drawRoundedRectPath(ctx, px, py, pw, ph, 10);
         ctx.clip();
-        if (loadedPosters[idx]) {
-          ctx.drawImage(loadedPosters[idx], pX, pY, pW, pH);
-        } else {
-          ctx.fillStyle = "#1d2334";
-          ctx.fillRect(pX, pY, pW, pH);
-        }
+        if (pImg) ctx.drawImage(pImg, px, py, pw, ph);
+        else { ctx.fillStyle = "#1f2937"; ctx.fillRect(px, py, pw, ph); }
         ctx.restore();
 
-        const textRight = pX - 14;
+        const title = it.arTitle || it.enTitle || "عمل";
+        const myRate = getUserRating(it.id, it.mediaType);
+        const customDef = getCustomMovieById(it.id);
+        const gRate = getDisplayScore(customDef ? { ...customDef, ...it } : it, it.mediaType);
+
         ctx.textAlign = "right";
-        ctx.direction = "rtl";
-
-        const title = merged.arTitle || merged.enTitle || "عمل";
-        const shortTitle = title.length > 17 ? title.slice(0, 16) + "…" : title;
         ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 22px Tahoma, Arial, sans-serif";
-        ctx.fillText(shortTitle, textRight, y + 48);
-
-        const year = (merged.release_date || "").slice(0, 4);
-        ctx.fillStyle = "#9ca3af";
-        ctx.font = "bold 17px Tahoma, Arial, sans-serif";
-        ctx.fillText(`${merged.mediaType === "tv" ? "مسلسل" : "فيلم"}${year ? ` • ${year}` : ""}`, textRight, y + 78);
-
-        const myScore = getUserRating(merged.id, merged.mediaType);
-        if (myScore > 0) {
-          const tier = getTierHex(myScore);
-          ctx.fillStyle = tier.bg;
-          drawRoundedRect(ctx, x + 16, y + 96, textRight - (x + 16), 34, 8);
-          ctx.fill();
-          ctx.fillStyle = tier.fg;
-          ctx.font = "bold 18px Tahoma, Arial, sans-serif";
-          ctx.fillText(`⭐ تقييمي: ${formatScoreValue(myScore)}/10`, textRight - 10, y + 119);
-        } else {
-          ctx.fillStyle = "#9ca3af";
-          ctx.font = "bold 17px Tahoma, Arial, sans-serif";
-          ctx.fillText("⭐ تقييمي: لم يُقيّم", textRight, y + 119);
-        }
-
-        const cwdScore = getDisplayScore(merged, merged.mediaType);
-        ctx.fillStyle = "#ff4d57";
         ctx.font = "bold 18px Tahoma, Arial, sans-serif";
-        ctx.fillText(`CWD ★ ${cwdScore === "لا يوجد" ? "-" : cwdScore + "/10"}`, textRight, y + 158);
+        ctx.fillText(title.slice(0, 18), px - 12, y + 42);
+
+        ctx.fillStyle = "#ff4d57";
+        ctx.font = "bold 15px Tahoma, Arial, sans-serif";
+        ctx.fillText(`CWD ★ ${gRate === "لا يوجد" ? "لا يوجد" : gRate}`, px - 12, y + 74);
+
+        ctx.fillStyle = myRate ? "#10b981" : "#9ca3af";
+        ctx.font = "bold 15px Tahoma, Arial, sans-serif";
+        ctx.fillText(myRate ? `⭐ تقييمي: ${formatScoreValue(myRate)}/10` : "بدون تقييم شخصي", px - 12, y + 106);
       });
 
-      ctx.fillStyle = "#9ca3af";
-      ctx.font = "bold 22px Tahoma, Arial, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("عالم السينما • Cinema World (CWD)", W / 2, H - 24);
-
-      await shareGeneratedCanvas(
-        canvas,
-        "my_cinema_world_list.png",
-        "قائمتي وتقييماتي - عالم السينما",
-        "قائمتي وتقييماتي في عالم السينما (CWD) 🎬⭐"
-      );
+      const dataUrl = canvas.toDataURL("image/png");
+      openSharePreviewModal(dataUrl, "my-cinema-list.png", "قائمتي وتقييماتي في عالم السينما");
     }
 
     async function publishCurrentRatings() {
-      if (!activeModalItem || !allSeasonsMatrixData || allSeasonsMatrixData.length === 0) return;
+      if (!activeModalItem || allSeasonsMatrixData.length === 0) return;
       const btn = document.getElementById("publishRatingBtn");
+      btn.textContent = "⏳ جاري تجهيز الصورة عالية الدقة...";
       btn.disabled = true;
-      btn.textContent = "⏳ جاري تجهيز الصورة عالية الدقة للنشر...";
 
       try {
-        const title = activeModalItem.arTitle || activeModalItem.enTitle || "Series";
-        const subTitle = activeModalItem.arTitle && activeModalItem.enTitle && activeModalItem.arTitle !== activeModalItem.enTitle ? activeModalItem.enTitle : "";
-        const modeTitle = graphMode === "personal" ? "⭐ تقييمي الشخصي للحلقات" : "🌍 تقييمات CWD الرسمية للحلقات";
+        const seasons = allSeasonsMatrixData;
+        const maxEps = Math.max(...seasons.map(s => s.episodes.length));
+        const isPersonal = graphMode === "personal";
 
-        const posterUrl = activeModalItem.poster_path
-          ? `https://wsrv.nl/?url=${encodeURIComponent(`image.tmdb.org/t/p/w300${activeModalItem.poster_path}`)}&output=png`
-          : null;
-        const posterImg = await loadCorsSafeImage(posterUrl);
-
-        const cellW = 74, cellH = 48, gap = 8;
-        let gridCols = 0, gridRows = 0;
-
-        if (isContinuousEpisodesMode) {
-          const allEps = allSeasonsMatrixData[0].episodes || [];
-          gridCols = 10;
-          gridRows = Math.ceil(allEps.length / 10);
-        } else {
-          gridCols = allSeasonsMatrixData.length;
-          gridRows = Math.max(...allSeasonsMatrixData.map(s => s.episodes.length), 1);
-        }
-
-        const headerH = posterImg ? 235 : 175;
-        const legendH = 60;
-        const footerH = 65;
-        const rowLabelW = 95;
-        const padX = 50;
-
-        const tableW = rowLabelW + gridCols * (cellW + gap);
-        const canvasW = Math.max(920, tableW + padX * 2);
-        const canvasH = headerH + legendH + 55 + gridRows * (cellH + gap) + footerH;
+        const cellW = 54, cellH = 34, gap = 6, labelW = 56;
+        const headerH = 145, footerH = 42;
+        const tableW = labelW + seasons.length * (cellW + gap);
+        const canvasW = Math.max(540, tableW + 64);
+        const canvasH = headerH + 34 + maxEps * (cellH + gap) + footerH;
 
         const canvas = document.createElement("canvas");
         canvas.width = canvasW;
@@ -5175,178 +4765,755 @@
         ctx.fillStyle = "#080a0f";
         ctx.fillRect(0, 0, canvasW, canvasH);
 
-        ctx.fillStyle = "#111622";
-        ctx.fillRect(0, 0, canvasW, headerH - 10);
-
-        let textCenterX = canvasW / 2;
-        if (posterImg) {
-          const pW = 120, pH = 180;
-          const pX = canvasW - padX - pW;
-          const pY = 22;
-          ctx.drawImage(posterImg, pX, pY, pW, pH);
-          textCenterX = (canvasW - pW - padX) / 2;
-        }
-
-        ctx.textAlign = "center";
+        const showName = activeModalItem.arTitle || activeModalItem.enTitle || "Series";
+        ctx.textAlign = "right";
         ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 40px Tahoma, Arial, sans-serif";
-        ctx.fillText(title, textCenterX, 72);
+        ctx.font = "bold 26px Tahoma, Arial, sans-serif";
+        ctx.fillText(showName, canvasW - 32, 46);
 
-        if (subTitle) {
-          ctx.fillStyle = "#f5c518";
-          ctx.font = "bold 25px Tahoma, Arial, sans-serif";
-          ctx.fillText(subTitle, textCenterX, 114);
-        }
+        ctx.fillStyle = isPersonal ? "#10b981" : "#ff4d57";
+        ctx.font = "bold 18px Tahoma, Arial, sans-serif";
+        ctx.fillText(
+          isPersonal ? "⭐ تقييماتي الشخصية للحلقات • عالم السينما" : "🌍 تقييمات CWD للمواسم والحلقات • عالم السينما",
+          canvasW - 32, 78
+        );
 
-        ctx.fillStyle = "#38bdf8";
-        ctx.font = "bold 24px Tahoma, Arial, sans-serif";
-        ctx.fillText(modeTitle, textCenterX, subTitle ? 156 : 124);
-
-        const myOverall = getUserRating(activeModalItem.id, "tv");
-        const cwdOverall = getDisplayScore(activeModalItem, "tv");
-        const overallLabel = graphMode === "personal"
-          ? (myOverall ? `تقييمي العام للمسلسل: ${formatScoreValue(myOverall)} / 10` : "")
-          : `تقييم CWD العام: ${cwdOverall} / 10`;
-        if (overallLabel) {
-          ctx.fillStyle = "#10b981";
-          ctx.font = "bold 22px Tahoma, Arial, sans-serif";
-          ctx.fillText(overallLabel, textCenterX, subTitle ? 194 : 162);
-        }
-
-        const legends = [
-          { label: "9.5+ أسطوري", color: "#1d9bf0" },
-          { label: "8.8+ ممتاز", color: "#10b981" },
-          { label: "8.0+ رائع", color: "#4ade80" },
-          { label: "7.0+ جيد", color: "#facc15" },
-          { label: "6.0+ متوسط", color: "#fb923c" },
-          { label: "< 6 ضعيف", color: "#ef4444" }
+        const legendItems = [
+          { color: "#1d9bf0", text: "9.5+" },
+          { color: "#10b981", text: "8.8+" },
+          { color: "#4ade80", text: "8.0+" },
+          { color: "#facc15", text: "7.0+" },
+          { color: "#fb923c", text: "6.0+" },
+          { color: "#ef4444", text: "<6" },
+          { color: "#8e9299", text: "? غير مقيم" }
         ];
-        const legStartX = (canvasW - (legends.length * 145)) / 2;
-        legends.forEach((lg, idx) => {
-          const lx = legStartX + idx * 145;
-          const ly = headerH + 26;
+        let lx = canvasW - 32;
+        ctx.font = "bold 13px Tahoma, Arial, sans-serif";
+        legendItems.forEach(lg => {
+          const tw = ctx.measureText(lg.text).width;
+          ctx.fillStyle = "#d1d5db";
+          ctx.fillText(lg.text, lx, 114);
+          lx -= (tw + 8);
           ctx.fillStyle = lg.color;
           ctx.beginPath();
-          ctx.arc(lx, ly - 6, 8, 0, Math.PI * 2);
+          ctx.arc(lx - 5, 109, 5, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = "#e5e7eb";
-          ctx.font = "bold 18px Tahoma, Arial, sans-serif";
-          ctx.textAlign = "left";
-          ctx.fillText(lg.label, lx + 14, ly);
+          lx -= 22;
         });
 
-        const startX = (canvasW - tableW) / 2;
-        let curY = headerH + legendH + 35;
+        const startX = Math.floor((canvasW - tableW) / 2);
+        const startY = headerH;
 
         ctx.textAlign = "center";
         ctx.fillStyle = "#9ca3af";
-        ctx.font = "bold 21px Tahoma, Arial, sans-serif";
-        for (let c = 0; c < gridCols; c++) {
-          const cx = startX + rowLabelW + c * (cellW + gap) + cellW / 2;
-          const colHeader = isContinuousEpisodesMode ? `#${c + 1}` : `S${allSeasonsMatrixData[c].season_number}`;
-          ctx.fillText(colHeader, cx, curY);
-        }
-        curY += 20;
+        ctx.font = "bold 14px Tahoma, Arial, sans-serif";
+        seasons.forEach((s, cIdx) => {
+          const cx = startX + labelW + cIdx * (cellW + gap) + cellW / 2;
+          ctx.fillText(`S${s.season_number}`, cx, startY + 20);
+        });
 
-        for (let r = 0; r < gridRows; r++) {
-          const ry = curY + r * (cellH + gap);
+        for (let r = 0; r < maxEps; r++) {
+          const rowY = startY + 32 + r * (cellH + gap);
           ctx.fillStyle = "#9ca3af";
-          ctx.font = "bold 20px Tahoma, Arial, sans-serif";
-          ctx.textAlign = "center";
-          const rowText = isContinuousEpisodesMode ? `${r * 10 + 1}-${Math.min((r + 1) * 10, allSeasonsMatrixData[0].episodes.length)}` : `E${r + 1}`;
-          ctx.fillText(rowText, startX + rowLabelW / 2, ry + cellH / 2 + 7);
+          ctx.font = "bold 13px Tahoma, Arial, sans-serif";
+          ctx.fillText(`E${r + 1}`, startX + labelW / 2, rowY + 22);
 
-          for (let c = 0; c < gridCols; c++) {
-            const cx = startX + rowLabelW + c * (cellW + gap);
-            let ep = null, sNum = 1;
-            if (isContinuousEpisodesMode) {
-              ep = allSeasonsMatrixData[0].episodes[r * 10 + c];
+          seasons.forEach((s, cIdx) => {
+            const ep = s.episodes[r];
+            if (!ep) return;
+            const cellX = startX + labelW + cIdx * (cellW + gap);
+
+            let bg = "#1a2030", fg = "#9ca3af", label = "لا يوجد", fontSize = 11;
+
+            if (isPersonal) {
+              const pScore = getEpisodeRating(activeModalItem.id, s.season_number, ep.episode_number);
+              if (pScore > 0) {
+                const t = getTierHex(pScore);
+                bg = t.bg; fg = t.fg; label = formatScoreValue(pScore); fontSize = 14;
+              } else {
+                bg = "#8e9299"; fg = "#111317"; label = "?"; fontSize = 16;
+              }
             } else {
-              sNum = allSeasonsMatrixData[c].season_number;
-              ep = allSeasonsMatrixData[c].episodes.find(x => x.episode_number === r + 1);
-            }
-            if (!ep) continue;
-
-            let bg = "#1a2030", fg = "#9ca3af", txt = "-";
-            if (graphMode === "global") {
-              const val = ep.vote_average ? Number(ep.vote_average.toFixed(1)) : 0;
+              const val = Number(ep.vote_average || 0);
               if (val > 0) {
                 const t = getTierHex(val);
-                bg = t.bg; fg = t.fg; txt = val.toFixed(1);
-              }
-            } else {
-              const myVal = getEpisodeRating(activeModalItem.id, sNum, ep.episode_number);
-              if (myVal > 0) {
-                const t = getTierHex(myVal);
-                bg = t.bg; fg = t.fg; txt = formatScoreValue(myVal);
-              } else {
-                bg = "#8e9299"; fg = "#111317"; txt = "?";
+                bg = t.bg; fg = t.fg; label = val.toFixed(1); fontSize = 14;
               }
             }
 
+            drawRoundedRectPath(ctx, cellX, rowY, cellW, cellH, 7);
             ctx.fillStyle = bg;
-            drawRoundedRect(ctx, cx, ry, cellW, cellH, 10);
             ctx.fill();
 
             ctx.fillStyle = fg;
-            ctx.font = "bold 21px Tahoma, Arial, sans-serif";
-            ctx.fillText(txt, cx + cellW / 2, ry + cellH / 2 + 8);
-          }
+            ctx.font = `bold ${fontSize}px Tahoma, Arial, sans-serif`;
+            ctx.fillText(label, cellX + cellW / 2, rowY + 22);
+          });
         }
 
-        ctx.fillStyle = "#9ca3af";
-        ctx.font = "bold 22px Tahoma, Arial, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("عالم السينما • Cinema World (CWD)", canvasW / 2, canvasH - 22);
+        ctx.fillStyle = "#6b7280";
+        ctx.font = "bold 13px Tahoma, Arial, sans-serif";
+        ctx.fillText("عالم السينما • Cinema World (CWD)", canvasW / 2, canvasH - 15);
 
-        await shareGeneratedCanvas(
-          canvas,
-          `${(activeModalItem.enTitle || "series").replace(/[^a-zA-Z0-9]/g, "_")}_ratings.png`,
-          `${title} - جدول التقييمات`,
-          `${title} - ${modeTitle} (عالم السينما CWD)`
-        );
+        const dataUrl = canvas.toDataURL("image/png");
+        openSharePreviewModal(dataUrl, `${showName}-ratings.png`, `تقييمات ${showName}`);
       } finally {
+        btn.textContent = graphMode === "personal"
+          ? "📸 نشر ومشاركة تقييماتي للحلقات كصورة (لتويتر X والتطبيقات)"
+          : "📸 نشر ومشاركة جدول CWD للحلقات كصورة (لتويتر X والتطبيقات)";
         btn.disabled = false;
-        btn.textContent = "📸 نشر ومشاركة جدول الحلقات كصورة (لتويتر X والتطبيقات)";
       }
     }
 
-    function closeSharePreview() {
-      document.getElementById("sharePreviewOverlay").classList.remove("open");
+    async function jumpToSeasonEpisode(sNum, eNum) {
+      await selectSeason(sNum, false);
+      const ep = currentSeasonEpisodes.find(e => e.episode_number === eNum);
+      if (ep) await selectEpisode(ep, false);
+      const panel = document.getElementById("activeEpisodePanel");
+      if (panel) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function destroyActiveYtPlayer() {
+      if (activeYtPlayer && typeof activeYtPlayer.destroy === "function") {
+        try { activeYtPlayer.destroy(); } catch {}
+      }
+      activeYtPlayer = null;
+    }
+
+    function renderVideoWithInstantFallback(candidates, label, shouldScroll = true) {
+      activePlaybackToken++;
+      const token = activePlaybackToken;
+      if (shouldScroll) scrollToPlayerTop();
+      const videoContainer = document.getElementById("videoContainer");
+      const rotateBtn = document.getElementById("rotateFsBtn");
+      document.getElementById("nowPlayingText").textContent = `🎬 ${label}`;
+      rotateBtn.style.display = "inline-block";
+
+      const list = (candidates || []).filter(v => !blockedVideoKeys.has(`${v.site}_${v.key}`));
+      if (list.length === 0) {
+        destroyActiveYtPlayer();
+        rotateBtn.style.display = "none";
+        const bgUrl = activeModalItem && activeModalItem.backdrop_path ? `${BACKDROP_BASE}${activeModalItem.backdrop_path}` : "";
+        videoContainer.innerHTML = `<div class="video-fallback" style="${bgUrl ? `background-image:url('${bgUrl}')` : ""}">
+          <p style="color:#fff;font-weight:800;font-size:1rem;">🎬 لم يتم العثور على إعلان رسمي أو لقطة مطابقة لهذا الجزء</p>
+          <p style="color:#9ca3af;font-size:0.84rem;">تم منع عرض أي فيديو من عمل آخر لضمان دقة المحتوى.</p>
+          ${activeModalItem && activeModalItem.mediaType === "tv" ? `<button type="button" class="fallback-season-btn" onclick="playSeriesMainTrailer(true)">▶ تشغيل إعلان العمل الرئيسي</button>` : ""}
+        </div>`;
+        return;
+      }
+
+      let idx = 0;
+      let stallTimer = null;
+
+      const tryCurrent = () => {
+        if (token !== activePlaybackToken) return;
+        clearTimeout(stallTimer);
+        if (idx >= list.length) {
+          destroyActiveYtPlayer();
+          rotateBtn.style.display = "none";
+          videoContainer.innerHTML = `<div class="video-fallback"><p style="color:#fff;font-weight:800;">⚠️ تعذر تشغيل الفيديو المضمن</p></div>`;
+          return;
+        }
+        const vid = list[idx];
+        const tagBadge = vid.tag ? ` • (${vid.tag})` : "";
+        document.getElementById("nowPlayingText").textContent = `🎬 ${label}${tagBadge}`;
+
+        const skipToNext = () => {
+          if (token !== activePlaybackToken) return;
+          clearTimeout(stallTimer);
+          blockedVideoKeys.add(`${vid.site}_${vid.key}`);
+          idx++;
+          tryCurrent();
+        };
+
+        if (vid.site === "Dailymotion") {
+          destroyActiveYtPlayer();
+          const startParam = vid.start ? `&start=${vid.start}` : "";
+          videoContainer.innerHTML = `<iframe src="https://www.dailymotion.com/embed/video/${vid.key}?autoplay=1${startParam}" title="${escapeHtml(label)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+          return;
+        }
+
+        const startSec = vid.start || 0;
+        const endSec = vid.end || 0;
+
+        if (window.YT && window.YT.Player) {
+          destroyActiveYtPlayer();
+          videoContainer.innerHTML = `<div id="ytPlayerTarget"></div>`;
+          const pVars = { autoplay: 1, rel: 0, playsinline: 1, fs: 1, hl: "en" };
+          if (startSec > 0) pVars.start = startSec;
+          if (endSec > 0) pVars.end = endSec;
+
+          activeYtPlayer = new window.YT.Player("ytPlayerTarget", {
+            videoId: vid.key,
+            playerVars: pVars,
+            events: {
+              onReady: (e) => {
+                if (token !== activePlaybackToken) return;
+                try { e.target.playVideo(); } catch {}
+              },
+              onStateChange: (e) => {
+                if (token !== activePlaybackToken) return;
+                if (e.data === 1 || e.data === 2 || e.data === 3) {
+                  clearTimeout(stallTimer);
+                }
+              },
+              onError: () => skipToNext()
+            }
+          });
+          stallTimer = setTimeout(() => {
+            if (token !== activePlaybackToken) return;
+            try {
+              const st = activeYtPlayer && activeYtPlayer.getPlayerState ? activeYtPlayer.getPlayerState() : -1;
+              if (st === -1 || st === 5) skipToNext();
+            } catch {
+              skipToNext();
+            }
+          }, 4200);
+        } else {
+          const extra = `${startSec > 0 ? `&start=${startSec}` : ""}${endSec > 0 ? `&end=${endSec}` : ""}`;
+          videoContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${vid.key}?autoplay=1&rel=0&playsinline=1&fs=1&hl=en${extra}" title="${escapeHtml(label)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+        }
+      };
+
+      tryCurrent();
+    }
+
+    async function fetchAllTmdbVideos(endpointUrl, origLang = "en") {
+      try {
+        const langs = ["en-US", origLang && origLang !== "en" ? origLang : null, "ar-SA"].filter(Boolean);
+        const responses = await Promise.all(
+          langs.map(l => fetch(`${endpointUrl}?api_key=${TMDB_API_KEY}&language=${l}`).then(r => r.json()).catch(() => ({ results: [] })))
+        );
+        const seen = new Set();
+        const combined = [];
+        responses.forEach(res => {
+          (res.results || []).forEach(v => {
+            if (!v || !v.key || seen.has(v.key)) return;
+            seen.add(v.key);
+            combined.push(v);
+          });
+        });
+
+        const order = { Trailer: 1, Teaser: 2, Clip: 3, Featurette: 4 };
+        return combined
+          .filter(v => v.site === "YouTube" || v.site === "Dailymotion")
+          .filter(v => !containsCjkOrKoreanChars(v.name || ""))
+          .filter(v => origLang === "ar" || !containsArabicChars(v.name || ""))
+          .sort((a, b) => (order[a.type] || 9) - (order[b.type] || 9))
+          .map(v => ({
+            ...v,
+            tag: v.type === "Trailer" ? "Official Trailer" : v.type === "Teaser" ? "Official Teaser" : "Official Clip",
+            start: v.type === "Clip" ? 5 : 0,
+            end: v.type === "Clip" ? 60 : 0
+          }));
+      } catch { return []; }
+    }
+
+    function renderPersonalRatingStars(id, mediaType) {
+      const container = document.getElementById("userRatingStars");
+      const decimalWrap = document.getElementById("userDecimalPickerWrap");
+      const label = document.getElementById("userRatingLabel");
+      const current = getUserRating(id, mediaType);
+      const baseInt = current > 0 ? Math.floor(current) : 0;
+
+      label.textContent = current ? `${formatScoreValue(current)} / 10` : "لم تقم بالتقييم بعد";
+      container.innerHTML = "";
+      for (let i = 1; i <= 10; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `star-score-btn ${baseInt === i ? "active" : ""}`;
+        btn.textContent = i;
+        btn.onclick = () => {
+          setUserRating(id, mediaType, i, activeModalItem);
+          renderPersonalRatingStars(id, mediaType);
+          showToast(`✅ تم حفظ تقييمك: ${i}/10`);
+        };
+        container.appendChild(btn);
+      }
+
+      if (baseInt >= 1 && baseInt <= 9) {
+        let decHtml = `<div class="decimal-picker-row"><span>🎯 دقة الفواصل لـ (${baseInt}):</span>`;
+        for (let d = 0; d <= 9; d++) {
+          const val = Number((baseInt + d / 10).toFixed(1));
+          const isAct = Math.abs(current - val) < 0.01;
+          decHtml += `<button type="button" class="dec-score-btn ${isAct ? "active" : ""}" onclick="applyDecimalWorkScore(${id}, '${mediaType}', ${val})">${val.toFixed(1)}</button>`;
+        }
+        decHtml += `</div>`;
+        decimalWrap.innerHTML = decHtml;
+      } else {
+        decimalWrap.innerHTML = "";
+      }
+    }
+
+    function applyDecimalWorkScore(id, mediaType, val) {
+      setUserRating(id, mediaType, val, activeModalItem);
+      renderPersonalRatingStars(id, mediaType);
+      showToast(`✅ تم حفظ تقييمك الدقيق: ${val.toFixed(1)}/10`);
+    }
+
+    function updateModalSaveButton() {
+      if (!activeModalItem) return;
+      const saved = isItemSaved(activeModalItem.id, activeModalItem.mediaType);
+      const btn = document.getElementById("modalSaveBtn");
+      btn.classList.toggle("saved", saved);
+      btn.textContent = saved ? "❤️ محفوظ في قائمتي" : "+ حفظ في قائمتي";
+    }
+
+    function toggleSaveCurrent() {
+      if (!activeModalItem) return;
+      toggleSaveItem(activeModalItem);
+      updateModalSaveButton();
+    }
+
+    async function openDetailsModal(item) {
+      activeModalItem = item;
+      activeSeriesMainVideos = [];
+      selectedSeasonNumber = null;
+      selectedEpisodeNumber = null;
+      selectedChunkRange = null;
+      isContinuousEpisodesMode = false;
+      currentSeasonEpisodes = [];
+      allSeasonsMatrixData = [];
+      graphMode = "global";
+      tableZoomScale = 1;
+      toggleLandscapeFullscreen(false);
+
+      const isCwCustom = !!item.isCustomMovie;
+      const title = item.arTitle && item.arTitle !== item.enTitle ? `${item.arTitle} (${item.enTitle})` : (item.arTitle || item.enTitle);
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("workReviewTextarea").value = "";
+
+      renderModalWorkHero(item);
+      loadAndRenderWorkProviders(item);
+
+      const dateStr = item.release_date || item.first_air_date || "غير محدد";
+      const siteRating = getDisplayScore(item, item.mediaType);
+      const cCount = getCwdCommunityCount(item, item.mediaType);
+      document.getElementById("modalMeta").innerHTML = `<span>📅 ${dateStr}</span> • <span class="cwd-pill">CWD ★ ${siteRating === "لا يوجد" ? "لا يوجد" : siteRating + "/10"}${cCount > 0 ? ` (${cCount} صوت)` : ""}</span>`;
+      document.getElementById("modalOverview").textContent = item.arOverview || "جاري ترجمة القصة للعربية...";
+      document.getElementById("seriesSection").style.display = "none";
+      document.getElementById("episodesSelectorBox").style.display = "none";
+      document.getElementById("graphSection").style.display = "none";
+      document.getElementById("playSelectedSeasonBtn").style.display = "none";
+
+      const specialBox = document.getElementById("specialFullWatchBox");
+      const fullWatchCfg = getCustomFullWatchConfig(item);
+      if (fullWatchCfg) {
+        if (fullWatchCfg.trailerVideoId) {
+          specialBox.innerHTML = `
+            <div class="dual-watch-actions">
+              <button type="button" class="full-watch-special-btn trailer-alt" onclick="playYoutubeVideoDirect('${fullWatchCfg.trailerVideoId}', '${escapeHtml(fullWatchCfg.trailerBannerLabel || "إعلان العمل")}', true)">
+                ▶ تشغيل الإعلان الرسمي
+              </button>
+              <button type="button" class="full-watch-special-btn" onclick="playYoutubeVideoDirect('${fullWatchCfg.videoId}', '${escapeHtml(fullWatchCfg.bannerLabel)}', true)">
+                ${escapeHtml(fullWatchCfg.btnLabel)}
+              </button>
+            </div>
+          `;
+        } else {
+          specialBox.innerHTML = `
+            <button type="button" class="full-watch-special-btn" style="margin-bottom:14px;" onclick="playYoutubeVideoDirect('${fullWatchCfg.videoId}', '${escapeHtml(fullWatchCfg.bannerLabel)}', true)">
+              ${escapeHtml(fullWatchCfg.btnLabel)}
+            </button>
+          `;
+        }
+      } else {
+        specialBox.innerHTML = "";
+      }
+
+      updateModalSaveButton();
+      renderPersonalRatingStars(item.id, item.mediaType);
+      document.getElementById("trailerModal").classList.add("open");
+
+      if (isCwCustom && item.trailerVideoId) {
+        playYoutubeVideoDirect(item.trailerVideoId, `إعلان فيلم ${item.arTitle}`, false);
+        return;
+      }
+
+      if (fullWatchCfg && fullWatchCfg.trailerVideoId) {
+        playYoutubeVideoDirect(fullWatchCfg.trailerVideoId, fullWatchCfg.trailerBannerLabel || "إعلان العمل الرسمي", false);
+        return;
+      }
+
+      if (!isCwCustom) {
+        fetchRealImdbScore(item.id, item.mediaType).then(realScore => {
+          if (realScore && activeModalItem && activeModalItem.id === item.id) {
+            const updatedCwd = computeCwdScore({ ...activeModalItem, vote_average: realScore }, item.mediaType);
+            const cnt = getCwdCommunityCount(activeModalItem, item.mediaType);
+            document.getElementById("modalMeta").innerHTML = `<span>📅 ${dateStr}</span> • <span class="cwd-pill">CWD ★ ${updatedCwd.toFixed(1)}/10${cnt > 0 ? ` (${cnt} صوت)` : ""}</span>`;
+          }
+        });
+      }
+
+      if (!isCwCustom) {
+        ensureArabicText(item.arOverview).then(translatedOverview => {
+          if (activeModalItem && activeModalItem.id === item.id) {
+            document.getElementById("modalOverview").textContent = translatedOverview;
+          }
+        });
+      }
+
+      if (item.mediaType === "movie") {
+        document.getElementById("nowPlayingText").textContent = "⏳ جاري البحث عن الإعلان الرسمي...";
+        const curatedMain = (CURATED_OFFICIAL_VIDEOS[item.id] && CURATED_OFFICIAL_VIDEOS[item.id].main) || [];
+        const [tmdbVids, multiVids] = await Promise.all([
+          fetchAllTmdbVideos(`${BASE_URL}/movie/${item.id}/videos`, item.original_language || "en"),
+          fetchOrderedMultiSourceClips(buildMainMediaQueries(item))
+        ]);
+        const merged = [...curatedMain, ...tmdbVids, ...multiVids];
+        renderVideoWithInstantFallback(merged, `إعلان فيلم ${item.arTitle || item.enTitle}`, false);
+      } else {
+        await loadTvSeasonsAndMatrix(item);
+      }
+    }
+
+    async function loadTvSeasonsAndMatrix(item) {
+      const seriesSection = document.getElementById("seriesSection");
+      const container = document.getElementById("seasonButtonsContainer");
+      seriesSection.style.display = "block";
+      container.innerHTML = `<p style="color:var(--muted);margin-top:8px;">جاري تحميل المواسم والحلقات وتقييمات CWD...</p>`;
+      document.getElementById("nowPlayingText").textContent = "⏳ جاري تجهيز إعلان العمل...";
+
+      try {
+        const [arDetails, enDetails] = await Promise.all([
+          fetch(`${BASE_URL}/tv/${item.id}?api_key=${TMDB_API_KEY}&language=ar-SA`).then(r => r.json()),
+          fetch(`${BASE_URL}/tv/${item.id}?api_key=${TMDB_API_KEY}&language=en-US`).then(r => r.json())
+        ]);
+
+        activeModalItem = {
+          ...activeModalItem,
+          networks: enDetails.networks || arDetails.networks || [],
+          original_name: enDetails.original_name || activeModalItem.original_name || "",
+          original_language: enDetails.original_language || activeModalItem.original_language || "en",
+          number_of_seasons: enDetails.number_of_seasons || null,
+          genres: arDetails.genres || enDetails.genres || []
+        };
+
+        renderModalWorkHero(activeModalItem);
+
+        const rawOverview = arDetails.overview || enDetails.overview || activeModalItem.arOverview;
+        ensureArabicText(rawOverview).then(arText => {
+          if (activeModalItem && activeModalItem.id === item.id) {
+            document.getElementById("modalOverview").textContent = arText;
+          }
+        });
+
+        const curatedMain = (CURATED_OFFICIAL_VIDEOS[item.id] && CURATED_OFFICIAL_VIDEOS[item.id].main) || [];
+        const [tmdbMainVids, multiMainVids] = await Promise.all([
+          fetchAllTmdbVideos(`${BASE_URL}/tv/${item.id}/videos`, activeModalItem.original_language),
+          fetchOrderedMultiSourceClips(buildMainMediaQueries(activeModalItem))
+        ]);
+        activeSeriesMainVideos = [...curatedMain, ...tmdbMainVids, ...multiMainVids];
+
+        const validSeasons = (enDetails.seasons || []).filter(s => s.season_number > 0);
+        if (validSeasons.length === 0) {
+          container.innerHTML = `<p style="color:var(--muted);margin-top:8px;">لا توجد مواسم مفصلة.</p>`;
+          playSeriesMainTrailer(false);
+          return;
+        }
+
+        const isSingleContinuousSeason = validSeasons.length === 1 && (validSeasons[0].episode_count || 0) > 30;
+        isContinuousEpisodesMode = isSingleContinuousSeason;
+
+        const seasonDataResults = await Promise.all(
+          validSeasons.map(async s => {
+            try {
+              const [arS, enS] = await Promise.all([
+                fetch(`${BASE_URL}/tv/${item.id}/season/${s.season_number}?api_key=${TMDB_API_KEY}&language=ar-SA`).then(r => r.json()),
+                fetch(`${BASE_URL}/tv/${item.id}/season/${s.season_number}?api_key=${TMDB_API_KEY}&language=en-US`).then(r => r.json())
+              ]);
+              const arEpMap = new Map();
+              (arS.episodes || []).forEach(e => arEpMap.set(e.episode_number, e));
+              const mergedEps = (enS.episodes || []).map(enEp => {
+                const arEp = arEpMap.get(enEp.episode_number) || {};
+                return {
+                  ...enEp,
+                  arName: arEp.name || "",
+                  enName: enEp.name || "",
+                  arOverview: arEp.overview || enEp.overview || "لا يوجد ملخص."
+                };
+              });
+              return { season_number: s.season_number, episodes: mergedEps };
+            } catch {
+              return { season_number: s.season_number, episodes: [] };
+            }
+          })
+        );
+
+        allSeasonsMatrixData = seasonDataResults.filter(s => s.episodes.length > 0);
+
+        if (allSeasonsMatrixData.length > 0) {
+          document.getElementById("graphSection").style.display = "block";
+          document.getElementById("graphSectionTitle").textContent = isSingleContinuousSeason
+            ? "📊 جدول تقييمات CWD لجميع الحلقات:"
+            : "📊 جدول تقييمات CWD للمواسم والحلقات:";
+          setGraphMode("global");
+        }
+
+        if (isSingleContinuousSeason) {
+          const totalEps = allSeasonsMatrixData[0].episodes.length;
+          const chunkSize = 50;
+          const chunks = [];
+          for (let start = 1; start <= totalEps; start += chunkSize) {
+            const end = Math.min(start + chunkSize - 1, totalEps);
+            chunks.push({ start, end });
+          }
+
+          document.getElementById("seasonPickerLabel").textContent = `📺 اختر نطاق الحلقات (إجمالي ${totalEps} حلقة):`;
+          const makeChunkBtnHtml = (ch) => `<button type="button" class="season-pill-btn" data-chunk="${ch.start}-${ch.end}" onclick="selectEpisodeRange(${ch.start}, ${ch.end})">الحلقات ${ch.start} - ${ch.end}</button>`;
+
+          if (chunks.length > 4) {
+            const half = Math.ceil(chunks.length / 2);
+            container.innerHTML = `<div class="seasons-two-cols"><div class="season-col">${chunks.slice(0, half).map(makeChunkBtnHtml).join("")}</div><div class="season-col">${chunks.slice(half).map(makeChunkBtnHtml).join("")}</div></div>`;
+          } else {
+            container.innerHTML = `<div class="seasons-single-col">${chunks.map(makeChunkBtnHtml).join("")}</div>`;
+          }
+
+          playSeriesMainTrailer(false);
+          await selectEpisodeRange(1, Math.min(50, totalEps), false);
+          return;
+        }
+
+        document.getElementById("seasonPickerLabel").textContent = "📺 اختر الموسم (الجزء) لعرض حلقاته وتقييمها:";
+        const makeSeasonBtnHtml = (s) => `<button type="button" class="season-pill-btn" data-season="${s.season_number}" onclick="selectSeason(${s.season_number}, true)">الموسم ${s.season_number} (${s.episode_count || "?"} حلقة)</button>`;
+
+        if (validSeasons.length > 4) {
+          const half = Math.ceil(validSeasons.length / 2);
+          container.innerHTML = `<div class="seasons-two-cols"><div class="season-col">${validSeasons.slice(0, half).map(makeSeasonBtnHtml).join("")}</div><div class="season-col">${validSeasons.slice(half).map(makeSeasonBtnHtml).join("")}</div></div>`;
+        } else {
+          container.innerHTML = `<div class="seasons-single-col">${validSeasons.map(makeSeasonBtnHtml).join("")}</div>`;
+        }
+
+        playSeriesMainTrailer(false);
+        await selectSeason(validSeasons[0].season_number, false);
+      } catch {
+        container.innerHTML = `<p style="color:var(--muted);">تعذر تحميل المواسم.</p>`;
+      }
+    }
+
+    function playSeriesMainTrailer(shouldScroll = false) {
+      if (!activeModalItem) return;
+      renderVideoWithInstantFallback(activeSeriesMainVideos, `إعلان ${activeModalItem.arTitle || activeModalItem.enTitle}`, shouldScroll);
+    }
+
+    async function selectEpisodeRange(startEp, endEp, shouldScroll = false) {
+      selectedSeasonNumber = 1;
+      selectedChunkRange = `${startEp}-${endEp}`;
+      selectedEpisodeNumber = null;
+
+      document.querySelectorAll(".season-pill-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-chunk") === selectedChunkRange);
+      });
+      document.getElementById("playSelectedSeasonBtn").style.display = "none";
+
+      const box = document.getElementById("episodesSelectorBox");
+      const pills = document.getElementById("episodesGridPills");
+      document.getElementById("activeEpisodePanel").innerHTML = "";
+      box.style.display = "block";
+      document.getElementById("episodesBoxTitle").textContent = `🎞️ الحلقات (${startEp} إلى ${endEp}) - اضغط على أي حلقة:`;
+
+      const seasonObj = allSeasonsMatrixData.find(s => s.season_number === 1);
+      currentSeasonEpisodes = seasonObj ? seasonObj.episodes : [];
+      const sliceEps = currentSeasonEpisodes.filter(ep => ep.episode_number >= startEp && ep.episode_number <= endEp);
+
+      pills.innerHTML = "";
+      sliceEps.forEach(ep => {
+        const myEpRate = getEpisodeRating(activeModalItem.id, 1, ep.episode_number);
+        const siteRate = ep.vote_average ? ep.vote_average.toFixed(1) : "—";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ep-pill-btn";
+        btn.setAttribute("data-ep", ep.episode_number);
+        btn.innerHTML = `<span>حلقة ${ep.episode_number}</span><span class="ep-pill-sub">${myEpRate ? `لك: ${formatScoreValue(myEpRate)}` : `CWD ★ ${siteRate}`}</span>`;
+        btn.onclick = () => selectEpisode(ep, true);
+        pills.appendChild(btn);
+      });
+    }
+
+    async function selectSeason(seasonNum, autoPlayTrailer = true) {
+      selectedSeasonNumber = seasonNum;
+      selectedEpisodeNumber = null;
+      document.querySelectorAll(".season-pill-btn").forEach(btn => btn.classList.toggle("active", Number(btn.getAttribute("data-season")) === seasonNum));
+      document.getElementById("playSelectedSeasonBtn").style.display = "inline-block";
+
+      const box = document.getElementById("episodesSelectorBox");
+      const pills = document.getElementById("episodesGridPills");
+      document.getElementById("activeEpisodePanel").innerHTML = "";
+      box.style.display = "block";
+      document.getElementById("episodesBoxTitle").textContent = `🎞️ حلقات الموسم ${seasonNum} (اضغط على أي حلقة):`;
+
+      const cached = allSeasonsMatrixData.find(s => s.season_number === seasonNum);
+      if (cached) {
+        currentSeasonEpisodes = cached.episodes;
+        pills.innerHTML = "";
+        currentSeasonEpisodes.forEach(ep => {
+          const myEpRate = getEpisodeRating(activeModalItem.id, seasonNum, ep.episode_number);
+          const siteRate = ep.vote_average ? ep.vote_average.toFixed(1) : "—";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ep-pill-btn";
+          btn.setAttribute("data-ep", ep.episode_number);
+          btn.innerHTML = `<span>حلقة ${ep.episode_number}</span><span class="ep-pill-sub">${myEpRate ? `لك: ${formatScoreValue(myEpRate)}` : `CWD ★ ${siteRate}`}</span>`;
+          btn.onclick = () => selectEpisode(ep, true);
+          pills.appendChild(btn);
+        });
+      }
+      if (autoPlayTrailer) await playSeasonTrailer(true);
+    }
+
+    async function playSeasonTrailer(shouldScroll = false) {
+      if (!activeModalItem || !selectedSeasonNumber) return;
+      document.getElementById("nowPlayingText").textContent = `⏳ جاري البحث عن إعلان الموسم ${selectedSeasonNumber}...`;
+      const curatedSeason = (CURATED_OFFICIAL_VIDEOS[activeModalItem.id] && CURATED_OFFICIAL_VIDEOS[activeModalItem.id].seasons && CURATED_OFFICIAL_VIDEOS[activeModalItem.id].seasons[selectedSeasonNumber]) || [];
+      const [tmdbVids, multiVids] = await Promise.all([
+        fetchAllTmdbVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${selectedSeasonNumber}/videos`, activeModalItem.original_language || "en"),
+        fetchOrderedMultiSourceClips(buildSeasonMediaQueries(activeModalItem, selectedSeasonNumber))
+      ]);
+      const merged = [...curatedSeason, ...tmdbVids, ...multiVids];
+      renderVideoWithInstantFallback(merged, `إعلان ${activeModalItem.arTitle || activeModalItem.enTitle} - الموسم ${selectedSeasonNumber}`, shouldScroll);
+    }
+
+    async function selectEpisode(ep, autoPlayClip = true) {
+      const panel = document.getElementById("activeEpisodePanel");
+      if (selectedEpisodeNumber === ep.episode_number) {
+        selectedEpisodeNumber = null;
+        panel.innerHTML = "";
+        document.querySelectorAll(".ep-pill-btn").forEach(b => b.classList.remove("active"));
+        return;
+      }
+
+      selectedEpisodeNumber = ep.episode_number;
+      document.querySelectorAll(".ep-pill-btn").forEach(b => b.classList.toggle("active", Number(b.getAttribute("data-ep")) === ep.episode_number));
+
+      const epTitle = ep.arName && ep.arName !== ep.enName ? `${ep.arName} (${ep.enName})` : (ep.arName || ep.enName || `الحلقة ${ep.episode_number}`);
+      const siteEpRating = ep.vote_average ? ep.vote_average.toFixed(1) : "لا يوجد";
+      const myEpRate = getEpisodeRating(activeModalItem.id, selectedSeasonNumber, ep.episode_number);
+      const baseEpInt = myEpRate > 0 ? Math.floor(myEpRate) : 0;
+
+      let scoresHtml = "";
+      for (let i = 1; i <= 10; i++) {
+        scoresHtml += `<button type="button" class="ep-score-btn ${baseEpInt === i ? "active" : ""}" onclick="rateEpisode(${selectedSeasonNumber}, ${ep.episode_number}, ${i})">${i}</button>`;
+      }
+
+      let epDecimalHtml = "";
+      if (baseEpInt >= 1 && baseEpInt <= 9) {
+        epDecimalHtml = `<div class="decimal-picker-row"><span>🎯 دقة الفواصل للحلقة (${baseEpInt}):</span>`;
+        for (let d = 0; d <= 9; d++) {
+          const val = Number((baseEpInt + d / 10).toFixed(1));
+          const isAct = Math.abs(myEpRate - val) < 0.01;
+          epDecimalHtml += `<button type="button" class="dec-score-btn ${isAct ? "active" : ""}" onclick="rateEpisode(${selectedSeasonNumber}, ${ep.episode_number}, ${val})">${val.toFixed(1)}</button>`;
+        }
+        epDecimalHtml += `</div>`;
+      }
+
+      const seasonEpLabel = isContinuousEpisodesMode
+        ? `الحلقة ${ep.episode_number}`
+        : `الموسم ${selectedSeasonNumber} - الحلقة ${ep.episode_number}`;
+
+      panel.innerHTML = `<div class="active-episode-panel">
+        <div class="ep-panel-top">
+          <div class="ep-title">${seasonEpLabel}: ${escapeHtml(epTitle)}</div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="ep-site-rate">CWD ★ ${siteEpRating}</span>
+            <button type="button" class="ep-trailer-btn" onclick="playEpisodeClip(${selectedSeasonNumber}, ${ep.episode_number}, true)">▶ إعلان / لقطة الحلقة</button>
+            <button type="button" class="ep-close-toggle-btn" onclick="closeActiveEpisodePanel()">✕</button>
+          </div>
+        </div>
+        <p class="ep-overview" id="activeEpOverviewTxt">${escapeHtml(ep.arOverview)}</p>
+        <div class="ep-user-rate">
+          <div class="ep-user-rate-main">
+            <strong>تقييمك للحلقة:</strong> ${scoresHtml} <span id="epRateStatus" style="color:var(--green);font-weight:700;">${myEpRate ? `(${formatScoreValue(myEpRate)}/10)` : ""}</span>
+          </div>
+          ${epDecimalHtml}
+          <button type="button" class="publish-rating-btn" style="margin-top:4px;" onclick="publishSingleEpisodeRating(${selectedSeasonNumber}, ${ep.episode_number}, '${escapeHtml(epTitle).replace(/'/g, "")}', ${Number(ep.vote_average || 0)})">📸 نشر تقييمي لهذه الحلقة كصورة</button>
+        </div>
+      </div>`;
+
+      ensureArabicText(ep.arOverview).then(translatedEpText => {
+        const el = document.getElementById("activeEpOverviewTxt");
+        if (el && selectedEpisodeNumber === ep.episode_number) {
+          el.textContent = translatedEpText;
+        }
+      });
+
+      if (autoPlayClip) await playEpisodeClip(selectedSeasonNumber, ep.episode_number, true);
+    }
+
+    function closeActiveEpisodePanel() {
+      selectedEpisodeNumber = null;
+      document.getElementById("activeEpisodePanel").innerHTML = "";
+      document.querySelectorAll(".ep-pill-btn").forEach(b => b.classList.remove("active"));
+    }
+
+    async function playEpisodeClip(sNum, eNum, shouldScroll = false) {
+      const epObj = currentSeasonEpisodes.find(e => e.episode_number === eNum);
+      const labelText = isContinuousEpisodesMode
+        ? `${activeModalItem.arTitle || activeModalItem.enTitle} - الحلقة ${eNum}`
+        : `${activeModalItem.arTitle || activeModalItem.enTitle} - S${sNum} E${eNum}`;
+      document.getElementById("nowPlayingText").textContent = `⏳ جاري البحث عن إعلان أو لقطة ${labelText}...`;
+
+      const [tmdbEpVids, multiEpVids] = await Promise.all([
+        fetchAllTmdbVideos(`${BASE_URL}/tv/${activeModalItem.id}/season/${sNum}/episode/${eNum}/videos`, activeModalItem.original_language || "en"),
+        fetchOrderedMultiSourceClips(buildEpisodePriorityQueries(sNum, eNum, epObj))
+      ]);
+      const combined = [...tmdbEpVids, ...multiEpVids];
+      renderVideoWithInstantFallback(combined, labelText, shouldScroll);
+    }
+
+    function rateEpisode(sNum, eNum, score) {
+      const epObj = currentSeasonEpisodes.find(e => e.episode_number === eNum) || null;
+      setEpisodeRating(activeModalItem.id, sNum, eNum, score, epObj);
+      const baseEpInt = Math.floor(score);
+
+      document.querySelectorAll(".ep-score-btn").forEach((b, i) => b.classList.toggle("active", i + 1 === baseEpInt));
+      const status = document.getElementById("epRateStatus");
+      if (status) status.textContent = `(${formatScoreValue(score)}/10)`;
+
+      const epUserRateBox = document.querySelector(".ep-user-rate");
+      if (epUserRateBox) {
+        let decRow = epUserRateBox.querySelector(".decimal-picker-row");
+        if (baseEpInt >= 1 && baseEpInt <= 9) {
+          let innerHtml = `<span>🎯 دقة الفواصل للحلقة (${baseEpInt}):</span>`;
+          for (let d = 0; d <= 9; d++) {
+            const val = Number((baseEpInt + d / 10).toFixed(1));
+            const isAct = Math.abs(score - val) < 0.01;
+            innerHtml += `<button type="button" class="dec-score-btn ${isAct ? "active" : ""}" onclick="rateEpisode(${sNum}, ${eNum}, ${val})">${val.toFixed(1)}</button>`;
+          }
+          if (!decRow) {
+            decRow = document.createElement("div");
+            decRow.className = "decimal-picker-row";
+            epUserRateBox.insertBefore(decRow, epUserRateBox.querySelector(".publish-rating-btn"));
+          }
+          decRow.innerHTML = innerHtml;
+        } else if (decRow) {
+          decRow.remove();
+        }
+      }
+
+      const pill = document.querySelector(`.ep-pill-btn[data-ep="${eNum}"] .ep-pill-sub`);
+      if (pill) pill.textContent = `لك: ${formatScoreValue(score)}`;
+      if (document.getElementById("graphSection").style.display !== "none") {
+        renderSeriesGraphTable();
+      }
+      showToast(`✅ تم حفظ تقييمك للحلقة ${eNum}: ${formatScoreValue(score)}/10`);
     }
 
     function closeModal() {
       activePlaybackToken++;
+      destroyActiveYtPlayer();
       toggleLandscapeFullscreen(false);
       document.getElementById("trailerModal").classList.remove("open");
-      destroyActiveYtPlayer();
       document.getElementById("videoContainer").innerHTML = "";
     }
 
     function escapeHtml(str) {
       if (!str) return "";
-      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[m]));
     }
 
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        if (document.getElementById("videoContainer").classList.contains("landscape-fs")) toggleLandscapeFullscreen(false);
-        else if (document.getElementById("sharePreviewOverlay").classList.contains("open")) closeSharePreview();
-        else if (document.getElementById("authModal").classList.contains("open")) closeAuthModal();
-        else closeModal();
-      }
-    });
-
-    // تهيئة التطبيق بعد تسجيل الدخول مباشرة
     window.bootCinemaApp = function () {
-      const cleanedSaved = getSavedList();
-      localStorage.setItem(STORAGE_LIST_KEY, JSON.stringify(cleanedSaved));
-      document.getElementById("savedCountBadge").textContent = cleanedSaved.length;
-
-      const cleanedRated = getRatedMetaList();
-      localStorage.setItem(STORAGE_RATED_META_KEY, JSON.stringify(cleanedRated));
+      document.getElementById("savedCountBadge").textContent = getSavedList().length;
       updateRatedCountBadge();
-
       populateYears();
       populateGenres();
       fetchMedia(true);
